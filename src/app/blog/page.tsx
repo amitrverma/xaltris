@@ -45,7 +45,7 @@ export default function Blog() {
 
   return (
     <main className="min-h-screen bg-[#f7f2ea] text-[#162f2a]">
-      <section className="relative overflow-hidden bg-[#3f6759] px-6 py-16 text-white sm:py-20">
+      <section className="relative overflow-hidden bg-studio px-6 py-16 text-white sm:py-20">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true"><div className="hero-grid" /></div>
         <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-end lg:gap-16">
           <div>

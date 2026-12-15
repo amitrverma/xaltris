@@ -1,379 +1,126 @@
-import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-
-import ExperienceYears from '../components/ExperienceYears'
 import FaqSection from '../components/FaqSection'
+import Lifecycle from '../components/Lifecycle'
 import SiteCta from '../components/SiteCta'
-import { calculateExperienceYears } from '../lib/experience'
 import { createPageMetadata } from '../lib/site-metadata'
 
-const outcomes = [
-  {
-    label: 'Product clarity',
-    copy: 'Turn an ambiguous idea into a focused product plan, with the first useful release separated from everything that can wait.',
-  },
-  {
-    label: 'Technical direction',
-    copy: 'Make architecture, platform, data, integration, and security decisions with someone who has lived with systems in production.',
-  },
-  {
-    label: 'Hands-on delivery',
-    copy: 'Keep product thinking and implementation in the same pair of hands, so less intent is lost between strategy and shipping.',
-  },
-  {
-    label: 'Production discipline',
-    copy: 'Build for real use with maintainability, observability, reliability, and a clean path for the product and team to grow.',
-  },
-]
-
-const featuredWork = [
-  {
-    category: 'B2B marketplace',
-    title: 'Veltrix Global Connect',
-    context: 'Verified employers and recruitment agencies working through governed mandates, collaboration, and finance workflows.',
-    result: 'Replaced fragmented coordination across email and spreadsheets with an auditable operating platform.',
-    href: '/case-studies/veltrix-case-study.pdf',
-  },
-  {
-    category: 'Agentic AI platform',
-    title: 'SarasAI Cloud Labs',
-    context: 'Natural-language learning objectives become reviewable cloud labs, learner instructions, rubrics, and provisioning artifacts.',
-    result: 'Turned ad-hoc lab authoring into a governed, human-reviewed workflow across AWS, Azure, and GCP.',
-    href: '/case-studies/sarasai-case-study.pdf',
-  },
-  {
-    category: 'AI-assisted coaching',
-    title: 'Better Corporate Life',
-    context: 'Course content, guided exercises, reflection, accountability, and coach support brought into one longitudinal product.',
-    result: 'Grounded AI conversations in curated domain content, user context, progress, and analytics.',
-    href: '/case-studies/stocai-case-study.pdf',
-  },
-]
-
-const engagementSteps = [
-  {
-    number: '01',
-    title: 'Clarify',
-    copy: 'Understand the business goal, users, constraints, and decisions that matter before committing the product or team to a direction.',
-  },
-  {
-    number: '02',
-    title: 'Move the work',
-    copy: 'Build directly or guide the existing team, keeping product intent and technical execution connected.',
-  },
-  {
-    number: '03',
-    title: 'Strengthen',
-    copy: 'Add the engineering capability, production discipline, and structure needed for sustained use and future growth.',
-  },
-]
-
-const startingPoints = [
-  {
-    number: '01',
-    label: 'Starting with an idea',
-    title: 'Shape and build the right first product.',
-    copy: 'Move from ambition to a focused release, sound technical direction, and working software.',
-    href: '/product-build',
-    action: 'Explore Product Build',
-  },
-  {
-    number: '02',
-    label: 'Already have engineers',
-    title: 'Strengthen the team already building.',
-    copy: 'Connect business priorities to technical direction, delivery leadership, engineering capability, and production health.',
-    href: '/fractional-cto',
-    action: 'Explore Fractional CTO',
-  },
-  {
-    number: '03',
-    label: 'Starting with a prototype',
-    title: 'Harden your AI-built MVP for real use.',
-    copy: 'Strengthen security, data safety, reliability, and change confidence without discarding the progress already made.',
-    href: '/vibe-to-viable',
-    action: 'Explore Vibe to Viable',
-  },
-]
-
-const startingPointStyles = [
-  {
-    border: 'border-t-[#cc595a]',
-    number: 'bg-[#a53f43] text-white',
-    label: 'text-[#a53f43]',
-  },
-  {
-    border: 'border-t-[#d9bf69]',
-    number: 'bg-[#d9bf69] text-[#183a34]',
-    label: 'text-[#53675f]',
-  },
-  {
-    border: 'border-t-[#315348]',
-    number: 'bg-[#315348] text-white',
-    label: 'text-[#315348]',
-  },
-]
-
 export const metadata = createPageMetadata({
-  title: 'Product Build & Fractional CTO for Founder-Led Teams | Xaltris',
-  description:
-    'Xaltris helps founder-led product teams build new products or strengthen existing teams through hands-on product engineering and Fractional CTO leadership.',
+  title: 'One-Person Software Engineering Team | Xaltris Technologies',
+  description: 'Work directly with Amit Verma to build, improve and maintain software. AI-assisted engineering backed by over two decades of engineering and business experience.',
   path: '/',
-  label: 'Product Build · Fractional CTO',
-  socialTitle: 'From early idea to production-ready product.',
-  socialDescription:
-    'Senior technical direction and dependable delivery for founder-led teams building a new product or strengthening an existing one.',
+  label: 'Xaltris Technologies',
+  socialTitle: 'One-Person Software Engineering Team.',
+  socialDescription: 'Powered by AI, Shaped by OI. Work directly with Amit Verma from the first conversation through deployment and maintenance.',
   absoluteTitle: true,
 })
 
+const projects = [
+  ['Veltrix Global Connect', 'Recruitment marketplace', 'Employers and recruitment agencies can now share candidate details privately and track payments in one place, without piecing together emails and spreadsheets.', 'veltrix'],
+  ['Better Corporate Life', 'Career development · Build & Operate', 'I built and still maintain this coaching platform. People can take a course, work through exercises with a coach and track their progress between sessions.', 'stocai'],
+  ['SarasAI Cloud Labs', 'Cloud learning', 'Instructors describe what students should learn. The software drafts a hands-on exercise for the instructor to review before it sets up the cloud lab.', 'sarasai'],
+]
+
 export default function HomePage() {
-  const experienceYears = calculateExperienceYears()
-
   return (
-    <>
-      <main>
-        <section className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-[#3f6759] px-6 py-14 text-white sm:py-16 lg:py-14">
-          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <div className="hero-grid" />
-            <div className="absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#d9bf69]/10 blur-3xl" />
-            <div className="absolute -bottom-28 left-[36%] h-64 w-64 rounded-full bg-[#cc595a]/10 blur-3xl" />
-          </div>
-
-          <div className="relative mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 xl:gap-20">
-            <div>
-              <p className="type-kicker text-[#d9bf69]">
-                Fractional CTO + full cycle product engineer
-              </p>
-              <h1 className="hero-primary-title mt-6 max-w-4xl text-balance text-white">
-                From early idea to
-                <span className="block text-[#d9bf69]">production-ready product.</span>
-              </h1>
-              <p className="type-lead mt-7 max-w-2xl text-white">
-                I work with founder-led product teams to turn product ambition into
-                clear technical direction and dependable delivery—building a new
-                product or strengthening the team already building it.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-[#a53f43] bg-[#a53f43] px-7 py-3.5 text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#8f3438] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#3f6759]"
-                >
-                  Tell me where you are
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/portfolio"
-                  className="inline-flex items-center justify-center rounded-md border border-white/35 bg-white/10 px-7 py-3.5 text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  See selected work
-                </Link>
-              </div>
-
-              <p className="mt-6 max-w-xl border-l border-white/35 pl-4 text-sm leading-6 text-white">
-                Start with an idea, an existing product, or a team that needs clearer
-                technical ownership.
-              </p>
-            </div>
-
-            <aside className="relative overflow-hidden rounded-2xl border border-white/25 border-t-4 border-t-[#d9bf69] bg-[#f7f2ea] p-7 text-[#162f2a] shadow-[0_30px_90px_-44px_rgba(10,32,28,0.95)] sm:p-9">
-              <span className="pointer-events-none absolute -right-2 -top-10 font-display text-[9rem] font-extrabold leading-none text-[#cc595a]/[0.08]" aria-hidden="true">
-                01
-              </span>
-
-              <div className="relative flex items-center gap-4 border-b border-[#d7ddd6] pb-6">
-                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-white bg-[#ddd7d1] shadow-[0_10px_30px_-18px_rgba(22,47,42,0.7)]">
-                  <Image
-                    src="/amit-verma.png"
-                    alt=""
-                    fill
-                    sizes="64px"
-                    className="object-contain"
-                  />
-                </div>
-                <div>
-                  <p className="type-meta text-[#53675f]">Work directly with</p>
-                  <p className="mt-1 text-xl font-bold leading-tight text-[#162f2a]">
-                    Amit Verma
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-[#53675f]">
-                    Founder &amp; Fractional CTO
-                  </p>
-                </div>
-              </div>
-
-              <h2 className="type-subsection-title relative mt-6 max-w-lg">
-                Senior judgment stays close to the work.
-              </h2>
-
-              <ol className="relative mt-7 space-y-4">
-                {[
-                  ['01', 'Shape', 'Clarify the product and the next useful move.'],
-                  ['02', 'Direct', 'Connect technical choices to business priorities.'],
-                  ['03', 'Deliver', 'Build directly or strengthen the team doing the work.'],
-                ].map(([number, title, copy]) => (
-                  <li key={number} className="grid grid-cols-[2rem_1fr] gap-4 border-t border-[#d7ddd6] pt-4 first:border-t-0 first:pt-0">
-                    <span className="type-meta pt-1 text-[#a53f43]">{number}</span>
-                    <span>
-                      <span className="block text-base font-bold leading-6 text-[#162f2a]">{title}</span>
-                      <span className="mt-0.5 block text-sm leading-6 text-[#53675f]">{copy}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="relative mt-7 border-t border-[#d7ddd6] pt-5">
-                <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#53675f]">
-                  Powered by AI. Shaped by OI.
-                </p>
-                <p className="mt-1 text-xs text-[#53675f]">
-                  Original Intelligence.
-                </p>
-                <Link
-                  href="/how-i-help"
-                  className="mt-3 inline-flex items-center gap-2 font-semibold text-[#a53f43] underline decoration-[#a53f43]/35 underline-offset-4 hover:decoration-[#a53f43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a53f43]"
-                >
-                  See the ways I help
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        <section className="bg-[#315348] px-6 pb-20 text-white sm:pb-24">
-          <div className="mx-auto max-w-7xl border-t border-white/15 pt-16">
-            <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
-              <div>
-                <p className="type-kicker text-[#d9bf69]">What you gain</p>
-                <h2 className="type-section-title mt-5 max-w-xl text-white">
-                  Senior judgment before you need a full senior team.
-                </h2>
-                <p className="type-body-lg mt-6 max-w-xl text-white">
-                  Xaltris is Amit Verma&apos;s one-person software studio, combining
-                  fractional CTO leadership with hands-on product delivery.
-                </p>
-                <p className="type-body mt-5 max-w-xl border-l-2 border-[#d9bf69] pl-5 text-white">
-                  <ExperienceYears initialYears={experienceYears} /> years across
-                  products, platforms, teams, and production systems inform every
-                  engagement.
-                </p>
-              </div>
-
-              <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
-                {outcomes.map(({ label, copy }, index) => (
-                  <article key={label} className="border-t border-white/20 pt-6">
-                    <p className="type-meta text-[#d9bf69]">
-                      {String(index + 1).padStart(2, '0')}
-                    </p>
-                    <h3 className="type-card-title mt-3 text-white">{label}</h3>
-                    <p className="type-body mt-3 text-white">{copy}</p>
-                  </article>
-                ))}
-              </div>
+    <main className="studio-home bg-white text-[#162f2a]">
+      <section className="studio-hero">
+        <div className="studio-wrap relative grid items-center gap-6 md:gap-12 lg:grid-cols-[1.8fr_1fr]">
+          <div>
+            <p className="type-kicker text-[#edd687]">Xaltris Technologies</p>
+            <h1 className="mt-4 font-display font-extrabold md:mt-6">One-Person<br />Software<br />Engineering Team.</h1>
+            <p className="mt-5 text-[clamp(1rem,5vw,1.35rem)] font-semibold text-[#edd687] md:mt-7 md:text-3xl">Powered by AI, Shaped by OI.</p>
+            <p className="mt-1 text-sm text-white/85">(Original Intelligence)</p>
+            <p className="mt-5 max-w-2xl leading-relaxed md:mt-6 md:text-lg">
+              I’m Amit Verma, a software engineer. I build new software, improve existing applications and keep them running. You work directly with me.
+            </p>
+            <div data-contact-intro className="mt-5 flex flex-wrap items-center gap-5 text-sm md:mt-8 md:gap-6 md:text-base">
+              <Link className="rounded-md bg-[#a53f43] px-4 py-3 md:px-6 font-semibold text-white hover:bg-[#8f3438]" href="/contact">Let’s talk<span className="hidden md:inline"> about your software</span> →</Link>
+              <Link className="inline-flex min-h-11 items-center font-semibold underline decoration-[#d9bf69] underline-offset-8" href="/portfolio">See my work</Link>
             </div>
           </div>
-        </section>
+          <figure className="studio-portrait">
+            <Image src="/profile-assets/amit-verma.webp" alt="Amit Verma" width={640} height={800} priority className="w-full rounded-t-full" />
+            <figcaption className="mt-5 flex flex-wrap items-baseline justify-between gap-2">
+              <span className="font-display text-2xl font-bold">Amit Verma</span>
+              <span className="text-sm">Software engineer</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-        <section className="bg-white px-6 py-20 text-[#162f2a] sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <div>
-              <p className="type-kicker text-[#a53f43]">Where are you now?</p>
-              <h2 className="type-section-title mt-5 max-w-3xl">Start from the situation you actually have.</h2>
-            </div>
-
-            <div className="mt-12 grid gap-5 lg:grid-cols-3">
-              {startingPoints.map((item, index) => (
-                <article key={item.number} className={`flex flex-col rounded-xl border border-[#d7ddd6] border-t-4 bg-[#f7f2ea] p-6 shadow-[0_18px_50px_-42px_rgba(22,47,42,0.65)] sm:p-7 ${startingPointStyles[index].border}`}>
-                  <div className="flex items-center justify-between gap-4">
-                    <p className={`inline-flex h-9 w-9 items-center justify-center rounded-full type-meta ${startingPointStyles[index].number}`}>{item.number}</p>
-                    <p className={`type-meta text-right ${startingPointStyles[index].label}`}>{item.label}</p>
-                  </div>
-                  <h3 className="type-card-title mt-6">{item.title}</h3>
-                  <p className="type-body mt-4 text-[#53675f]">{item.copy}</p>
-                  <Link href={item.href} className="mt-auto inline-flex items-center gap-2 pt-7 font-semibold text-[#a53f43] underline decoration-[#a53f43]/30 underline-offset-4 hover:decoration-[#a53f43]">
-                    {item.action}<ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </article>
-              ))}
-            </div>
+      <section className="studio-section">
+        <div className="studio-wrap studio-split">
+          <div>
+            <p className="studio-label">What this means for you</p>
+            <h2 className="type-section-title">You talk to the person writing the code.</h2>
           </div>
-        </section>
-
-        <section className="bg-[#f7f2ea] px-6 py-20 text-[#162f2a] sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
-              <div>
-                <p className="type-kicker text-[#a53f43]">Selected work</p>
-                <h2 className="type-section-title mt-5">Proof in working systems.</h2>
-              </div>
-              <div className="lg:justify-self-end">
-                <p className="type-body-lg max-w-2xl text-[#334c45]">
-                  Products built across marketplaces, cloud learning, operations,
-                  and AI-assisted experiences—each shaped around a real workflow.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-12 grid gap-6 lg:grid-cols-3">
-              {featuredWork.map((work) => (
-                <article
-                  key={work.title}
-                  className="flex flex-col rounded-xl border border-[#d7ddd6] border-t-4 border-t-[#d9bf69] bg-white p-6 shadow-[0_18px_50px_-40px_rgba(22,47,42,0.65)]"
-                >
-                  <p className="type-meta text-[#a53f43]">{work.category}</p>
-                  <h3 className="type-card-title mt-3">{work.title}</h3>
-                  <p className="type-body mt-4 text-[#334c45]">{work.context}</p>
-                  <p className="type-body mt-5 border-l-2 border-[#cc595a] pl-4 text-[#53675f]">
-                    {work.result}
-                  </p>
-                  <Link
-                    href={work.href}
-                    className="mt-auto inline-flex items-center gap-2 pt-7 font-semibold text-[#a53f43] underline decoration-[#a53f43]/30 underline-offset-4 hover:decoration-[#a53f43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a53f43]"
-                  >
-                    Read the case study
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-10 text-center">
-              <Link
-                href="/portfolio"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-[#183a34] px-6 py-3 font-semibold text-[#183a34] transition-colors hover:bg-[#183a34] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#183a34] focus-visible:ring-offset-2"
-              >
-                Explore the full portfolio
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
+          <div className="type-body-lg space-y-5">
+            <p>Say your team tracks orders in a spreadsheet and sometimes misses a delivery date. You show me how you work. I build a tool that flags orders at risk, and you try it with your own examples.</p>
+            <p>If the warning comes too late, we can change the rule together. You spend less time explaining the same problem to different people, and you know who’s responsible for fixing it.</p>
+            <Link className="studio-link" href="/how-i-help">How I work →</Link>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="bg-[#183a34] px-6 py-20 text-white sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <div className="max-w-3xl">
-              <p className="type-kicker text-[#d9bf69]">How the work moves</p>
-              <h2 className="type-section-title mt-5 text-white">
-                Clarity first. Decisions close to delivery. Discipline throughout.
-              </h2>
-            </div>
-
-            <div className="mt-12 grid gap-8 md:grid-cols-3">
-              {engagementSteps.map((step) => (
-                <article key={step.number} className="border-t border-white/20 pt-6">
-                  <p className="type-meta text-[#d9bf69]">{step.number}</p>
-                  <h3 className="type-card-title mt-3 text-white">{step.title}</h3>
-                  <p className="type-body mt-3 text-white/90">{step.copy}</p>
-                </article>
-              ))}
-            </div>
+      <section className="studio-section bg-studio text-white">
+        <div className="studio-wrap">
+          <p className="type-kicker mb-5 text-[#edd687]">AI + OI</p>
+          <h2 className="type-section-title max-w-3xl">How one engineer can do the work of a team.</h2>
+          <div className="mt-5 grid gap-5 md:mt-10 md:gap-10 md:grid-cols-2">
+            {[
+              ['AI', 'Artificial Intelligence', 'AI helps me explore designs, write code, test changes and automate routine tasks. That lets me do work usually shared across several roles.'],
+              ['OI', 'Original Intelligence', 'I draw on over two decades of engineering and business experience to decide what fits your needs. I check the code, test how it works and take responsibility for what goes live.'],
+            ].map(([initials, title, body]) => (
+              <article className="border-t border-white/30 pt-4 md:pt-6" key={initials}>
+                <h3 className="text-base font-semibold md:text-xl"><span className="mr-3 font-display text-3xl md:mr-4 md:text-5xl text-[#edd687]">{initials}</span>{title}</h3>
+                <p className="type-body-lg mt-2 max-w-lg md:mt-5">{body}</p>
+              </article>
+            ))}
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
+      <Lifecycle />
+
+      <section className="studio-section">
+        <div className="studio-wrap">
+          <p className="studio-label">Selected work</p>
+          <h2 className="type-section-title max-w-3xl">What people use it for.</h2>
+          <div className="mt-6 grid gap-5 md:mt-12 md:gap-10 lg:grid-cols-3">
+            {projects.map(([title, category, body, slug]) => (
+              <article key={slug} className="flex flex-col border-t-2 border-[#d9bf69] pt-6">
+                <p className="type-meta text-[#53675f]">{category}</p>
+                <h3 className="type-card-title mt-4">{title}</h3>
+                <p className="mt-4 mb-3 grow">{body}</p>
+                <a className="studio-link" href={`/case-studies/${slug}-case-study.pdf`}>Read<span className="sr-only"> {title}</span> case study (PDF) ↗</a>
+              </article>
+            ))}
+          </div>
+          <div className="mt-3 md:mt-8"><Link href="/portfolio" className="studio-link">See all projects →</Link></div>
+        </div>
+      </section>
+
+      <section className="studio-section bg-studio text-white">
+        <div className="studio-wrap studio-split">
+          <h2 className="type-section-title">What if a payment fails halfway through?</h2>
+          <div className="type-body-lg space-y-5">
+            <p>Your customer needs to know whether they’ve been charged. Your team needs to know whether it’s safe to try again.</p>
+            <p>I plan for failures like this before launch. I test what happens when things go wrong, set up alerts and document how to recover so your team can act quickly.</p>
+          </div>
+        </div>
+      </section>
+      <section className="studio-section">
+        <div className="studio-wrap studio-split">
+          <div><p className="studio-label">Behind Xaltris</p><h2 className="type-section-title">Why I work this way.</h2></div>
+          <div className="type-body-lg">
+            <p>I run Xaltris as a one-person boutique software studio. I want to understand how the software works for you after launch. When you call about a change months later, I already know why we built it that way.</p>
+            <Link href="/about" className="studio-link">More about me →</Link>
+          </div>
+        </div>
+      </section>
       <FaqSection />
       <SiteCta />
-    </>
+    </main>
   )
 }

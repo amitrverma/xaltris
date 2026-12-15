@@ -1,4 +1,5 @@
 import './globals.css'
+import './mobile.css'
 import type { Metadata } from 'next'
 import { Montserrat, Playfair_Display } from 'next/font/google'
 import Navbar from '../components/Navbar'
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Product building and Fractional CTO leadership for founder-led product teams, from product clarity to dependable delivery.",
+    "Xaltris Technologies is a one-person boutique software studio. Work directly with Amit Verma to build, improve and maintain software.",
 
   icons: {
     icon: "/favicon.ico",
@@ -98,7 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans">
         <JsonLd data={siteStructuredData} />
         <Navbar />
-        <div className="pt-[80px]">{children}</div>
+        <div className="pt-16 md:pt-20">{children}</div>
         <Footer />
       </body>
 

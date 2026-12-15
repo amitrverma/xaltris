@@ -9,14 +9,14 @@ type SiteCtaProps = {
 };
 
 export default function SiteCta({
-  eyebrow = "Start with the current situation",
-  title = "Tell me where the product and team are now.",
-  copy = "Bring the idea, the product, or the delivery problem. We will work out what matters first and which kind of support fits.",
-  action = "Tell me where you are",
+  eyebrow = "Start a conversation",
+  title = "Let’s talk about your software.",
+  copy = "Tell me what you’re trying to do and what’s getting in the way. I’ll let you know if I can help and where I’d start.",
+  action = "Talk to Amit",
 }: SiteCtaProps) {
   return (
     <section className="bg-[#f7f2ea] px-6 py-16 text-[#162f2a] sm:py-20">
-      <div className="mx-auto max-w-7xl rounded-xl bg-[#183a34] px-7 py-9 text-white shadow-[0_24px_70px_-38px_rgba(32,53,48,0.85)] sm:px-10 sm:py-11">
+      <div className="mx-auto max-w-7xl rounded-xl bg-studio px-7 py-9 text-white shadow-[0_24px_70px_-38px_rgba(32,53,48,0.85)] sm:px-10 sm:py-11">
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <p className="type-kicker text-[#d9bf69]">{eyebrow}</p>

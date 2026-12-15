@@ -4,7 +4,7 @@ module.exports = {
   generateRobotsTxt: true,
   changefreq: 'weekly',
   sitemapSize: 7000,
-  exclude: ['/api/*', '/admin/*', '/drafts/*'],
+  exclude: ['/product-build', '/solutions', '/api/*', '/admin/*', '/drafts/*'],
   transform: async (_config, path) => {
     let priority = 0.7
 

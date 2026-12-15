@@ -37,7 +37,7 @@ const causes = [
 export default function ForGoodPage() {
   return (
     <main className="bg-[#f7f2ea] text-[#162f2a]">
-      <section className="relative overflow-hidden bg-[#3f6759] px-6 py-16 text-white sm:py-20">
+      <section className="relative overflow-hidden bg-studio px-6 py-16 text-white sm:py-20">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true"><div className="hero-grid" /></div>
         <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-16">
           <div>
@@ -57,9 +57,7 @@ export default function ForGoodPage() {
           <div className="border-t border-white/16 pt-7 text-white lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
             <div className="type-body-lg space-y-5">
               <p>
-                I spend about 10% of my time on one project pro bono: a build
-                that creates genuine impact but might not have the budget to
-                access senior engineering talent.
+                I give about 10% of my time to one project that helps people or the environment. I do the work for free when the people behind it can’t afford a software engineer.
               </p>
               <p>
                 It is my way of paying it forward, using twenty-odd years of
@@ -157,7 +155,7 @@ export default function ForGoodPage() {
         </div>
       </section>
 
-      <div className="bg-[#183a34] px-6 py-12 text-white">
+      <div className="bg-studio px-6 py-12 text-white">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-3 text-center">
           <span className="h-px w-16 bg-[#d9bf69] sm:w-24" />
           <p className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">

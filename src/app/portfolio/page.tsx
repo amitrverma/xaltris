@@ -13,68 +13,68 @@ export const metadata = createPageMetadata({
     "Case studies, products, and enterprise platforms built by Amit Verma and Xaltris Technologies.",
   path: "/portfolio",
   label: "Selected Work",
-  socialTitle: "Proof beneath the interface.",
+  socialTitle: "Software I’ve built.",
   socialDescription:
-    "Selected startup, product, and enterprise platform work built with technical depth and product judgment.",
+    "Explore business applications, learning platforms and software I continue to maintain.",
 });
 
 const caseStudies = [
   {
-    category: "Operational products",
+    category: "Recruitment",
     title: "Veltrix Global Connect",
-    context: "Trusted B2B recruitment marketplace",
+    context: "Hiring across employers and agencies",
     summary:
-      "Built a governed marketplace connecting verified employers with verified recruitment agencies through structured mandates, KYB verification, candidate collaboration, task queues, and finance ledger visibility.",
+      "Employers and agencies used email and spreadsheets to manage hiring. I built a marketplace where verified partners can agree on a role, share candidates privately and track payments.",
     outcome:
-      "Turned fragmented hiring coordination across email, spreadsheets, and informal channels into auditable workflows for trust, mandate execution, collaboration, and commercial closeout.",
+      "Each partner can see what’s waiting for them and check the history of a hiring decision.",
     tags: ["Next.js and FastAPI", "PostgreSQL", "B2B marketplace"],
     pdfHref: "/case-studies/veltrix-case-study.pdf",
     websiteHref: "https://www.veltrixconnect.com/",
   },
   {
-    category: "Startup / AI work",
+    category: "Cloud training",
     title: "SarasAI Cloud Labs",
-    context: "AI-assisted governed multi-cloud lab generation platform",
+    context: "Hands-on labs for cloud courses",
     summary:
-      "Built a governed, agentic AI platform that turns natural-language learning objectives into reviewable lab specifications, learner instructions, grading rubrics, and infrastructure provisioning artifacts.",
+      "Instructors used to set up each exercise by hand. I built a tool that turns a lesson objective into instructions, a marking guide and a plan for the cloud resources students need.",
     outcome:
-      "Replaced ad-hoc lab authoring with an auditable LMS-integrated workflow grounded in approved AWS, Azure, and GCP service catalogues, with human review, lifecycle tracking, and controlled provisioning.",
+      "An instructor reviews the lab before it runs. The system uses approved services, records what it creates and cleans up afterwards.",
     tags: ["React, Vite, and Tailwind", "FastAPI", "Gemini", "ChromaDB", "PostgreSQL"],
     pdfHref: "/case-studies/sarasai-case-study.pdf",
     websiteHref: "https://cloud-lab-frontend-240554129702.us-central1.run.app/",
   },
   {
-    category: "Startup / AI work",
+    category: "Career development",
     title: "Better Corporate Life",
-    context: "Domain-specific AI assistant for career progression",
+    context: "Coaching between sessions",
     summary:
-      "Built a structured professional development platform that combines course video, guided exercises, AI-assisted reflection, accountability partners, and coach support for promotion readiness and leadership growth.",
+      "I built and continue to maintain a platform that brings courses, guided exercises and coaching together. Its AI assistant uses course material and each learner’s progress to guide reflection.",
     outcome:
-      "Moved career coaching beyond isolated generic LLM conversations by grounding AI interactions in curated domain content, retrieved user context, course progress, and longitudinal analytics.",
+      "Learners can pick up where they left off and see how their goals and challenges change over time.",
     tags: ["React and FastAPI", "PostgreSQL and pgvector", "OpenAI", "RAG"],
     pdfHref: "/case-studies/stocai-case-study.pdf",
     websiteHref: "https://www.bettercorporatelife.com/",
   },
   {
-    category: "Operational products",
+    category: "Business operations",
     title: "Ferox Tech Services",
-    context: "Visibility, workflow control, and AI-assisted quality",
+    context: "Internal tools and AI proofs of concept",
     summary:
-      "Built and validated Momentum for real-time performance visibility, Flow for workflow and operations management, Lexel for AI-assisted e-commerce content QA, and LiveContext for call-center agent assistance.",
+      "Built Momentum for performance tracking and Flow for task management. Two proofs of concept explored e-commerce content checks and live assistance for call centre agents.",
     outcome:
-      "Moved fragmented operational tracking toward live visibility, stronger workflow discipline, reduced manual coordination, and controlled AI experimentation.",
+      "The work demonstrated how to track tasks and flag quality issues. It did not progress to wider operational use.",
     tags: ["React and .NET", "Azure SQL", "Workflow and AI POCs"],
     pdfHref: "/case-studies/ferox-case-study.pdf",
     websiteHref: "https://www.ferox-ts.com/",
   },
   {
-    category: "Startup / AI work",
+    category: "Habit tracking",
     title: "Neurocient Labs",
-    context: "Behavioural intelligence platform for sustainable habit change",
+    context: "Finding patterns in daily habits",
     summary:
-      "Built a lightweight behavior-change platform that helps users make sense of identity-based tiny actions, daily check-ins, micro-challenges, notes, and friction moments over time.",
+      "I built a tool for recording small actions, daily check-ins and the things that get in the way of a new habit.",
     outcome:
-      "Turned everyday behavioural signals into calm weekly reflections that surface patterns, acknowledge effort, reduce self-judgment, and suggest realistic adjustments for steady progress.",
+      "A weekly reflection helps people see what worked, spot recurring obstacles and choose one adjustment to try.",
     tags: ["React and FastAPI", "PostgreSQL", "OpenAI", "Behavioural design"],
     pdfHref: "/case-studies/neurocient-case-study.pdf",
     websiteHref: "https://neurocient.com/",
@@ -106,36 +106,35 @@ function PdfAction({ href }: { href: string }) {
 export default function PortfolioPage() {
   return (
     <main className="min-h-screen bg-[#f7f2ea] text-[#162f2a]">
-      <section className="relative overflow-hidden bg-[#3f6759] px-6 py-16 text-white sm:py-20">
+      <section className="relative overflow-hidden bg-studio px-5 py-8 text-white md:px-6 md:py-20">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true"><div className="hero-grid" /></div>
-        <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-end lg:gap-16">
+        <div className="relative mx-auto grid max-w-7xl gap-4 md:gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-end lg:gap-16">
           <div>
             <p className="type-kicker text-[#d9bf69]">Selected work</p>
-            <h1 className="hero-primary-title mt-6 max-w-4xl text-white">Proof in working systems.</h1>
+            <h1 className="hero-primary-title mt-6 max-w-4xl text-balance text-white">Software I’ve built.</h1>
           </div>
-          <div className="border-t border-white/18 pt-6 lg:mb-2">
+          <div className="border-t border-white/18 pt-4 md:pt-6 lg:mb-2">
             <p className="type-lead max-w-xl text-white">
-              Startup products and enterprise platforms built around real workflows, showing the same pattern throughout: senior judgment translated into working software.
+              Explore tools for recruiting, cloud training, career coaching and day-to-day business operations.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="px-6 py-20 sm:py-24">
+      <section className="px-4 py-6 md:px-6 md:py-24">
         <div className="mx-auto max-w-7xl">
             <section id="startup-ai-work" className="scroll-mt-28">
-              <div className="mb-8 grid gap-6 lg:grid-cols-[0.72fr_1.28fr] lg:items-end lg:gap-16">
+              <div className="mb-8 hidden gap-6 md:grid lg:grid-cols-[0.72fr_1.28fr] lg:items-end lg:gap-16">
                 <div>
                   <p className="type-kicker text-[#a53f43]">
-                    Current Xaltris work
+                    Xaltris Technologies
                   </p>
                   <h2 className="type-section-title mt-4 text-[#162f2a]">
-                    Startup and AI case studies.
+                    Selected projects.
                   </h2>
                 </div>
                 <p className="type-body-lg max-w-2xl text-[#53675f] lg:justify-self-end">
-                  Senior product judgment, hands-on execution, and focused AI
-                  productization for founder-led teams.
+                  Each project starts with a task someone needed to do. Explore how the software helps and what went into building it.
                 </p>
               </div>
 
@@ -144,7 +143,7 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      <section id="featured-foundation" className="scroll-mt-28 bg-[#315348] px-6 py-20 text-white sm:py-24">
+      <section id="featured-foundation" className="scroll-mt-28 bg-studio px-6 py-20 text-white sm:py-24">
         <div className="mx-auto max-w-7xl">
               <article className="rounded-lg border border-[#d7ddd6] bg-white p-6 text-[#162f2a] shadow-[0_18px_45px_-36px_rgba(22,47,42,0.55)] sm:p-8">
                 <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
@@ -166,16 +165,10 @@ export default function PortfolioPage() {
 
                 <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_0.82fr]">
                   <p className="type-lead text-[#334c45]">
-                    A long-running body of enterprise work: workflow systems,
-                    operational intelligence platforms, quality and audit tools,
-                    performance systems, and internal utilities used at
-                    organizational scale.
+                    Earlier in my career, I worked with teams building systems for day-to-day operations, quality checks, audits and performance reporting.
                   </p>
                   <p className="type-body-lg border-l border-[#d7ddd6] pl-5 text-[#53675f]">
-                    Replaced fragile Excel-driven workflows, improved visibility
-                    and auditability, supported thousands of users, and created
-                    sustained gains in cycle time, capacity, and managerial
-                    confidence.
+                    These systems helped thousands of people move work out of spreadsheets, track progress and see where delays were building up.
                   </p>
                 </div>
 
@@ -196,11 +189,7 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      <SiteCta
-        eyebrow="Your product could be next"
-        title="Bring me the workflow that needs to become software."
-        copy="The first conversation is about the business problem, the stage you are at, and what a useful next step would look like."
-      />
+      <SiteCta />
     </main>
   );
 }

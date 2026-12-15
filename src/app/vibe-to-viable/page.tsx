@@ -11,70 +11,68 @@ import {
 import { createPageMetadata } from "../../lib/site-metadata";
 
 const hardeningAreas = [
-  { title: "Security boundaries", copy: "Strengthen authentication, authorization, secrets, data exposure, unsafe endpoints, and obvious abuse paths.", Icon: ShieldCheck },
-  { title: "Data safety", copy: "Protect validation, integrity, destructive operations, migrations, backups, and the places bad input can create bad state.", Icon: Wrench },
-  { title: "Reliability", copy: "Improve error handling, third-party failure behavior, recovery paths, and the product's ability to fail safely.", Icon: Gauge },
-  { title: "Change confidence", copy: "Add the tests, deployment checks, and structural improvements needed to change the product without quietly breaking it.", Icon: CheckCircle2 },
-  { title: "Production visibility", copy: "Add useful logging, monitoring, and diagnostic context so failures become visible and actionable.", Icon: Eye },
-  { title: "Right-sized foundations", copy: "Remove the constraints that threaten the next stage without rebuilding the product or engineering for imaginary scale.", Icon: FileSearch },
+  { title: "Account access", copy: "I check that people can only see and change the information they’re allowed to access.", Icon: ShieldCheck },
+  { title: "Data protection", copy: "I check how the app handles mistakes, deletions and backups so you have a way to recover lost data.", Icon: Wrench },
+  { title: "Interrupted tasks", copy: "I test what happens if a connection drops or a customer presses Submit twice.", Icon: Gauge },
+  { title: "Safer updates", copy: "I add tests for the tasks people rely on so you can spot problems before releasing a change.", Icon: CheckCircle2 },
+  { title: "Early warnings", copy: "I set up alerts and logs so you can tell when something breaks and trace the cause.", Icon: Eye },
+  { title: "Room to grow", copy: "I look for the parts likely to slow down as more people use the app and explain which ones need attention now.", Icon: FileSearch },
 ];
 
 const stages = [
-  { label: "01", title: "Locate the consequential risks", copy: "A focused review establishes what is safe, what is fragile, and where hardening will create the most useful change." },
-  { label: "02", title: "Harden the critical paths", copy: "Fix the security, data, reliability, and structural problems that could damage users, trust, or delivery momentum." },
-  { label: "03", title: "Prove the stronger behavior", copy: "Add tests, operational signals, and deployment confidence around the flows that now need to survive real use." },
-  { label: "04", title: "Leave the product easier to evolve", copy: "Document the important decisions and leave a clear view of what is strong now, what can wait, and what to watch next." },
+  { label: "01", title: "Walk through the app", copy: "You show me what people need to do and where you’re unsure the app will hold up." },
+  { label: "02", title: "Agree on priorities", copy: "I explain which problems could affect users or their data. We decide what to fix before launch." },
+  { label: "03", title: "Fix and test", copy: "I make the changes, repeat the steps that caused each problem and check that the rest of the workflow still works." },
+  { label: "04", title: "Review the result", copy: "I show you what changed, how to verify it and which issues still need watching." },
 ];
 
 const outcomes = [
-  "Critical user and data boundaries are enforced more deliberately.",
-  "Important failures become visible, traceable, and safer to recover from.",
-  "The next product change is less likely to damage something that already works.",
-  "The existing product and momentum are preserved wherever that is responsible.",
+  "Access checks protect each user’s account and data.",
+  "Logs and alerts help you spot failures, trace the cause and recover safely.",
+  "Automated tests flag changes that break a feature people rely on.",
+  "You keep the parts that work and replace only what needs to change.",
 ];
 
 const fit = [
-  "You used Claude, Cursor, Lovable, Replit, Bolt, or similar tools to build a working product.",
-  "You have users, pilots, or a launch close enough that production behavior now matters.",
-  "You want the engineering strengthened without automatically starting again.",
-  "You want one senior person accountable for both judgment and targeted remediation.",
+  "You built a working app with tools like Cursor, Claude, Lovable or Replit.",
+  "You’re about to invite customers or start a pilot.",
+  "You want someone to fix and test the app before more people rely on it.",
 ];
 
 const notFit = [
-  "You only have an idea and need the first version built.",
-  "You want a generic code-quality score without implementation work.",
-  "You want the cheapest possible patch regardless of future consequences.",
-  "You need an ongoing staffed development team rather than a focused intervention.",
+  "You need someone to build the first version from an idea.",
+  "You only want a report on code quality.",
+  "You need a full team to develop and support the product long term.",
 ];
 
 export const metadata = createPageMetadata({
   title: "Vibe to Viable",
-  description: "Targeted engineering hardening for AI-built MVPs that need stronger security, data safety, reliability, production visibility, and change confidence.",
+  description: "Amit Verma reviews, fixes and tests your AI-built application before launch, focusing on access, data protection and reliability.",
   path: "/vibe-to-viable",
   label: "Vibe to Viable",
-  socialTitle: "Your AI-built MVP works. Now make it dependable.",
-  socialDescription: "Harden an AI-built MVP for real users without discarding the product momentum already created.",
+  socialTitle: "Your AI-built app works. Now make it dependable.",
+  socialDescription: "Find and fix problems before customers depend on your app.",
 });
 
 export default function VibeToViablePage() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#3f6759] text-white">
-      <section className="relative overflow-hidden bg-[#3f6759] px-6 py-16 sm:py-20">
+    <main className="min-h-screen overflow-x-hidden bg-studio text-white">
+      <section className="relative overflow-hidden bg-studio px-6 py-16 sm:py-20">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true"><div className="hero-grid" /></div>
         <div className="relative mx-auto max-w-7xl border-b border-white/18 pb-12 sm:pb-14">
           <div className="max-w-5xl">
-            <p className="type-kicker text-[#d9bf69]">Vibe to Viable · Product hardening</p>
+            <p className="type-kicker text-[#d9bf69]">Vibe to Viable</p>
             <h1 className="hero-primary-title mt-6 max-w-[13ch] text-white">
-              Your AI-built MVP works.
+              Your AI-built app works.
               <span className="mt-3 block text-[clamp(1.28rem,5.75vw,4.5rem)] leading-[1.02] text-[#d9bf69] min-[380px]:text-[clamp(1.45rem,6.4vw,4.5rem)] sm:text-[0.68em]">Now make it dependable.</span>
             </h1>
-            <p className="type-lead mt-8 max-w-2xl text-white/94">I strengthen the parts of an AI-built product that can damage trust when real users arrive: security boundaries, data safety, failure behavior, production visibility, and confidence in future changes.</p>
-            <p className="type-body-lg mt-5 max-w-2xl border-l border-white/30 pl-5 text-white/86">A focused review identifies where intervention matters. The center of the engagement is the hardening work that follows.</p>
+            <p className="type-lead mt-8 max-w-2xl text-white/94">You’ve built a working app with AI. Before you invite customers, I check what could go wrong, fix the most important problems and test the changes.</p>
+            <p className="type-body-lg mt-5 max-w-2xl border-l border-white/30 pl-5 text-white/86">We keep what works. I’ll explain what needs to change now and what can wait.</p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-md border border-[#a53f43] bg-[#a53f43] px-7 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8f3438] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
-                Discuss product hardening<ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                Tell me about your app<ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               </Link>
-              <a href="#hardening" className="inline-flex items-center justify-center rounded-md border border-white/28 bg-white/10 px-7 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/45 hover:bg-white/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">See what gets strengthened</a>
+              <a href="#hardening" className="inline-flex items-center justify-center rounded-md border border-white/28 bg-white/10 px-7 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/45 hover:bg-white/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">See what I check</a>
             </div>
           </div>
         </div>
@@ -84,9 +82,9 @@ export default function VibeToViablePage() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
             <div>
-              <p className="type-kicker text-[#a53f43]">What gets hardened</p>
-              <h2 className="type-section-title mt-5 max-w-xl text-[#183a34]">Strengthen what real use will expose.</h2>
-              <p className="type-body-lg mt-6 max-w-lg text-[#334c45]">The goal is not to make every line elegant. It is to change the product where weak engineering can become lost data, broken trust, repeated incidents, or a product nobody can safely extend.</p>
+              <p className="type-kicker text-[#a53f43]">What I check</p>
+              <h2 className="type-section-title mt-5 max-w-xl text-[#183a34]">What happens outside the demo?</h2>
+              <p className="type-body-lg mt-6 max-w-lg text-[#334c45]">A demo shows that a customer can place an order. It may leave you wondering whether they can see another customer’s order or accidentally pay twice.</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {hardeningAreas.map(({ title, copy, Icon }) => (
@@ -101,13 +99,13 @@ export default function VibeToViablePage() {
         </div>
       </section>
 
-      <section className="bg-[#315348] px-6 py-20 sm:py-24">
+      <section className="bg-studio px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
             <div>
-              <p className="type-kicker text-[#d9bf69]">How the work moves</p>
-              <h2 className="type-section-title mt-5 max-w-xl text-white">Diagnose briefly. Harden deliberately.</h2>
-              <p className="type-body-lg mt-6 max-w-lg text-white/88">The initial review prevents effort being wasted on cosmetic cleanup. Most of the work is spent changing and proving the product where it materially needs to become stronger.</p>
+              <p className="type-kicker text-[#d9bf69]">How I work</p>
+              <h2 className="type-section-title mt-5 max-w-xl text-white">From a working demo to a tested app.</h2>
+              <p className="type-body-lg mt-6 max-w-lg text-white/88">We start with the tasks that matter most to your users. You’ll see each fix in the app and know how to check it yourself.</p>
             </div>
             <ol className="grid gap-5 sm:grid-cols-2">
               {stages.map(({ label, title, copy }) => (
@@ -122,15 +120,15 @@ export default function VibeToViablePage() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 text-[#162f2a] sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+      <section className="bg-white px-6 py-14 text-[#162f2a] sm:py-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <div>
             <p className="type-kicker text-[#a53f43]">What changes</p>
-            <h2 className="type-section-title mt-5 max-w-xl">A product better prepared for users, incidents, and the next release.</h2>
+            <h2 className="type-section-title mt-5 max-w-xl text-balance">Ready for real users and the next release.</h2>
           </div>
-          <ul className="rounded-xl border border-[#d7ddd6] bg-[#f7f2ea] p-7 sm:p-8">
+          <ul className="rounded-xl border border-[#d7ddd6] bg-[#f7f2ea] px-6 py-2 sm:px-8 sm:py-3">
             {outcomes.map((outcome) => (
-              <li key={outcome} className="flex gap-3 border-t border-[#d7ddd6] pt-5 first:border-t-0 first:pt-0">
+              <li key={outcome} className="flex gap-3 border-t border-[#d7ddd6] py-4 first:border-t-0">
                 <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#cc595a]" aria-hidden="true" />
                 <span className="type-body-lg text-[#334c45]">{outcome}</span>
               </li>
@@ -139,12 +137,12 @@ export default function VibeToViablePage() {
         </div>
       </section>
 
-      <section className="bg-[#315348] px-6 py-20 sm:py-24">
+      <section className="bg-studio px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
             <div>
-              <p className="type-kicker text-[#d9bf69]">Good fit / bad fit</p>
-              <h2 className="type-section-title mt-5 max-w-xl text-white">For founders who want to preserve momentum and strengthen what they have.</h2>
+              <p className="type-kicker text-[#d9bf69]">When to use Vibe to Viable</p>
+              <h2 className="type-section-title mt-5 max-w-xl text-white">Is this right for your app?</h2>
             </div>
             <div className="grid gap-5 md:grid-cols-2">
               <FitList title="Good fit" items={fit} />
@@ -155,15 +153,15 @@ export default function VibeToViablePage() {
       </section>
 
       <section className="bg-[#f7f2ea] px-6 py-20 text-[#162f2a] sm:py-24">
-        <div className="mx-auto max-w-7xl rounded-lg bg-[#183a34] px-8 py-10 text-white shadow-[0_22px_70px_-32px_rgba(32,53,48,0.85)] sm:px-10">
+        <div className="mx-auto max-w-7xl rounded-lg bg-studio px-8 py-10 text-white shadow-[0_22px_70px_-32px_rgba(32,53,48,0.85)] sm:px-10">
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <p className="type-kicker text-[#d9bf69]">Vibe to Viable</p>
-              <h2 className="type-section-title mt-4 max-w-3xl text-white">Keep the momentum.<span className="block text-[#d9bf69]">Strengthen the product underneath it.</span></h2>
-              <p className="type-body-lg mt-5 max-w-3xl text-white/88">Start with the product as it exists. I will identify the consequential risks, harden what matters, and leave the system safer to use and change.</p>
+              <h2 className="type-section-title mt-4 max-w-3xl text-white">What needs to work on launch day?</h2>
+              <p className="type-body-lg mt-5 max-w-3xl text-white/88">Tell me what the app does, who will use it and what worries you most about launch.</p>
             </div>
             <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-md border border-[#a53f43] bg-[#a53f43] px-7 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8f3438] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
-              Discuss product hardening<ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+              Tell me about your app<ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
         </div>

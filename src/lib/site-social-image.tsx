@@ -154,7 +154,7 @@ export function renderSiteSocialImage({
             color: '#315348',
           }}
         >
-          <div style={{ display: 'flex' }}>Product Build · Fractional CTO</div>
+          <div style={{ display: 'flex' }}>Powered by AI, Shaped by OI.</div>
           <div style={{ display: 'flex', color: '#a53f43' }}>xaltris.com</div>
         </div>
       </div>

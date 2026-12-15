@@ -1,0 +1,35 @@
+@media (max-width: 47.999rem) {
+  html { scroll-padding-block: 4rem calc(4.5rem + env(safe-area-inset-bottom)); }
+  #quick-contact { padding-bottom: calc(.5rem + env(safe-area-inset-bottom)); }
+  body:has(#quick-contact) > footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  body:has(input:focus, textarea:focus, [contenteditable]:focus) #quick-contact { display: none; }
+  .studio-hero, .studio-section { padding-block: 2rem; }
+  .studio-label, .type-kicker { font-size: .72rem; letter-spacing: .14em; }
+  .studio-label { margin-bottom: .8rem; }
+  .studio-split { gap: 1rem; }
+  .studio-section .type-section-title { font-size: clamp(1.8rem, 7.6vw, 2.2rem); }
+  .studio-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; }
+  .type-body-lg, .type-body, .type-lead { font-size: 1rem; line-height: 1.55; }
+  .studio-portrait {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding-top: 1rem;
+    border-top: 1px solid #ffffff40;
+  }
+  .studio-portrait::before { display: none; }
+  .studio-portrait img {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    outline: 1px solid var(--brand-gold);
+    outline-offset: 3px;
+  }
+  .studio-portrait figcaption { display: grid; gap: .125rem; margin-top: 0; }
+  .bg-studio .type-kicker, .bg-studio .type-meta, .studio-hero .type-kicker, .studio-home h3 span.text-3xl { color: #ffe596; }
+  .contact-page textarea { height: 7.5rem; }
+  body > footer a { min-height: 44px; display: inline-flex; align-items: center; }
+}

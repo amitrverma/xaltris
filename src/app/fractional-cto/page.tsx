@@ -14,81 +14,72 @@ import SiteCta from "../../components/SiteCta";
 import { createPageMetadata } from "../../lib/site-metadata";
 
 const changes = [
-  "Clearer technology decisions",
-  "More predictable delivery",
-  "Stronger engineering capability",
-  "Fewer avoidable production risks",
+  "You know who makes each technical decision.",
+  "Your team can explain what will ship next and why.",
+  "Engineers can resolve more issues without waiting for you.",
+  "You hear about risks while there’s still time to act.",
 ];
 
 const responsibilityAreas = [
   {
     number: "01",
     label: "Direction",
-    title: "Make the important technical choices.",
-    copy: "Architecture, platform, security, data, integration, and roadmap decisions grounded in the business.",
+    title: "Decide what to build first.",
+    copy: "I help you weigh a new feature against the cost of fixing a system that keeps slowing the team down.",
     Icon: Compass,
   },
   {
     number: "02",
     label: "Delivery",
-    title: "Keep priorities connected to execution.",
-    copy: "Surface blockers, resolve trade-offs, and intervene when delivery is at risk.",
+    title: "Make a realistic release plan.",
+    copy: "I work with your engineers to break down the work and identify what could delay a release.",
     Icon: Gauge,
   },
   {
     number: "03",
     label: "Team",
-    title: "Strengthen the team that already exists.",
-    copy: "Improve review quality, technical judgment, ways of working, and internal capability.",
+    title: "Help engineers take the lead.",
+    copy: "I mentor engineers through design and code reviews and help you decide which skills to hire for next.",
     Icon: UsersRound,
   },
   {
     number: "04",
     label: "Reliability",
-    title: "Prepare the product for real use.",
-    copy: "Improve production readiness, observability, maintainability, resilience, and control of technical debt.",
+    title: "Prevent repeat incidents.",
+    copy: "After an outage, I help the team find the cause, test the fix and set up an earlier warning.",
     Icon: ShieldCheck,
   },
 ];
 
 const connection = [
-  ["01", "Business priorities", "What must change"],
-  ["02", "Technical direction", "What matters now"],
-  ["03", "Team execution", "How work moves"],
-  ["04", "Production outcomes", "What survives use"],
+  ["01", "Understand the delay", "Where do changes get stuck?"],
+  ["02", "Find the cause", "Is the team waiting on reviews, tests or decisions?"],
+  ["03", "Try a change", "Could another engineer review and approve routine changes?"],
+  ["04", "Check the result", "Did the next release go out sooner without more defects?"],
 ];
 
 const fit = [
-  "You already have engineers, but important technology decisions need a clear senior owner.",
-  "Business priorities and engineering execution are drifting apart.",
-  "Delivery risks, technical trade-offs, or production concerns are becoming harder to control.",
-  "You want the existing team to build stronger judgment and become less dependent on escalation.",
-];
-
-const workingPractices = [
-  ["Product and technology roadmap", "Translate business priorities into an achievable technical sequence and make the trade-offs visible."],
-  ["Architecture and integration decisions", "Review the choices that are expensive to reverse and keep the system appropriate for its real stage."],
-  ["Delivery and risk reviews", "Surface blockers, dependencies, and quality risks early enough for the team to act on them."],
-  ["Engineering capability", "Improve review quality, mentoring, hiring decisions, ownership, and the team's ability to solve harder problems independently."],
-  ["Production health", "Use incidents, observability, reliability signals, and technical debt to decide where engineering attention belongs."],
-  ["Founder and stakeholder translation", "Make technical consequences understandable so business decisions are made with the right context."],
+  "Important decisions keep landing on your desk.",
+  "Adding engineers hasn’t made delivery more predictable.",
+  "The same problems keep disrupting customers.",
+  "You need help deciding who to hire next.",
 ];
 
 export const metadata = createPageMetadata({
-  title: "Fractional CTO for Founder-Led Product Teams",
+  title: "Fractional CTO for Growing Engineering Teams",
   description:
-    "Ongoing senior technology leadership for founders and engineering teams: technical direction, delivery leadership, stronger engineering capability, and production health.",
+    "Build and scale your engineering team with support on architecture, delivery practices, mentoring and production reliability.",
   path: "/fractional-cto",
   label: "Fractional CTO",
-  socialTitle: "Senior technology leadership for teams already building.",
+  socialTitle: "Build and scale your engineering team.",
   socialDescription:
-    "Connect business priorities to technical direction, team execution, engineering capability, and production outcomes.",
+    "Get part-time technical leadership for hiring, software design and more reliable releases.",
 });
 
 export default function FractionalCtoPage() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#f7f2ea] text-[#162f2a]">
-      <section className="relative overflow-hidden bg-[#3f6759] px-6 py-16 text-white sm:py-20">
+      <section className="relative overflow-hidden bg-studio px-6 py-16 text-white sm:py-20">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="hero-grid" />
           <div className="absolute -right-20 top-8 h-72 w-72 rounded-full bg-[#d9bf69]/10 blur-3xl" />
@@ -97,26 +88,24 @@ export default function FractionalCtoPage() {
         <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:items-end lg:gap-20">
           <div>
             <p className="type-kicker text-[#d9bf69]">
-              Fractional CTO · Continuous technology partnership
+              Fractional CTO
             </p>
             <h1 className="hero-primary-title mt-6 max-w-5xl text-white">
-              Senior technology leadership
-              <span className="block text-[#d9bf69]">for teams already building.</span>
+              Build and scale
+              <span className="block text-[#d9bf69]">your engineering team.</span>
             </h1>
           </div>
 
           <div className="border-t border-white/20 pt-6 lg:mb-2">
             <p className="type-lead max-w-2xl text-white/94">
-              I work alongside founders and existing engineering teams as their
-              Fractional CTO—connecting business priorities to technical direction
-              and helping the team deliver with greater confidence.
+              I work part-time as your chief technology officer. Your engineers build the software. I help them make technical decisions, plan releases and take on more responsibility as the team grows.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-md border border-[#a53f43] bg-[#a53f43] px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#8f3438] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
               >
-                Discuss your technology priorities
+                Tell me about your team
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
@@ -131,12 +120,12 @@ export default function FractionalCtoPage() {
         </div>
       </section>
 
-      <section className="bg-[#183a34] px-6 py-16 text-white sm:py-20">
+      <section className="bg-studio px-6 py-16 text-white sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.62fr_1.38fr] lg:items-center lg:gap-16">
           <div>
             <p className="type-kicker text-[#d9bf69]">What changes</p>
             <h2 className="type-section-title mt-5 max-w-lg text-white">
-              Technology gets a clear owner.
+              What you can expect.
             </h2>
           </div>
           <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -154,15 +143,13 @@ export default function FractionalCtoPage() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end lg:gap-16">
             <div>
-              <p className="type-kicker text-[#a53f43]">The connection</p>
+              <p className="type-kicker text-[#a53f43]">An example</p>
               <h2 className="type-section-title mt-5 max-w-xl">
-                Senior judgment stays close to the work.
+                Why are releases taking longer?
               </h2>
             </div>
             <p className="type-body-lg max-w-2xl text-[#334c45] lg:justify-self-end">
-              Decisions, architecture, delivery, team capability, and production
-              health are treated as one connected responsibility—not separate
-              conversations that drift apart.
+              Before you hire another engineer, I’d look at what happened to the last few changes. A long wait for one person’s approval can hold up an entire team.
             </p>
           </div>
 
@@ -183,7 +170,7 @@ export default function FractionalCtoPage() {
           <div className="max-w-3xl">
             <p className="type-kicker text-[#a53f43]">What I take responsibility for</p>
             <h2 className="type-section-title mt-5">
-              Direction, delivery, team strength, and reliability.
+              How I help your team.
             </h2>
           </div>
 
@@ -204,43 +191,23 @@ export default function FractionalCtoPage() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
-          <div>
-            <p className="type-kicker text-[#a53f43]">What this looks like in practice</p>
-            <h2 className="type-section-title mt-5 max-w-xl">Leadership embedded in the decisions and work that already exist.</h2>
-            <p className="type-body-lg mt-6 max-w-lg text-[#334c45]">This is not a parallel strategy track. The work happens around the real product, roadmap, engineers, delivery pressure, and production constraints.</p>
-          </div>
-          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
-            {workingPractices.map(([title, copy], index) => (
-              <article key={title} className="border-t border-[#d7ddd6] pt-5">
-                <p className="type-meta text-[#a53f43]">{String(index + 1).padStart(2, "0")}</p>
-                <h3 className="type-card-title mt-3">{title}</h3>
-                <p className="type-body mt-3 text-[#53675f]">{copy}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#315348] px-6 py-20 text-white sm:py-24">
+      <section className="bg-studio px-6 py-20 text-white sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
           <div>
             <p className="type-kicker text-[#d9bf69]">When this is useful</p>
             <h2 className="type-section-title mt-5 max-w-xl text-white">
-              For founder-led teams with engineers and real constraints.
+              Does this sound familiar?
             </h2>
             <p className="type-body-lg mt-6 max-w-lg text-white/88">
-              Fractional CTO support adds senior ownership around the team you
-              already have. It is not a replacement for the engineers doing the work.
+              If your team needs ongoing technical direction and you’re not ready for a full-time chief technology officer, I can work alongside your engineers on a part-time basis.
             </p>
             <Link href="/case-studies/corporate-longitudinal-case-study.pdf" className="mt-6 inline-flex items-center gap-2 font-semibold text-white underline decoration-white/35 underline-offset-4 hover:decoration-white">
-              See the enterprise leadership foundation
+              Read about my earlier work
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="rounded-xl border border-white/18 bg-[#183a34] p-7 sm:p-8">
+          <div className="rounded-xl border border-white/18 bg-studio p-7 sm:p-8">
             <Network className="h-8 w-8 text-[#d9bf69]" strokeWidth={1.8} aria-hidden="true" />
             <ul className="mt-6 space-y-5">
               {fit.map((item) => (
@@ -255,9 +222,9 @@ export default function FractionalCtoPage() {
       </section>
 
       <SiteCta
-        eyebrow="Bring the real constraints"
-        title="Bring the product, the team, and the decisions that need ownership."
-        copy="We will work out where senior technology leadership can create the most useful change."
+        eyebrow="Start a conversation"
+        title="Where is your team getting stuck?"
+        copy="Tell me who’s on the team and which decision or delivery problem you need help with."
         action="Discuss Fractional CTO support"
       />
     </main>

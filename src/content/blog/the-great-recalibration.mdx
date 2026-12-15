@@ -1,0 +1,200 @@
+---
+title: "The Great Recalibration"
+description: "A year of AI-assisted product building changed what I look for in engineers: less stack recall, more judgment, specification, verification, and end-to-end ownership."
+date: "2026-11-19"
+author: "Amit Verma"
+---
+
+<p className="fermat-lead-paragraph">A year ago, I argued that AI would push engineering hiring back toward fundamentals. The direction was right. The explanation was incomplete.</p>
+
+I thought AI would automate more of the *how* and leave the *what* and *why* to people. That still sounds sensible. It is also too tidy for what happened next.
+
+By late 2026, coding agents can inspect a repository, propose a plan, change multiple files, run tests, use external tools, review their own work, and keep going for hours. The boundary between thinking and execution is no longer clean. AI participates in both.
+
+After a year of building products this way, my conclusion is sharper:
+
+> The scarce skill is no longer producing code. It is maintaining the truth of the product while code is produced at extraordinary speed.
+
+That truth includes the user problem, the constraints, the data, the failure modes, the acceptance criteria, and the consequences of getting a decision wrong. AI can help with every one of these. It cannot be accountable for any of them.
+
+That changes the engineer we should hire, the interviews we should run, and the meaning of seniority itself.
+
+## What a Year of AI Assisted Building Taught Me
+
+The first surprise was how quickly AI moved beyond autocomplete.
+
+It is now useful across the product cycle: exploring an unfamiliar codebase, comparing implementation options, drafting interfaces, writing migrations, generating tests, tracing defects, reviewing logs, preparing release notes, and tightening documentation. In a small, experienced team, this collapses many handoffs. One person can move from product conversation to working software without losing the thread between them.
+
+That is real leverage. It has allowed me to return to hands-on building after years in engineering leadership and to work across product, architecture, implementation, security, deployment, and operations in the same loop.
+
+The second surprise was that speed creates a different class of problems.
+
+When producing a plausible implementation becomes cheap, it becomes easy to create the wrong thing with great momentum. An ambiguous sentence can turn into a database schema, six endpoints, a polished interface, and a deployment pipeline before anyone notices that the underlying workflow was misunderstood.
+
+AI does not remove ambiguity. It gives ambiguity an implementation budget.
+
+The third surprise was how much of the work moved into verification. A generated change may compile, pass its local tests, and still be wrong at the system boundary. The permission check may be in the UI but absent from the API. The migration may work on an empty database but lock a live table. The retry may make an operation run twice. The happy path may look complete while auditability, recovery, and support have quietly disappeared.
+
+The better the output looks, the more disciplined the review must become.
+
+The final surprise was that the best results did not come from better prompting alone. They came from a better engineering environment: clear product intent, small changes, explicit constraints, executable tests, observable systems, reliable automation, and fast feedback. AI amplified the quality of that environment. It also amplified its weaknesses.
+
+This matches the broader evidence. [DORA's research](https://dora.dev/research/2025/dora-report/) describes AI as an amplifier of an organization's existing strengths and weaknesses. [GitHub's 2026 data](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/) shows that agents increasingly start the work while review becomes the point where developers shape what lands. The direction is clear even if [productivity studies still disagree](https://metr.org/blog/2026-02-24-uplift-update/) on the size of the gain: AI changes the workflow, but engineering discipline determines the result.
+
+## The New Unit of Engineering Value
+
+For a long time, we used code production as a proxy for engineering value. We hired for a stack, measured activity, and promoted people who could take on larger technical tasks.
+
+That proxy was always imperfect. AI has made the weakness impossible to ignore.
+
+The valuable unit is now a **verified outcome**.
+
+A verified outcome is not a pull request or a demo. It is a change that solves the intended problem, respects the system's constraints, behaves correctly at its boundaries, can be operated in production, and produces enough evidence for someone to trust it.
+
+The engineer's job is therefore expanding in both directions.
+
+Upstream, the engineer must improve the problem definition. What does the user actually need? Which rule is real and which is inherited habit? What should happen when data is incomplete? What would make the feature unsafe or misleading?
+
+Downstream, the engineer must prove the result. Which tests matter? What happens during a partial failure? How will we detect bad behavior? Can we reverse the change? Who will understand the system six months later?
+
+The code in the middle still matters. It is simply no longer the whole job, or even the best evidence that the job was done well.
+
+## What Fundamentals Mean Now
+
+The word *fundamentals* can sound like a return to algorithms, data structures, and computer science theory. Those remain useful, especially when performance or correctness depends on them. But the practical fundamentals of AI-assisted product building are broader.
+
+### Product reasoning
+
+Can the engineer turn a vague request into a precise problem? Can they separate the user need from the requested feature? Can they identify the smallest useful release and say what should wait?
+
+AI is excellent at elaborating a direction. The engineer must decide whether that direction deserves to be elaborated.
+
+### System boundaries
+
+Can they see where responsibility changes: browser to API, service to service, application to database, company to vendor, automated decision to human review? Most serious failures hide at these boundaries because each component can appear correct in isolation.
+
+Framework familiarity helps. Boundary awareness matters more.
+
+### Specification
+
+Can they express intent clearly enough that another person or an agent can act without inventing critical details? Good specifications are not long documents. They are explicit decisions, examples, constraints, and acceptance criteria.
+
+In an agentic workflow, specification is executable leverage. A vague task produces fast guesswork. A precise task produces work that can be checked.
+
+### Verification
+
+Can they design evidence rather than merely inspect output? That includes focused tests, type constraints, static analysis, security checks, migration rehearsal, production telemetry, and manual review where judgment is required.
+
+"The agent said it passed" is not evidence. Neither is a green test suite that never tested the risk.
+
+### Operational judgment
+
+Can they make sensible trade-offs about complexity, reliability, cost, security, and time? Can they distinguish a reversible shortcut from a structural liability? Can they decide when to ship, when to simplify, and when to stop?
+
+AI can generate options and critique a plan. Someone still owns the decision.
+
+### Learning across the stack
+
+No engineer needs to know every tool. They do need the confidence and method to cross a boundary when the problem demands it. AI makes unfamiliar territory easier to enter, but it does not tell you when your understanding is dangerously shallow.
+
+The strongest engineers use AI to extend their range without pretending that access to an answer is the same as mastery.
+
+## The Hiring Scorecard Has Changed
+
+Stack expertise has not become irrelevant. A team maintaining a complex Java platform still benefits from people who understand the JVM. A security product still needs deep security expertise. Specialist knowledge remains essential where the cost of shallow understanding is high.
+
+What has changed is the premium we should place on keyword alignment.
+
+If a capable engineer can become productive in a new framework with the help of AI, then "five years of Framework X" is a weaker hiring signal than it used to be. It tells us less about whether the person can take an ambiguous product problem and carry it safely into production.
+
+I would now hire against seven signals:
+
+1. **Problem framing.** They clarify the need before proposing the solution.
+2. **System thinking.** They notice boundaries, dependencies, and second-order effects.
+3. **Specification.** They convert intent into constraints and acceptance criteria.
+4. **Verification.** They know what evidence would make a change trustworthy.
+5. **Judgment.** They make proportionate trade-offs instead of applying rules mechanically.
+6. **Learning range.** They can enter an unfamiliar layer, learn enough, and recognize when they need deeper expertise.
+7. **Ownership.** They remain responsible after the code works on their machine.
+
+Communication runs through all seven. In AI-assisted work, clear thinking becomes visible in the instructions given, the questions asked, the review performed, and the explanation of the final decision.
+
+## Interviews Should Resemble the Work
+
+An interview that bans AI now measures a shrinking part of the job. An interview that allows unrestricted AI but checks only the final output measures even less.
+
+The useful question is not, "Can this person produce code without assistance?" It is, "Can this person use assistance without surrendering judgment?"
+
+That leads to a different interview design.
+
+### Start with ambiguity
+
+Give the candidate a short, incomplete product brief. Ask what they need to know before building. Strong candidates expose hidden actors, data rules, failure states, and trade-offs. Weak candidates rush toward an implementation.
+
+### Allow the tools
+
+Let candidates use the AI tools they would use at work. Observe how they create context, break down the task, challenge suggestions, and keep changes small enough to understand. Prompt cleverness is not the goal. Control of the work is.
+
+### Review a plausible but flawed change
+
+Provide an AI-generated patch that appears competent but contains a few consequential defects: a missing authorization check, a destructive migration, an idempotency bug, a misleading metric, or a test that proves the wrong behavior.
+
+Ask the candidate to review it. This reveals more than a blank-screen coding exercise because modern engineering increasingly begins with code that already exists.
+
+### Follow the change into production
+
+Ask how they would release, observe, and roll back the feature. What would they monitor? Which failure would wake them up? What evidence would convince them that users received the intended value?
+
+### Ask what they would not build
+
+Good engineers do not merely implement well. They reduce unnecessary implementation. A candidate who can remove a feature, buy a commodity capability, or simplify a workflow may create more value than one who writes the most impressive code.
+
+The result is a work sample about engineering rather than typing.
+
+## Seniority Is Becoming Easier to See
+
+AI does not make everyone senior. It makes the difference between levels more visible.
+
+A junior engineer with AI can produce a large change. The size of the change says little about their ability to understand it. A senior engineer may produce less code because they narrowed the problem, reused an existing capability, or prevented a risky design from being built.
+
+Seniority shows up in the quality of the loop:
+
+- how quickly the person finds the real constraint;
+- how deliberately they divide the work;
+- how they keep context accurate;
+- how they test the risky assumption;
+- how they respond when evidence contradicts the plan; and
+- how much complexity remains after the problem is solved.
+
+This creates a new responsibility for engineering leaders. If entry-level work is delegated wholesale to agents, we remove the tasks through which people once learned a system. Teams will need deliberate apprenticeship: reviewing generated changes, tracing production behavior, explaining decisions, handling small incidents, and gradually owning larger outcomes.
+
+We should not turn "AI native" into another inflated job requirement that expects junior candidates to arrive with senior judgment. Tool fluency can be learned quickly. Judgment still develops through feedback and consequence.
+
+## The Recalibration
+
+The original hiring question was, "What stack do you know?"
+
+The next question became, "Can you use AI?"
+
+Both are too small.
+
+The question for late 2026 is:
+
+> Can you turn an uncertain product need into a verified outcome, using every tool available, while remaining accountable for what happens next?
+
+That is the engineer AI makes more valuable.
+
+They may be a deep specialist, a full-cycle generalist, or something between the two. Their advantage is not that they remember more syntax or produce more code. It is that they preserve intent across the whole journey from idea to operation.
+
+AI has made software easier to start and easier to change. It has not made good products easy. If anything, the flood of plausible output has made clarity, restraint, and responsibility more important.
+
+The recalibration is not a return to the past. It is a clearer view of what engineering was supposed to be all along.
+
+## Sources
+
+- [DORA State of AI Assisted Software Development 2025](https://dora.dev/research/2025/dora-report/)
+- [DORA on moving from AI adoption to effective SDLC use](https://dora.dev/insights/balancing-ai-tensions/)
+- [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)
+- [METR on measuring developer productivity with late 2025 AI tools](https://metr.org/blog/2026-02-24-uplift-update/)
+
+*I work with founder-led teams as a fractional CTO and full-cycle product engineer, using AI to move from product ambiguity to dependable software without losing senior judgment along the way. If that is the kind of help you need, [let's talk](/contact).*
