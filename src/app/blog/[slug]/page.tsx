@@ -1,4 +1,5 @@
-// app/blog/[slug]/page.tsx
+import ShareLink from '@/components/ShareLink'
+import { blogSlugs } from '@/lib/blog-social-image'
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
@@ -8,11 +9,18 @@ import type { Metadata } from 'next'
 import JsonLd from '../../../components/JsonLd'
 import {
   AMIT_PERSON_ID,
+  cardUrl,
   DEFAULT_AUTHOR,
   ORGANIZATION_ID,
   SITE_URL,
   WEBSITE_ID,
 } from '../../../lib/site-metadata'
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return blogSlugs().map(slug => ({ slug }))
+}
 
 type PostData = {
   title?: string
@@ -85,10 +93,10 @@ export async function generateMetadata({
   const description = data.description ?? 'Read this blog post on xaltris.com'
   const author = data.author ?? DEFAULT_AUTHOR
   const postUrl = `${SITE_URL}/blog/${slug}`
-  const socialImageUrl = `${postUrl}/opengraph-image`
+  const socialImageUrl = cardUrl('/blog/' + slug)
 
   return {
-    title: `${title} | Blog`,
+    title,
     description,
     alternates: {
       canonical: postUrl,
@@ -110,6 +118,7 @@ export async function generateMetadata({
       images: [
         {
           url: socialImageUrl,
+          type: 'image/png',
           width: 1200,
           height: 630,
           alt: `${title} — Xaltris`,
@@ -123,7 +132,7 @@ export async function generateMetadata({
       description,
       images: [
         {
-          url: `${postUrl}/twitter-image`,
+          url: socialImageUrl,
           alt: `${title} — Xaltris`,
         },
       ],
@@ -131,12 +140,13 @@ export async function generateMetadata({
   }
 }
 
-function AuthorNote() {
+function AuthorNote({ url, title }: { url: string; title: string }) {
   return (
-    <aside className="mx-auto max-w-3xl border-t border-[var(--brand-gold)] px-6 py-10 font-sans text-base text-[var(--brand-ink)]">
+    <aside className="mx-auto max-w-3xl border-t border-[var(--brand-gold)] px-6 py-10 font-sans text-base text-foreground">
+      <ShareLink url={url} title={title} />
       <p>I’m Amit Verma. I run Xaltris, an AI-native, one-person software engineering team.</p>
       <Link href="/about" className="studio-link mr-6">My story →</Link>
-      <Link href="/how-i-help" className="studio-link">How I work with founders →</Link>
+      <Link href="/#engineering-engine" className="studio-link">How I work →</Link>
     </aside>
   )
 }
@@ -156,7 +166,7 @@ export default async function BlogPost({
   const description = data.description ?? 'Read this blog post on xaltris.com'
   const author = data.author ?? DEFAULT_AUTHOR
   const postUrl = `${SITE_URL}/blog/${slug}`
-  const socialImageUrl = `${postUrl}/opengraph-image`
+  const socialImageUrl = cardUrl('/blog/' + slug)
   const modifiedDate = data.updated ?? data.date
   const articleStructuredData = {
     '@context': 'https://schema.org',
@@ -193,14 +203,14 @@ export default async function BlogPost({
     return (
       <>
         <JsonLd data={articleStructuredData} />
-        <main className="fermat-post min-h-screen bg-[#f7f2ea] text-[#162f2a]">
+        <main className="fermat-post min-h-screen bg-[#f7f2ea] text-foreground">
           <article className="blog-essay fermat-article">
             <BlogPostHeader data={data} title={title} />
             <div className="fermat-article-content">
               <MDXRemote source={articleContent} />
             </div>
           </article>
-        <AuthorNote />
+        <AuthorNote url={postUrl} title={title} />
         </main>
       </>
     )
@@ -209,26 +219,15 @@ export default async function BlogPost({
   return (
     <>
       <JsonLd data={articleStructuredData} />
-      <main className="min-h-screen bg-[#f7f2ea] text-[#162f2a] transition-colors duration-300">
+      <main className="min-h-screen bg-[#f7f2ea] text-foreground transition-colors duration-300">
         <article className="blog-essay">
           <BlogPostHeader data={data} title={title} />
           <div className="blog-essay-content">
             <MDXRemote source={articleContent} />
           </div>
         </article>
-        <AuthorNote />
+        <AuthorNote url={postUrl} title={title} />
       </main>
     </>
   )
-}
-
-export async function generateStaticParams() {
-  const blogDir = path.join(process.cwd(), 'src/content/blog')
-  const files = fs.readdirSync(blogDir)
-
-  return files
-    .filter((file) => file.endsWith('.mdx'))
-    .map((file) => ({
-      slug: file.replace(/\.mdx$/, ''),
-    }))
 }

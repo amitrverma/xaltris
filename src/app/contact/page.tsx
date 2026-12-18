@@ -1,5 +1,7 @@
 'use client'
 
+import { limits, parseEnquiry } from '../../lib/enquiry'
+import PageIntro from '@/components/PageIntro'
 import { useState } from 'react'
 import { Download, Mail, MessageCircle, Phone, Send } from 'lucide-react'
 import { contactPhoneE164, contactPhoneDisplay, whatsAppHref } from '../../lib/contact'
@@ -14,7 +16,7 @@ const contactChannels = [
 
 function ProfileDownload() {
   return (
-    <a href={companyProfileHref} download className="inline-flex min-h-11 items-center gap-2 font-semibold text-white underline decoration-white/35 underline-offset-4 hover:decoration-white md:mt-7">
+    <a href={companyProfileHref} download className="inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-[var(--brand-gold)] underline-offset-4 hover:decoration-current md:mt-7">
       <Download className="size-4 shrink-0" aria-hidden="true" />Download company profile
     </a>
   )
@@ -22,7 +24,7 @@ function ProfileDownload() {
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [status, setStatus] = useState<'idle' | 'loading' | 'sent' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'loading' | 'sent' | 'error' | 'invalid'>('idle')
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [event.target.name]: event.target.value })
@@ -31,15 +33,19 @@ export default function ContactPage() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (status === 'loading') return
+    const enquiry = parseEnquiry(form)
+    if (!enquiry) return setStatus('invalid')
     setStatus('loading')
 
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify(enquiry),
       })
 
+      if (response.status === 400 || response.status === 413) return setStatus('invalid')
       if (!response.ok) throw new Error('Contact request failed')
       setStatus('sent')
       setForm({ name: '', email: '', message: '' })
@@ -49,26 +55,25 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="contact-page bg-[#f7f2ea] text-[#162f2a]">
-      <section className="relative overflow-hidden bg-studio px-5 py-7 text-white md:px-6 md:py-20">
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true"><div className="hero-grid" /></div>
-        <div className="relative mx-auto grid max-w-7xl gap-5 md:gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-stretch lg:gap-16">
-          <div className="lg:flex lg:flex-col lg:justify-between">
-            <p className="type-kicker text-[#d9bf69]">Contact</p>
-            <h1 className="hero-primary-title mt-3 md:mt-6 max-w-4xl text-white">Let’s talk about your software.</h1>
+    <main className="contact-page bg-[var(--brand-cream)] text-foreground">
+      <PageIntro eyebrow="Contact">
+        <div className="grid gap-5 md:gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-stretch lg:gap-16">
+          <div className="lg:flex lg:flex-col">
+            <h1 className="font-display font-bold max-w-4xl text-foreground">Let’s talk about your software.</h1>
             <div className="hidden md:block"><ProfileDownload /></div>
           </div>
-          <form aria-label="Send me a message" onSubmit={handleSubmit} className="rounded-xl bg-white p-4 text-[#162f2a] shadow-[0_28px_80px_-42px_rgba(0,0,0,0.8)] sm:p-8 lg:flex lg:flex-col lg:p-5">
+          <form data-ph-no-capture="" aria-label="Send me a message" onSubmit={handleSubmit} className="rounded-xl bg-white p-4 text-foreground border border-[var(--brand-sage)] sm:p-8 lg:flex lg:flex-col lg:p-5">
             <h2 className="mb-3 font-display text-2xl font-bold md:hidden">Send me a message</h2>
             <div className="grid gap-3 md:gap-5 sm:grid-cols-2">
-              <label className="block"><span className="text-sm font-semibold">Name</span><input type="text" name="name" value={form.name} onChange={handleChange} required autoComplete="name" placeholder="Your name" className="mt-2 w-full rounded-md lg:mt-1 lg:py-2 border border-[#d7ddd6] bg-[#f7f2ea] px-4 py-3 outline-none transition focus:border-[#cc595a] focus:ring-2 focus:ring-[#cc595a]/25" /></label>
-              <label className="block"><span className="text-sm font-semibold">Email</span><input type="email" name="email" value={form.email} onChange={handleChange} required autoComplete="email" placeholder="you@example.com" className="mt-2 w-full rounded-md lg:mt-1 lg:py-2 border border-[#d7ddd6] bg-[#f7f2ea] px-4 py-3 outline-none transition focus:border-[#cc595a] focus:ring-2 focus:ring-[#cc595a]/25" /></label>
+              <label className="block"><span className="text-sm font-semibold">Name</span><input type="text" name="name" maxLength={limits.name} readOnly={status === 'loading'} value={form.name} onChange={handleChange} required autoComplete="name" placeholder="Your name" className="mt-2 w-full rounded-md lg:mt-1 lg:py-2 border border-[#d7ddd6] bg-[var(--brand-cream)] px-4 py-3 outline-none transition focus:border-[#cc595a] focus:ring-2 focus:ring-[#cc595a]/25" /></label>
+              <label className="block"><span className="text-sm font-semibold">Email</span><input type="email" name="email" maxLength={limits.email} readOnly={status === 'loading'} value={form.email} onChange={handleChange} required autoComplete="email" placeholder="you@example.com" className="mt-2 w-full rounded-md lg:mt-1 lg:py-2 border border-[#d7ddd6] bg-[var(--brand-cream)] px-4 py-3 outline-none transition focus:border-[#cc595a] focus:ring-2 focus:ring-[#cc595a]/25" /></label>
             </div>
-            <label className="mt-5 block lg:mt-3 lg:flex lg:flex-1 lg:flex-col"><span className="text-sm font-semibold">What do you need help with?</span><textarea name="message" value={form.message} onChange={handleChange} required rows={3} placeholder="What do you want to build or change? Who is it for?" className="mt-2 w-full rounded-md border border-[#d7ddd6] bg-[#f7f2ea] px-4 py-3 outline-none transition focus:border-[#cc595a] focus:ring-2 focus:ring-[#cc595a]/25 lg:mt-1 lg:flex-1 lg:py-2" /></label>
+            <label className="mt-5 block lg:mt-3 lg:flex lg:flex-1 lg:flex-col"><span className="text-sm font-semibold">What do you need help with?</span><textarea name="message" maxLength={limits.message} readOnly={status === 'loading'} value={form.message} onChange={handleChange} required rows={3} placeholder="What do you want to build or change? Who is it for?" className="mt-2 w-full rounded-md border border-[#d7ddd6] bg-[var(--brand-cream)] px-4 py-3 outline-none transition focus:border-[#cc595a] focus:ring-2 focus:ring-[#cc595a]/25 lg:mt-1 lg:flex-1 lg:py-2" /></label>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-3">
               <button type="submit" disabled={status === 'loading'} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md lg:py-2 bg-[#a53f43] px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#8f3438] disabled:cursor-not-allowed disabled:opacity-65"><Send className="h-4 w-4" />{status === 'loading' ? 'Sending…' : 'Send message'}</button>
               <div aria-live="polite" className="text-sm font-semibold">
-                {status === 'idle' && <p className="font-normal text-[#53675f]"></p>}
+                {status === 'idle' && <p className="font-normal text-[#53675f]">Please leave out passwords and private records.</p>}
+                {status === 'invalid' && <p className="text-[#a53f43]">Enter your name, a valid email address and a message.</p>}
                 {status === 'sent' && <p className="text-[#315348]">Message sent. I will reply by email.</p>}
                 {status === 'error' && <p className="text-[#a53f43]">That did not send. Email {contactEmail} directly.</p>}
               </div>
@@ -76,16 +81,16 @@ export default function ContactPage() {
           </form>
           <div className="md:hidden"><ProfileDownload /></div>
         </div>
-      </section>
+      </PageIntro>
 
-      <section className="px-4 py-5 md:px-6 md:py-24">
-        <div className="mx-auto max-w-7xl">
+      <section className="studio-section">
+        <div className="studio-wrap">
           <h2 className="type-kicker hidden text-[#a53f43] md:block">Choose a channel</h2>
 
           <div className="grid gap-2 md:mt-6 md:grid-cols-3 md:gap-5">
             {contactChannels.map(({ label, detail, value, href, Icon, external }) => (
               <a key={label} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} className="group flex min-h-14 items-center gap-3 md:min-h-[16rem] md:flex-col md:items-stretch md:justify-between rounded-xl border border-[#d7ddd6] bg-white px-3 py-2 md:p-6 shadow-[0_18px_45px_-38px_rgba(22,47,42,0.55)] transition-all hover:-translate-y-1 hover:border-[#cc595a]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc595a]/50">
-                <span className="inline-flex size-10 shrink-0 md:size-12 items-center justify-center rounded-full bg-[#f7f2ea] text-[#315348]"><Icon className="h-6 w-6" strokeWidth={1.9} /></span>
+                <span className="inline-flex size-10 shrink-0 md:size-12 items-center justify-center rounded-full bg-[var(--brand-cream)] text-[#315348]"><Icon className="h-6 w-6" strokeWidth={1.9} /></span>
                 <span className="hidden md:block"><span className="type-card-title block">{label}</span><span className="type-body mt-3 block text-[#53675f]">{detail}</span></span>
                 <span className="inline-flex grow items-center justify-between gap-2 md:grow-0 md:border-t border-[#d7ddd6] md:pt-5 text-sm font-semibold text-[#a53f43]"><span><span className="md:hidden">{external ? "WhatsApp Amit" : value}</span><span className="hidden md:inline">{value}</span></span><Send className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
               </a>

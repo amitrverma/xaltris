@@ -28,7 +28,7 @@ export default function MobileContact() {
 
   if (!visible) return null
   return (
-    <nav id="quick-contact" aria-label="Quick contact" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-[#d7ddd6] bg-[#f7f2ea] px-3 pt-2 text-sm font-semibold text-[#183a34] shadow-[0_-6px_24px_#162f2a12] md:hidden">
+    <nav id="quick-contact" aria-label="Quick contact" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-[#d7ddd6] bg-[#f7f2ea] px-3 pt-2 text-sm font-semibold text-foreground shadow-[0_-6px_24px_#162f2a12] md:hidden">
       <a href={whatsAppHref} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-md border border-[#3f6759]">
         <MessageCircle size={18} aria-hidden="true" /> WhatsApp
       </a>

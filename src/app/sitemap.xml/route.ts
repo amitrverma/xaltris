@@ -1,23 +1,16 @@
+import { SITE_URL } from '../../lib/site-metadata'
+import { pages } from '../../lib/pages'
 import { projects } from '../../lib/products'
 import { readFileSync, readdirSync } from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 
-const BASE_URL = 'https://xaltris.com'
+export const dynamic = 'force-static'
 
 export async function GET() {
   const staticRoutes = [
-    '',
-    '/how-i-help',
-    '/fractional-cto',
-    '/about',
-    '/vibe-to-viable',
-    '/portfolio',
-    '/profile',
-    ...projects.map(({ id }) => `/case-studies/${id}`),
-    '/blog',
-    '/for-good',
-    '/contact',
+    ...Object.values(pages).map(page => page.path).filter(route => !['/privacy', '/terms'].includes(route)),
+    ...projects.map(({ id }) => '/case-studies/' + id),
   ]
 
   const blogDir = path.join(process.cwd(), 'src/content/blog')
@@ -44,7 +37,7 @@ ${allEntries
   .map(
     ({ route, lastModified }) => `
   <url>
-    <loc>${BASE_URL}${route}</loc>
+    <loc>${SITE_URL}${route}</loc>
     ${lastModified ? `<lastmod>${lastModified}</lastmod>` : ''}
   </url>`
   )

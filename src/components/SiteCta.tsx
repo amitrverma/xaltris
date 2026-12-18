@@ -15,15 +15,15 @@ export default function SiteCta({
   action = "Talk to Amit",
 }: SiteCtaProps) {
   return (
-    <section className="bg-[#f7f2ea] px-6 py-16 text-[#162f2a] sm:py-20">
-      <div className="mx-auto max-w-7xl rounded-xl bg-studio px-7 py-9 text-white shadow-[0_24px_70px_-38px_rgba(32,53,48,0.85)] sm:px-10 sm:py-11">
+    <section className="bg-[var(--brand-cream)] studio-section text-foreground">
+      <div className="studio-wrap">
+        <p className="studio-label">{eyebrow}</p>
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="type-kicker text-[#d9bf69]">{eyebrow}</p>
-            <h2 className="type-section-title mt-4 max-w-3xl text-white">{title}</h2>
-            <p className="type-body-lg mt-5 max-w-3xl text-white/84">{copy}</p>
+            <h2 className="type-section-title max-w-3xl text-foreground">{title}</h2>
+            <p className="type-body-lg mt-5 max-w-3xl text-foreground">{copy}</p>
           </div>
-          <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-md border border-[#a53f43] bg-[#a53f43] px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#8f3438] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
+          <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-md border border-[#a53f43] bg-[#a53f43] px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#8f3438] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]">
             {action}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

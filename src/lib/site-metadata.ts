@@ -6,7 +6,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`
 export const AMIT_PERSON_ID = `${SITE_URL}/about#amit-verma`
 export const DEFAULT_AUTHOR = 'Amit Verma'
 
-type PageMetadataOptions = {
+export type PageMetadataOptions = {
   title: string
   description: string
   path: string
@@ -16,25 +16,30 @@ type PageMetadataOptions = {
   absoluteTitle?: boolean
 }
 
+export function cardKey(path: string) {
+  return path === '/' ? 'home' : path.slice(1).replace('/', '-')
+}
+
+export function cardUrl(path: string) {
+  return SITE_URL + '/cards/' + cardKey(path) + '.png'
+}
+
 export function createPageMetadata({
   title,
   description,
   path,
-  label = 'Xaltris',
   socialTitle = title,
   socialDescription = description,
   absoluteTitle = false,
 }: PageMetadataOptions): Metadata {
   const pageUrl = new URL(path, SITE_URL).toString()
-  const imageUrl = new URL('/social-card', SITE_URL)
-  imageUrl.searchParams.set('label', label)
-  imageUrl.searchParams.set('title', socialTitle)
-  imageUrl.searchParams.set('description', socialDescription)
+  const imageUrl = cardUrl(path)
+  const imageAlt = path === '/' ? socialTitle + ' Amit Verma, Xaltris.' : socialTitle + ' — Xaltris'
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: pageUrl },
     openGraph: {
       title: socialTitle,
       description: socialDescription,
@@ -42,10 +47,10 @@ export function createPageMetadata({
       siteName: 'Xaltris',
       images: [
         {
-          url: imageUrl.toString(),
+          url: imageUrl,
           width: 1200,
           height: 630,
-          alt: `${socialTitle} — Xaltris`,
+          alt: imageAlt,
           type: 'image/png',
         },
       ],
@@ -57,8 +62,8 @@ export function createPageMetadata({
       description: socialDescription,
       images: [
         {
-          url: imageUrl.toString(),
-          alt: `${socialTitle} — Xaltris`,
+          url: imageUrl,
+          alt: imageAlt,
         },
       ],
     },

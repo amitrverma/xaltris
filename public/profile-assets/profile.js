@@ -1,4 +1,4 @@
-/* Uses the host site's existing analytics; this preview sends no analytics. */
+/* Report only the predefined profile action or case identifier. */
 (() => {
   const report = (name, properties) => {
     if (typeof window.gtag === 'function') {

@@ -1,13 +1,10 @@
-import { NextRequest } from 'next/server'
+import { pages } from '@/lib/pages'
+import { renderSiteSocialImage } from '@/lib/site-social-image'
 
-import { renderSiteSocialImage } from '../../lib/site-social-image'
+// Keep previously shared URLs usable without rendering user-supplied text.
+export const dynamic = 'force-static'
 
-export function GET(request: NextRequest) {
-  const label = request.nextUrl.searchParams.get('label') ?? 'Xaltris'
-  const title = request.nextUrl.searchParams.get('title') ?? 'AI-Native, One-Person Software Engineering Team.'
-  const description =
-    request.nextUrl.searchParams.get('description') ??
-    'Work directly with Amit Verma to build, improve and maintain software.'
-
-  return renderSiteSocialImage({ label, title, description })
+export function GET() {
+  const { label, socialTitle, socialDescription } = pages.home
+  return renderSiteSocialImage({ portrait: true, label, title: socialTitle, description: socialDescription })
 }

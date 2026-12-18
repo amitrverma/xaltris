@@ -1,6 +1,16 @@
 # Information architecture
 
-Proposal for review. Preserve public routes and redirects until individual changes are agreed.
+## Owner direction · 18 December 2026
+
+The desktop and mobile headers list About, Portfolio, Blog and Contact. Contact uses the same styling as the other links. The Xaltris logo links home. The footer retains Home and its separate Contact Amit link. Home answers three questions in order. What does Amit do? How does it help the business? How does he deliver it? This supersedes the proposal to give How I Work a separate place in the main navigation.
+
+The current implementation keeps Portfolio at `/portfolio`, puts client testimonials with project evidence and keeps former colleagues on About. The Engineering Engine stays on Home. The owner subsequently removed the illustrated examples from Home and retained the material for possible reuse. The old `#examples` links lead to the Engine diagram. Preserve public routes, downloads and redirects until individual changes are agreed.
+
+### Release alignment · D12
+
+The homepage links directly to client work and the hands-on fractional CTO service. The footer links to For Good and the standalone profile. Keep the original ten long-form FAQ topics after selected work. The profile and study navigation follow the Portfolio sequence. The former How I Help, Solutions and Product Build routes permanently redirect to the homepage Engine. They have no independent search or sharing entries.
+
+## Earlier proposal for review
 
 | Destination | Reader question and proposed treatment |
 | --- | --- |

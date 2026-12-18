@@ -1,20 +1,16 @@
+import { pages } from '@/lib/pages'
 import { createPageMetadata } from "../../lib/site-metadata";
 
-export const metadata = createPageMetadata({
-  title: "Terms of Use",
-  description: "Terms of use for Xaltris Technologies.",
-  path: "/terms",
-  label: "Legal",
-});
+export const metadata = createPageMetadata(pages.terms);
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-[#f7f2ea] px-4 py-20 text-[#162f2a] sm:px-8 sm:py-24">
+    <main className="min-h-screen bg-[#f7f2ea] px-4 py-20 text-foreground sm:px-8 sm:py-24">
       <section className="mx-auto max-w-3xl rounded-lg border border-[#d7ddd6] bg-white p-8 shadow-[0_18px_45px_-36px_rgba(22,47,42,0.55)] sm:p-10">
         <h1 className="type-section-title">
           Terms of Use
         </h1>
-        <p className="type-meta mt-3 text-[#7c8b85]">
+        <p className="type-meta mt-3 text-[#53675f]">
           Effective date: February 7, 2026
         </p>
 

@@ -1,3 +1,5 @@
+import { pages } from '@/lib/pages'
+import PageIntro from '@/components/PageIntro'
 import Testimonials from "../../components/Testimonials";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,13 +10,7 @@ import { AMIT_PERSON_ID, createPageMetadata, ORGANIZATION_ID, SITE_URL } from ".
 
 const companyProfileHref = "/profile-assets/xaltris-profile.pdf";
 
-export const metadata = createPageMetadata({
-  title: "About Amit Verma",
-  description: "Why Amit Verma went from Head of Engineering to founding Xaltris, an AI-native, one-person software engineering team.",
-  path: "/about",
-  label: "About Amit",
-  socialTitle: "From Head of Engineering to a team of one.",
-});
+export const metadata = createPageMetadata(pages.about);
 
 const personStructuredData = {
   "@context": "https://schema.org",
@@ -30,12 +26,11 @@ const personStructuredData = {
 
 export default function About() {
   return (
-    <main className="studio-about bg-white text-[#162f2a]">
+    <main className="studio-about bg-white text-foreground">
       <JsonLd data={personStructuredData} />
-      <section id="amit-verma" className="studio-hero">
-        <div className="studio-wrap grid gap-8 md:grid-cols-[1.5fr_1fr] md:gap-12">
+      <PageIntro id="amit-verma" eyebrow="Amit Verma · Founder, Xaltris">
+        <div className="grid gap-8 md:grid-cols-[1.5fr_1fr] md:gap-12">
           <div>
-            <p className="type-kicker mb-6 text-[#edd687]">Amit Verma · Founder, Xaltris</p>
             <h1 className="font-display font-bold">From Head of Engineering to a team of one.</h1>
             <div className="mt-7 flex flex-wrap gap-6 font-semibold underline underline-offset-8">
               <a href={personStructuredData.sameAs[0]}>LinkedIn ↗</a>
@@ -46,7 +41,7 @@ export default function About() {
             <Image className="mx-auto w-full max-w-[18rem] rounded-t-full md:absolute md:inset-x-0 md:h-full md:w-auto md:max-w-full md:object-cover md:object-top" src="/profile-assets/amit-verma.webp" alt="Amit Verma" width={640} height={800} priority />
           </div>
         </div>
-        <dl className="studio-wrap mt-10 grid gap-5 border-t border-white/25 pt-8 md:mt-14 md:grid-cols-3">
+        <dl className="studio-wrap mt-10 grid gap-5 border-t border-[var(--brand-sage)] pt-8 md:mt-14 md:grid-cols-3">
           {[
             ['20+ years in the trenches', 'Building systems used by thousands'],
             ['Former Head of Engineering', 'Leading teams and shipping software'],
@@ -54,11 +49,11 @@ export default function About() {
           ].map(([title, detail]) => (
             <div key={title} className="border-l-2 border-[var(--brand-gold)] pl-4">
               <dt className="font-display text-xl font-bold">{title}</dt>
-              <dd className="mt-1 text-sm text-white/90">{detail}</dd>
+              <dd className="mt-1 text-sm text-foreground">{detail}</dd>
             </div>
           ))}
         </dl>
-      </section>
+      </PageIntro>
       <section className="studio-section bg-[var(--brand-cream)]">
         <div className="studio-wrap studio-split">
           <div>
@@ -66,8 +61,8 @@ export default function About() {
             <h2 className="type-section-title">I built software. Then I built teams.</h2>
           </div>
           <div className="type-body-lg">
-            <p>At Cordys, iNautix / BNY Mellon and Capita, I worked on systems thousands of people used to route work, check quality and run audits.</p>
-            <p className="mt-4">As Head of Engineering, my job was to build teams that looked beyond launch day. If a manager delegated an approval today, could we prove to an auditor six months later who had the authority to sign?</p>
+            <p>At Cordys, iNautix / BNY Mellon and Capita, I helped build internal software that thousands of people used every day. We replaced spreadsheets with systems that tracked cases across departments and automatically selected completed cases for quality reviews.</p>
+            <p className="mt-4">As Head of Engineering, I built and led the teams responsible for keeping those systems running and adapting them as the business changed.</p>
             <Link className="studio-link" href="/portfolio#featured-foundation">See the systems we built →</Link>
           </div>
         </div>
@@ -76,11 +71,10 @@ export default function About() {
       <section className="studio-section">
         <div className="mx-auto max-w-3xl">
           <p className="studio-label">The builder in me</p>
-          <h2 className="type-section-title">I wanted the whole problem.</h2>
+          <h2 className="type-section-title">I missed building software.</h2>
           <div className="type-body-lg mt-5 space-y-4">
-            <p>In interviews, people would ask which technology I specialised in. I always found it easier to describe the last problem I’d solved.</p>
-            <p>I’m a generalist. I love sitting down with someone, sketching a solution and building it. My favourite part is watching them try it, spotting what I missed and going back to the code.</p>
-            <p>As my teams grew, I missed being the engineer in that conversation.</p>
+            <p>As my teams grew, I spent more of my time leading engineers and less of it writing software myself.</p>
+            <p>What I missed most was sitting down with the person who would use the software, understanding how they worked and building something they could try. Watching them use it often showed me what I’d missed. Then I’d go back to the code.</p>
           </div>
           <Link className="studio-link" href="/blog/full-cycle-engineer">Read my essay on full-cycle engineering →</Link>
         </div>
@@ -100,16 +94,16 @@ export default function About() {
         </div>
       </section>
 
-      <section className="studio-section mb-10 bg-[var(--brand-ink)] text-white md:mb-16">
-        <div className="mx-auto max-w-4xl md:text-center">
-          <p className="type-kicker mb-4 text-[#edd687]">Founding Xaltris</p>
+      <section className="studio-section bg-white">
+        <div className="studio-wrap">
+          <p className="type-kicker mb-4 text-[var(--primary)]">Founding Xaltris</p>
           <h2 className="type-section-title">The biggest bet of my career.</h2>
-          <div className="type-body-lg mx-auto mt-6 max-w-3xl space-y-4">
+          <div className="type-body-lg mt-6 max-w-3xl space-y-4">
             <p>I left corporate leadership to build a company around a conviction that one experienced engineer, directing AI agents, could take a product from idea to production and keep it running.</p>
             <p>I turned two decades of engineering practice into the Xaltris Engineering Engine. Its standards guide the agents as they work. Its tools test each change against the rules of your business. I review the results and decide what ships.</p>
           </div>
-          <p className="mt-7 text-balance font-display text-2xl font-bold text-[#edd687] md:text-3xl">That’s Xaltris. An AI-native, one-person software engineering team.</p>
-          <Link className="mt-6 inline-block font-semibold underline decoration-[var(--brand-gold)] underline-offset-8 hover:text-[#edd687]" href="/#engineering-engine">Explore the Engineering Engine →</Link>
+          <p className="mt-7 text-balance font-display text-2xl font-bold text-[var(--primary)] md:text-3xl">That’s Xaltris. An AI-native, one-person software engineering team.</p>
+          <Link className="mt-6 inline-block font-semibold underline decoration-[var(--brand-gold)] underline-offset-8 hover:text-[var(--primary)]" href="/#engineering-engine">Explore the Engineering Engine →</Link>
         </div>
       </section>
 
@@ -117,7 +111,7 @@ export default function About() {
       <SiteCta
         eyebrow="Working with me"
         title="You work with the engineer who builds it."
-        copy="When you call six months after launch, you’ll speak to the person who heard the original problem, wrote the software and knows why it works that way."
+        copy="You work directly with me from the first conversation through release. For software I build, we can agree on ongoing support after launch."
       />
     </main>
   )

@@ -6,6 +6,7 @@ Start with [decisions](decisions.md). This is a reconstruction for review. The b
 
 | Question | Record |
 | --- | --- |
+| Where do I resume the homepage upgrade? | [Owner direction, complete copy draft and review checks](homepage.md) |
 | What is the business and why does this model exist? | [Business context](business-context.md) · [Positioning](positioning.md) |
 | Who can bring what work? | [Customer requirements](customer-requirements.md) · [Engagement models](engagement-models.md) |
 | How does delivery work? | [Engineering Engine](engineering-engine.md) |

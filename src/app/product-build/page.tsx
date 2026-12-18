@@ -1,5 +1,5 @@
 import { permanentRedirect } from 'next/navigation'
 
-export default function ProductBuild() {
-  permanentRedirect('/how-i-help#build')
+export default function LegacyServiceRedirect() {
+  permanentRedirect('/#engineering-engine')
 }

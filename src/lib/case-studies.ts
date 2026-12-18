@@ -17,7 +17,7 @@ type Study = {
   }[]
 }
 
-export const studies: Record<string, Study> = {
+export const studies = {
   panoptic,
   catalyser,
   virtuoso,
@@ -27,5 +27,7 @@ export const studies: Record<string, Study> = {
   ferox,
   neurocient,
   'corporate-longitudinal': corporatelongitudinal,
-}
+} satisfies Record<string, Study>
 
+export type StudyId = keyof typeof studies
+export type { Study }

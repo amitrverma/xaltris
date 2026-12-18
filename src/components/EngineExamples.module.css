@@ -112,8 +112,7 @@
 @media (min-width: 64rem) {
   .examples { max-width: none; padding-inline: 6%; }
   .examples article {
-    /* Match the hero's 54% diagram column at 1.2 times its width. */
-    width: calc((min(100%, 76rem) - var(--hero-gap)) * .54 * 1.2);
+    width: var(--illustration-width);
     display: grid;
     grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
     gap: .7rem 1.25rem;

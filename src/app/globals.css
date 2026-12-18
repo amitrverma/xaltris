@@ -3,9 +3,9 @@
 /* ↓ Custom Variables and Styles ↓ */
 
 :root {
-  --background: var(--brand-green);
-  --foreground: #ffffff;
-  --secondary: #183a34;
+  --background: white;
+  --foreground: var(--brand-green);
+  --secondary: var(--foreground);
   --brand-header: #638475;
   --brand-green: #3f6759;
   --brand-sage: #d7ddd6;
@@ -23,7 +23,7 @@ html {
 }
 
 ::selection {
-  background: rgba(217, 191, 105, 0.42);
+  background: var(--brand-gold);
   color: var(--brand-ink);
 }
 
@@ -38,13 +38,15 @@ summary::-webkit-details-marker {
 
 @theme inline {
   --color-background: var(--background);
-  --color-studio: var(--brand-green);
-  --color-masthead: var(--brand-header);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-montserrat);
   --font-display: var(--font-playfair);
   --font-mono: var(--font-geist-mono);
 }
+
+/* Reserve the solid green surfaces for site navigation and the footer. */
+header.site-header { background: var(--brand-header); }
+header.site-header nav, footer.site-footer { background: var(--brand-green); }
 
 body {
   background: var(--background);
@@ -56,10 +58,10 @@ body {
 }
 
 .type-kicker {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: .8rem;
+  font-weight: 700;
   line-height: 1.35;
-  letter-spacing: 0.18em;
+  letter-spacing: .16em;
   text-transform: uppercase;
 }
 
@@ -137,39 +139,39 @@ body {
 .prose {
   margin: 0 auto;
   padding: 2rem 1rem;
-  color: var(--brand-ink);
+  color: var(--foreground);
 }
 
 .prose h1, .prose h2, .prose h3 {
   font-family: var(--font-playfair), Georgia, serif;
   font-weight: 700;
-  color: var(--brand-ink);
+  color: var(--foreground);
   line-height: 1.18;
   margin-top: 3rem;
   margin-bottom: 1rem;
 }
 
 .prose p {
-  color: #334c45;
+  color: var(--foreground);
   font-weight: 400;
   margin-top: 1rem;
   margin-bottom: 1rem;
 }
 
 .prose strong {
-  color: var(--brand-ink);
+  color: var(--foreground);
 }
 
 .prose em {
-  color: #334c45;
+  color: var(--foreground);
 }
 
 .prose blockquote {
   border-left: 4px solid var(--primary);
-  background-color: #fffaf2;
+  background-color: white;
   padding: 1rem 1.5rem;
   font-style: italic;
-  color: #334c45;
+  color: var(--foreground);
   border-radius: 6px;
   margin: 1.5rem 0;
 }
@@ -180,11 +182,15 @@ body {
   text-underline-offset: 3px;
 }
 
+.blog-essay, .fermat-article {
+  overflow-wrap: anywhere;
+}
+
 .blog-essay {
   max-width: 48rem;
   margin: 0 auto;
   padding: 2.5rem 1.5rem 7rem;
-  color: var(--brand-ink);
+  color: var(--foreground);
 }
 
 .blog-essay-back {
@@ -222,16 +228,16 @@ body {
 }
 
 .blog-essay-header h1 {
-  color: var(--brand-ink);
+  color: var(--foreground);
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-size: clamp(2rem, min(12vw, max(3rem, 7vw)), 5.5rem);
   font-weight: 800;
   line-height: 0.98;
 }
 
 .blog-essay-meta {
   margin-top: 1.5rem;
-  color: #7c8b85;
+  color: var(--brand-muted);
 }
 
 .blog-essay-content h1 {
@@ -240,7 +246,7 @@ body {
 
 .blog-essay-content h2,
 .blog-essay-content h3 {
-  color: var(--brand-ink);
+  color: var(--foreground);
   font-family: var(--font-playfair), Georgia, serif;
   font-weight: 800;
   line-height: 1.08;
@@ -258,7 +264,7 @@ body {
 
 .blog-essay-content p,
 .blog-essay-content li {
-  color: #334c45;
+  color: var(--foreground);
   font-size: clamp(1.03rem, 1.7vw, 1.15rem);
   font-weight: 400;
   line-height: 1.85;
@@ -269,7 +275,7 @@ body {
 }
 
 .blog-essay-content strong {
-  color: var(--brand-ink);
+  color: var(--foreground);
   font-weight: 700;
 }
 
@@ -290,11 +296,11 @@ body {
 
 .blog-essay-content blockquote {
   position: relative;
-  margin: 3.5rem -3rem;
+  margin: 3.5rem clamp(-3rem, 22.5rem - 50vw, -1.5rem);
   padding: 2.25rem 3.5rem;
   border-left: 4px solid var(--primary);
   border-radius: 6px;
-  background: #fffaf2;
+  background: white;
 }
 
 .blog-essay-content blockquote::before {
@@ -310,7 +316,7 @@ body {
 
 .blog-essay-content blockquote p {
   margin: 0;
-  color: var(--brand-ink);
+  color: var(--foreground);
   font-family: var(--font-playfair), Georgia, serif;
   font-size: clamp(1.35rem, 2.5vw, 1.7rem);
   font-style: italic;
@@ -357,7 +363,7 @@ body {
 }
 
 .fermat-post {
-  --fermat-ink: var(--brand-ink);
+  --fermat-ink: var(--foreground);
   --fermat-muted: var(--brand-muted);
   --fermat-accent: var(--primary);
   --fermat-accent-soft: var(--brand-gold);
@@ -375,8 +381,8 @@ body {
   align-items: center;
   text-align: center;
   padding: 5rem 1.5rem;
-  background: var(--brand-green);
-  color: var(--brand-cream);
+  background: white;
+  color: var(--foreground);
 }
 
 .fermat-hero-ornament,
@@ -394,7 +400,7 @@ body {
 
 .fermat-hero-ornament {
   margin-bottom: 3rem;
-  color: var(--brand-gold);
+  color: var(--primary);
 }
 
 .fermat-hero-title {
@@ -406,14 +412,14 @@ body {
 }
 
 .fermat-hero-title em {
-  color: var(--brand-gold);
+  color: var(--primary);
   font-style: italic;
 }
 
 .fermat-hero-subtitle {
   max-width: 38rem;
   margin-top: 1.8rem;
-  color: rgba(247, 242, 234, 0.74);
+  color: var(--brand-muted);
   font-family: var(--font-playfair), Georgia, serif;
   font-size: clamp(1.25rem, 2.6vw, 1.75rem);
   font-style: italic;
@@ -422,7 +428,7 @@ body {
 
 .fermat-hero-meta {
   margin-top: 3.75rem;
-  color: rgba(247, 242, 234, 0.48);
+  color: var(--brand-muted);
 }
 
 .fermat-scroll-indicator {
@@ -437,7 +443,7 @@ body {
 }
 
 .fermat-scroll-indicator span {
-  color: rgba(247, 242, 234, 0.42);
+  color: var(--brand-muted);
 }
 
 .fermat-scroll-line {
@@ -455,7 +461,7 @@ body {
 
 .fermat-article p {
   margin: 0 0 1.65em;
-  color: #334c45;
+  color: var(--foreground);
   font-size: clamp(1.03rem, 1.7vw, 1.15rem);
   font-weight: 400;
   line-height: 1.85;
@@ -562,11 +568,11 @@ body {
 
 .fermat-article blockquote {
   position: relative;
-  margin: 3.5rem -3rem;
+  margin: 3.5rem clamp(-3rem, 22.5rem - 50vw, -1.5rem);
   padding: 2.25rem 3.5rem;
   border-left: 4px solid var(--fermat-accent);
   border-radius: 6px;
-  background: #fffaf2;
+  background: white;
 }
 
 .fermat-article blockquote::before {
@@ -635,7 +641,7 @@ body {
   align-items: flex-start;
   padding: 1rem 0;
   border-bottom: 1px solid rgba(83, 103, 95, 0.18);
-  color: #334c45;
+  color: var(--foreground);
   font-size: 1rem;
   line-height: 1.65;
 }
@@ -655,7 +661,7 @@ body {
 
 .fermat-ornamental-divider {
   margin: 4rem 0;
-  color: var(--brand-gold);
+  color: var(--primary);
   font-family: var(--font-playfair), Georgia, serif;
   font-size: 1.35rem;
   letter-spacing: 0.35em;
@@ -696,7 +702,7 @@ body {
 
 .full-cycle-closing p {
   margin: 0 0 1.65em;
-  color: #334c45;
+  color: var(--foreground);
   font-family: var(--font-montserrat), Helvetica, sans-serif;
   font-size: clamp(1.03rem, 1.7vw, 1.15rem);
   font-style: normal;
@@ -707,8 +713,8 @@ body {
 
 .fermat-post-footer {
   padding: 2.5rem 1.5rem;
-  background: var(--brand-green);
-  color: var(--brand-cream);
+  background: white;
+  color: var(--foreground);
   text-align: center;
 }
 
@@ -750,17 +756,6 @@ body {
   color: var(--foreground);
 }
 
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 78%);
-  opacity: 0.18;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -776,7 +771,13 @@ body {
   }
 }
 
+.contact-page :is(input, textarea)::placeholder { color: var(--brand-muted); }
+
 .studio-wrap { width: min(100%, 76rem); margin-inline: auto; }
+.studio-home {
+  /* Both illustrations use 1.2 times the hero diagram column on desktop. */
+  --illustration-width: calc((min(100%, 76rem) - var(--hero-gap)) * .54 * 1.2);
+}
 .studio-section { padding: clamp(3.5rem, 7vw, 7rem) 6%; }
 .studio-section .type-section-title,
 .studio-home .type-section-title,
@@ -792,24 +793,13 @@ body {
 .studio-hero {
   position: relative;
   isolation: isolate;
-  padding: clamp(3rem, 6vw, 6rem) 6%;
-  color: white;
-  background: var(--brand-green);
+  border-bottom: 1px solid var(--brand-sage);
+  padding: clamp(2rem, 5vw, 5rem) 6%;
+  color: var(--foreground);
+  background: white;
 }
 .studio-hero.home-hero {
-  background: white;
-  color: var(--brand-ink);
-  border-bottom: 1px solid var(--brand-sage);
   padding-block: clamp(1.25rem, 2vw, 2rem) clamp(2.5rem, 4.5vw, 5rem);
-}
-.studio-hero:not(.home-hero)::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg,#ffffff0b 1px,transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(100deg, transparent, black);
 }
 .studio-hero h1 { font-size: clamp(1.8rem, 9.7vw, 5rem); line-height: 1.02; letter-spacing: -.04em; }
 @media (48rem <= width < 64rem) {

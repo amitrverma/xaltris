@@ -1,164 +1,59 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
 
-export const SITE_SOCIAL_IMAGE_SIZE = {
-  width: 1200,
-  height: 630,
-}
+export const SITE_SOCIAL_IMAGE_SIZE = { width: 1200, height: 630 }
 
-function truncate(value: string, maximumLength: number) {
-  if (value.length <= maximumLength) return value
-  return `${value.slice(0, maximumLength - 1).trimEnd()}…`
-}
+type Card = { portrait?: boolean; label: string; title: string; description: string }
 
-export function renderSiteSocialImage({
-  label,
-  title,
-  description,
-}: {
-  label: string
-  title: string
-  description: string
-}) {
-  const safeLabel = truncate(label, 42)
-  const safeTitle = truncate(title, 92)
-  const safeDescription = truncate(description, 185)
-  const titleSize = safeTitle.length > 70 ? 50 : safeTitle.length > 46 ? 58 : 68
-
+export function renderSiteSocialImage({ label, title, description, portrait }: Card) {
+  const size = title.length > 60 ? 62 : title.length > 38 ? 74 : 82
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          position: 'relative',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          overflow: 'hidden',
-          background: '#f7f2ea',
-          color: '#162f2a',
-          padding: '58px 68px 54px',
-          fontFamily: 'Arial, sans-serif',
-        }}
-      >
-        <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: 12,
-            display: 'flex',
-            background: '#3f6759',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            right: '-74px',
-            bottom: '-218px',
-            display: 'flex',
-            fontSize: 620,
-            lineHeight: 1,
-            fontWeight: 800,
-            color: '#3f6759',
-            opacity: 0.08,
-            letterSpacing: '-0.12em',
-          }}
-        >
-          X
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center' }}>
-            <div
-              style={{
-                width: 54,
-                height: 54,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: '#3f6759',
-                color: '#ffffff',
-                fontSize: 34,
-                fontWeight: 800,
-                lineHeight: 1,
-              }}
-            >
-              X
-            </div>
-            <div
-              style={{
-                display: 'flex',
-                marginLeft: 18,
-                fontSize: 25,
-                fontWeight: 700,
-                letterSpacing: '0.16em',
-                color: '#315348',
-              }}
-            >
-              XALTRIS
+    <div style={{
+      display: 'flex', flexDirection: 'column', width: '100%', height: '100%',
+      background: '#f7f2ea', color: '#3f6759', fontFamily: 'CardSans',
+      padding: '40px 68px 0', borderTop: '14px solid #3f6759',
+    }}>
+      {portrait ? (
+        <div style={{ display: 'flex', flexGrow: 1, alignItems: 'center', justifyContent: 'space-between', paddingBottom: 28 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', width: 625 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img alt="Xaltris" width={150} height={68}
+              src={'data:image/png;base64,' + readFileSync(join(process.cwd(), 'src/lib/card-fonts/brand.png')).toString('base64')} />
+            <div style={{ display: 'flex', fontFamily: 'CardDisplay', fontSize: 65, letterSpacing: -1.8, lineHeight: 1.12, marginTop: 36, whiteSpace: 'pre-wrap' }}>
+              {title.replace(', ', ',\n')}
             </div>
           </div>
-          <div
-            style={{
-              display: 'flex',
-              fontSize: 19,
-              fontWeight: 700,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              color: '#a53f43',
-            }}
-          >
-            {safeLabel}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img alt="Amit Verma" width={336} height={420} style={{ borderRadius: '168px 168px 0 0' }}
+            src={'data:image/png;base64,' + readFileSync(join(process.cwd(), 'public/amit-verma.png')).toString('base64')} />
+        </div>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', fontSize: label.length > 40 ? 21 : 24, letterSpacing: 2, textTransform: 'uppercase', color: '#a53f43' }}>{label}</div>
+            {/* Embedded at build time, including in offline builds. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img alt="Xaltris" width={150} height={68}
+              src={'data:image/png;base64,' + readFileSync(join(process.cwd(), 'src/lib/card-fonts/brand.png')).toString('base64')} />
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'center', paddingBottom: 15 }}>
+            <div style={{ display: 'flex', fontFamily: 'CardDisplay', fontSize: size, letterSpacing: -1.8, lineHeight: 1.12 }}>{title}</div>
+            <div style={{ display: 'flex', marginTop: 30, fontSize: 27, lineHeight: 1.38 }}>{description}</div>
           </div>
         </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 985 }}>
-          <div
-            style={{
-              display: 'flex',
-              fontFamily: 'Georgia, serif',
-              fontSize: titleSize,
-              fontWeight: 700,
-              letterSpacing: '-0.035em',
-              lineHeight: 1.04,
-              color: '#162f2a',
-            }}
-          >
-            {safeTitle}
-          </div>
-          <div
-            style={{
-              display: 'flex',
-              maxWidth: 930,
-              marginTop: 25,
-              fontSize: 25,
-              lineHeight: 1.38,
-              color: '#53675f',
-            }}
-          >
-            {safeDescription}
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            paddingTop: 22,
-            borderTop: '2px solid #d7ddd6',
-            fontSize: 18,
-            fontWeight: 700,
-            color: '#315348',
-          }}
-        >
-          <div style={{ display: 'flex' }}>Powered by AI, Shaped by OI.</div>
-          <div style={{ display: 'flex', color: '#a53f43' }}>xaltris.com</div>
-        </div>
+      )}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 103, borderTop: '2px solid #d9bf69' }}>
+        <div style={{ display: 'flex', fontSize: 24, letterSpacing: 2 }}>AMIT VERMA</div>
+        <div style={{ display: 'flex', fontSize: 24 }}>xaltris.com</div>
       </div>
-    ),
-    SITE_SOCIAL_IMAGE_SIZE,
+    </div>,
+    {
+      ...SITE_SOCIAL_IMAGE_SIZE,
+      fonts: [
+        { name: 'CardDisplay', data: readFileSync(join(process.cwd(), 'src/lib/card-fonts/playfair.ttf')) },
+        { name: 'CardSans', data: readFileSync(join(process.cwd(), 'src/lib/card-fonts/montserrat.ttf')) },
+      ],
+    },
   )
 }

@@ -6,7 +6,7 @@ import content from './testimonials.json'
 
 type Audience = 'clients' | 'colleagues'
 
-const control = 'absolute top-1/2 -translate-y-1/2 grid size-10 sm:size-11 cursor-pointer place-items-center rounded-full border border-studio text-studio hover:bg-studio hover:text-white'
+const control = 'absolute top-1/2 -translate-y-1/2 grid size-10 sm:size-11 cursor-pointer place-items-center rounded-full border border-[var(--brand-sage)] text-foreground hover:bg-[var(--brand-cream)] hover:text-[var(--primary)]'
 
 export default function Testimonials({ audience }: { audience: Audience }) {
   const [index, setIndex] = useState(0)
@@ -15,7 +15,7 @@ export default function Testimonials({ audience }: { audience: Audience }) {
   if (!count) return null
 
   return (
-    <section className="px-[6%] pb-14 text-[var(--brand-ink)] md:pb-24" aria-labelledby={audience + '-heading'}>
+    <section className="studio-section bg-white text-foreground" aria-labelledby={audience + '-heading'}>
       <div className="studio-wrap studio-split">
         <div>
           <p className="studio-label">{audience === 'clients' ? 'From Xaltris clients' : 'From former colleagues'}</p>

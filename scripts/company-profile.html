@@ -8,7 +8,7 @@
 @font-face { font-family: Montserrat; src:url('../public/profile-assets/montserrat-latin.woff2'); font-weight:100 900 }
 @font-face { font-family: Playfair; src:url('../public/profile-assets/playfair-display-latin.woff2'); font-weight:400 900 }
 * { box-sizing:border-box; print-color-adjust:exact }
-body { margin:0; font: 17px/1.52 Montserrat, sans-serif; color:#162f2a }
+body { margin:0; font: 17px/1.52 Montserrat, sans-serif; color:#3f6759 }
 section { width:210mm; height:296.8mm; padding:14mm 16mm 12mm; display:flex; flex-direction:column; break-after:page }
 section:last-child { break-after:auto }
 header,footer { display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #d9bf69; padding-bottom:14px }
@@ -33,7 +33,13 @@ h3 { font:700 25px/1.2 Playfair; margin-bottom:7px }
 .light { border:2px solid #3f6759 }
 .flow { color:#3f6759; font-size:19px; font-weight:700; margin:12px 0; text-align:center }
 .note { margin:20px 0; padding-left:18px; border-left:4px solid #d9bf69 }
-.scene { display:block; width:70%; margin:0 auto }
+.scene { display:flex; align-items:center; justify-content:space-evenly; text-align:center; margin:15px 0; font-size:15px; font-weight:600 }
+.scene svg { display:block; width:160px; height:118px; margin-bottom:8px }
+.scene b { font-size:26px; color:#a53f43 }
+.example .lead { font-size:18px; margin-bottom:6px }
+.example .box { font-size:17px !important }
+.cto .row { grid-template-columns:145px 1fr; padding:20px 0 }
+
 .example h2 { font-size:39px; margin-bottom:14px }
 .example .box { text-align:center; font-weight:700; font-size:21px }
 .example h3 { margin:15px 0 4px; font-size:22px }
@@ -48,13 +54,13 @@ h3 { font:700 25px/1.2 Playfair; margin-bottom:7px }
 <section class="cover">
 <header>Xaltris Technologies <span>Company profile / 01</span></header>
 <h1>AI-Native,<br>One-Person Software<br>Engineering Team.</h1>
-<p class="lead">Powered by AI, Shaped by OI.</p>
+<p class="lead">I design, build, deploy and maintain software independently.</p>
 <p style="font-size:21px">You work directly with the engineer who hears the problem, builds the software and takes responsibility for what goes live.</p>
 <div class="person">
 <img src="../public/profile-assets/amit-verma.webp" alt="Amit Verma">
 <div><h3>Amit Verma · Founder</h3>
-<p>I’ve spent over 20 years building software and leading engineering teams. Thousands of people have used systems I helped build to manage work, check quality and run audits.</p>
-<p>I built Panoptic independently. I also build, improve and run software for businesses.</p></div>
+<p>I’ve spent over 20 years building software and leading teams, from enterprise platforms at BNY Mellon and Capita to first products for early-stage businesses.</p>
+<p>I can build your software independently or join your developers as a hands-on fractional CTO.</p></div>
 </div>
 <p class="note">Former Head of Engineering<br>NIT Warangal · IIM Calcutta</p>
 <footer><a href="https://xaltris.com/about">My story at xaltris.com</a><a href="mailto:hello@xaltris.com">hello@xaltris.com</a></footer>
@@ -68,32 +74,30 @@ h3 { font:700 25px/1.2 Playfair; margin-bottom:7px }
 <div class="box light"><h3>AI agents</h3>I use agents to explore designs, implement changes and test them against the rules we agreed on.
 <p class="flow">Analyse → Design → Build → Test → Deploy</p></div>
 <div class="box sage"><h3>Engineering OS</h3>I’ve turned lessons from production into checks for the next project. Who can act? What if they try twice? How do we recover?</div>
-<div class="box sage"><h3>Engineering Kit</h3>My tools record test results alongside the code. If a test fails, I find the cause, fix it and test again.</div>
-<p class="note"><strong>After launch</strong> I use what we learn from real use to improve both the OS and the Kit.</p>
-<footer><a href="https://xaltris.com/how-i-help">How I work</a><a href="https://xaltris.com/#engineering-engine">Explore the engine</a></footer>
+<div class="box sage"><h3>Engineering Kit</h3>I use reusable checks and test harnesses to verify the software against your acceptance criteria. I review failures before release.</div>
+<p class="note"><strong>After launch</strong> I use feedback and test results to decide what needs attention next. Your business rules stay with your project.</p>
+<footer><a href="https://xaltris.com/">Xaltris Technologies</a><a href="https://xaltris.com/#engineering-engine">Explore the engine</a></footer>
 </section>
 <section class="example">
-<header>Xaltris Technologies <span>Illustrative example / 03</span></header>
-<h2>Payment successful. Booking failed.</h2>
-<img class="scene" src="../public/engine-examples/payment.webp" alt="A customer paid for a consultation but the calendar went offline.">
-<p class="box gold">Should the customer pay again?</p>
-<h3>The risk</h3><p>One service takes payment. Another books the appointment. If the calendar fails, a second attempt could charge the customer twice.</p>
-<h3>My decision</h3><p>Preserve the payment and flag the booking for rescheduling. I ask the agents to build the retry and test it against the original transaction.</p>
-<p class="box sage" style="font-size:17px;margin-top:16px">Two booking attempts · One payment · No second charge</p>
+<header>Xaltris Technologies <span>Client engagement / 03</span></header>
+<h2>Veltrix Global Connect</h2>
+<p class="lead">How can an employer share an open role with recruitment agencies while keeping candidate information private?</p>
+<div class="scene">
+<div><svg viewBox="0 0 190 140"><use href="#office"/></svg>Verified employer</div>
+<b>→</b><div><svg viewBox="0 0 190 140"><use href="#brief"/></svg>Approved role</div>
+<b>←</b><div><svg viewBox="0 0 190 140"><use href="#agency"/></svg>Recruitment agency</div>
+</div>
+<p>I built a marketplace where eligible agencies can see approved roles and express interest. Only after a partnership is accepted do the two parties share candidate profiles and messages in a private workspace.</p>
 <p class="eyebrow">Selected work · Open a title to read the case study</p>
 <div class="projects">
-<div>
-<div class="row"><small>Independent product</small><h3><a href="https://xaltris.com/case-studies/panoptic">Panoptic</a></h3><p>See how your attention moves across apps and sites. Set your own reminders.</p></div>
-<div class="row"><small>Vibe to Viable</small><h3><a href="https://xaltris.com/case-studies/catalyser">Catalyser</a></h3><p>I added team access and private records to an AI-built design studio prototype.</p></div>
+<div><div class="row"><small>Client engagement</small><h3><a href="https://xaltris.com/case-studies/veltrix">Veltrix Global Connect</a></h3><p>Hiring partners share candidates privately and track decisions and payments.</p></div>
 <div class="row"><small>Client engagement</small><h3><a href="https://xaltris.com/case-studies/virtuoso">Virtuoso Intelligence</a></h3><p>Track the dishes diners mention in reviews across a city, week by week.</p></div>
+<div class="row"><small>Vibe to Viable</small><h3><a href="https://xaltris.com/case-studies/catalyser">Catalyser</a></h3><p>I added team access and private records to an AI-built design studio prototype.</p></div></div>
+<div><div class="row"><small>Client engagement</small><h3><a href="https://xaltris.com/case-studies/sarasai">SarasAI Cloud Labs</a></h3><p>Instructors check AI-generated labs before cloud resources are created.</p></div>
+<div class="row"><small>Client engagement</small><h3><a href="https://xaltris.com/case-studies/stocai">Better Corporate Life</a></h3><p>I built and maintain a coaching platform that tracks progress between sessions.</p></div>
+<div class="row"><small>Independent product</small><h3><a href="https://xaltris.com/case-studies/panoptic">Panoptic</a></h3><p>See how your attention moves across apps and sites. Set your own reminders.</p></div></div>
 </div>
-<div>
-<div class="row"><small>Client engagement</small><h3><a href="https://xaltris.com/case-studies/veltrix">Veltrix Global Connect</a></h3><p>Hiring partners share candidates privately and track decisions and payments.</p></div>
-<div class="row"><small>Client engagement</small><h3><a href="https://xaltris.com/case-studies/stocai">Better Corporate Life</a></h3><p>I built and run a coaching platform that tracks progress between sessions.</p></div>
-<div class="row"><small>Client engagement</small><h3><a href="https://xaltris.com/case-studies/sarasai">SarasAI Cloud Labs</a></h3><p>Instructors check AI-generated labs before cloud resources are created.</p></div>
-</div>
-</div>
-<footer><a href="https://xaltris.com/#examples">Explore all five examples</a><a href="https://xaltris.com/portfolio">View my work</a></footer>
+<footer><a href="https://xaltris.com/case-studies/veltrix">Read the Veltrix case study</a><a href="https://xaltris.com/portfolio">View the portfolio</a></footer>
 </section>
 <section style="background:#f7f2ea">
 <header>Xaltris Technologies <span>Working together / 04</span></header>
@@ -101,12 +105,24 @@ h3 { font:700 25px/1.2 Playfair; margin-bottom:7px }
 <p class="lead">Bring a product idea, a prototype or a live application. We’ll agree on what to build next, what it should cost and how to judge success.</p>
 <div class="row"><h3>01 · Build</h3><p>I turn a business requirement into a product, customer portal or internal tool. You try a working version early.</p></div>
 <div class="row"><h3>02 · Evolve</h3><p>I take over existing applications, investigate recurring problems, add features and connect other services.</p></div>
-<div class="row"><h3>03 · Operate</h3><p>We agree on support hours, monitoring and recovery. I can look after the software or help your team take over.</p></div>
+<div class="row"><h3>03 · Support</h3><p>For software I build, we can agree on ongoing support or I can help your team take over.</p></div>
 <p class="note">You keep control of your code, cloud accounts and data. We agree on access and confidentiality before sharing materials.</p>
-<p class="eyebrow">Specialist engagements</p>
+<p class="eyebrow">Other starting points</p>
 <p><strong><a href="https://xaltris.com/vibe-to-viable">Vibe to Viable</a></strong> · I test and strengthen an AI-built prototype before you invite customers.</p>
-<p style="margin:12px 0 26px"><strong><a href="https://xaltris.com/fractional-cto">Fractional CTO</a></strong> · Already have engineers? I help them make decisions, plan releases and take ownership.</p>
+<p style="margin:12px 0 26px"><strong><a href="https://xaltris.com/fractional-cto">Fractional CTO</a></strong> · I work part-time alongside your developers, writing code, reviewing designs and guiding releases.</p>
 <div class="box dark"><h3>Talk to me about your software.</h3><a href="mailto:hello@xaltris.com">hello@xaltris.com</a> &nbsp; · &nbsp; <a href="tel:+918551915656">+91 85519 15656</a></div>
 <footer><a href="https://xaltris.com">xaltris.com</a><a href="https://www.linkedin.com/in/amitrverma/">Amit Verma on LinkedIn</a></footer>
+</section>
+<section class="cto">
+<header>Xaltris Technologies <span>Fractional CTO</span></header>
+<h2>Hands-on technical leadership for your team.</h2>
+<p class="lead">I’m Amit Verma, software engineer and founder of Xaltris Technologies. As your fractional CTO, I join your developers part-time. I write code with them and take on technical decisions that are holding up delivery.</p>
+<div class="box light"><h3>Where do we start?</h3>We look at the work in front of your team, the risks to the next release and where your engineers need support. We agree on priorities, responsibilities and how much time you need from me.</div>
+<p class="eyebrow">How I work with your developers</p>
+<div class="row"><h3>Build</h3><p>I implement changes alongside your developers and work with them on architecture, integration and data protection.</p></div>
+<div class="row"><h3>Mentor</h3><p>I use design and code reviews to help engineers explain trade-offs, make decisions and take responsibility for their own changes.</p></div>
+<div class="row"><h3>Release</h3><p>We test the workflows customers depend on, check monitoring and recovery, and learn from production incidents.</p></div>
+<p class="note"><a href="https://xaltris.com/fractional-cto">Explore the fractional CTO role</a> · <a href="https://xaltris.com/contact">Talk to Amit</a></p>
+<footer><a href="https://xaltris.com/">xaltris.com</a><a href="mailto:hello@xaltris.com">hello@xaltris.com</a><a href="tel:+918551915656">+91 85519 15656</a></footer>
 </section>
 </body></html>

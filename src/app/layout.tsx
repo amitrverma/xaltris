@@ -26,7 +26,7 @@ const playfairDisplay = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://xaltris.com"),
+  metadataBase: new URL(SITE_URL),
 
   title: {
     default: "Xaltris Technologies",
@@ -57,6 +57,8 @@ const siteStructuredData = {
         url: `${SITE_URL}/logo.png`,
       },
       founder: {
+        '@type': 'Person',
+        name: 'Amit Verma',
         '@id': AMIT_PERSON_ID,
       },
     },

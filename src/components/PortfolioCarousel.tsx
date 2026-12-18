@@ -35,7 +35,7 @@ export default function PortfolioCarousel({ items }: { items: CaseStudy[] }) {
           type="button"
           aria-label="Previous case studies"
           onClick={() => scrollByPage(-1)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d7ddd6] bg-white text-[#183a34] transition-all hover:-translate-y-0.5 hover:border-[#cc595a]/40 hover:bg-[#f7f2ea] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc595a]/60"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d7ddd6] bg-white text-foreground transition-all hover:-translate-y-0.5 hover:border-[#cc595a]/40 hover:bg-[#f7f2ea] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc595a]/60"
         >
           <ChevronLeft className="h-5 w-5" strokeWidth={2} />
         </button>
@@ -43,7 +43,7 @@ export default function PortfolioCarousel({ items }: { items: CaseStudy[] }) {
           type="button"
           aria-label="Next case studies"
           onClick={() => scrollByPage(1)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d7ddd6] bg-white text-[#183a34] transition-all hover:-translate-y-0.5 hover:border-[#cc595a]/40 hover:bg-[#f7f2ea] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc595a]/60"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d7ddd6] bg-white text-foreground transition-all hover:-translate-y-0.5 hover:border-[#cc595a]/40 hover:bg-[#f7f2ea] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc595a]/60"
         >
           <ChevronRight className="h-5 w-5" strokeWidth={2} />
         </button>
@@ -68,7 +68,7 @@ export default function PortfolioCarousel({ items }: { items: CaseStudy[] }) {
                 <p className="type-meta text-[#a53f43]">
                   {work.category}
                 </p>
-                <h3 className="type-subsection-title mt-3 text-[#162f2a]">
+                <h3 className="type-subsection-title mt-3 text-foreground">
                   {work.title}
                 </h3>
                 <p className="type-body mt-1 font-semibold text-[#53675f]">
@@ -100,11 +100,11 @@ export default function PortfolioCarousel({ items }: { items: CaseStudy[] }) {
 function ProjectDetails({ work }: { work: CaseStudy }) {
   return (
     <>
-      <p className="type-body mt-5 text-[#334c45]">
+      <p className="type-body mt-5 text-foreground">
         {work.summary}
       </p>
       <p className="type-body mt-5 border-l border-[#d7ddd6] pl-4 text-[#53675f]">
-        <strong className="block text-[var(--brand-ink)]">What changed</strong>{work.outcome}
+        <strong className="block text-foreground">What changed</strong>{work.outcome}
       </p>
 
       <div className="mt-6 flex flex-wrap gap-2">
@@ -132,7 +132,7 @@ function ProjectDetails({ work }: { work: CaseStudy }) {
             href={work.websiteHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center rounded-md border border-[#d7ddd6] px-4 py-2 text-sm font-semibold text-[#334c45] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#a53f43] hover:text-[#a53f43]"
+            className="inline-flex min-h-11 items-center rounded-md border border-[#d7ddd6] px-4 py-2 text-sm font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-[#a53f43] hover:text-[#a53f43]"
           >
             Visit website
           </Link>

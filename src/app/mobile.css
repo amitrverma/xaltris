@@ -29,7 +29,6 @@
     outline-offset: 3px;
   }
   .studio-portrait figcaption { display: grid; gap: .125rem; margin-top: 0; }
-  .bg-studio .type-kicker, .bg-studio .type-meta, .studio-hero:not(.home-hero) .type-kicker, .studio-home h3 span.text-3xl { color: #ffe596; }
   .contact-page textarea { height: 7.5rem; }
   body > footer a { min-height: 44px; display: inline-flex; align-items: center; }
 }

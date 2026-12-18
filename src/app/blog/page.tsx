@@ -1,3 +1,5 @@
+import { pages } from '@/lib/pages'
+import PageIntro from '@/components/PageIntro'
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
@@ -16,14 +18,7 @@ type BlogPost = {
   slug: string
 } & PostMeta
 
-export const metadata = createPageMetadata({
-  title: 'Amit’s Notes',
-  description:
-    'Essays from Amit Verma on technology, work, organizations, science, history, and the human patterns that connect them.',
-  path: '/blog',
-  label: 'Amit’s Notes',
-  socialTitle: 'Ideas, observations, and useful questions.',
-})
+export const metadata = createPageMetadata(pages.blog)
 
 export default function Blog() {
   const postsDir = path.join(process.cwd(), 'src/content/blog')
@@ -44,19 +39,17 @@ export default function Blog() {
   })
 
   return (
-    <main className="min-h-screen bg-[#f7f2ea] text-[#162f2a]">
-      <section className="relative overflow-hidden bg-studio px-6 py-16 text-white sm:py-20">
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true"><div className="hero-grid" /></div>
-        <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-end lg:gap-16">
+    <main className="min-h-screen bg-[var(--brand-cream)] text-foreground">
+      <PageIntro eyebrow="Blog">
+        <div className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
           <div>
-            <p className="type-kicker text-[#d9bf69]">Blog</p>
-            <h1 className="hero-primary-title mt-6 max-w-4xl text-white">Amit’s Notes.</h1>
+            <h1 className="font-display font-bold max-w-4xl text-foreground">Amit’s Notes.</h1>
           </div>
-          <p className="type-lead max-w-2xl border-t border-white/18 pt-6 text-white/90">
+          <p className="type-lead max-w-2xl border-t border-[var(--brand-sage)] pt-6 text-foreground">
             I write about building software, the way people work and the detours into science and history that keep me curious.
           </p>
         </div>
-      </section>
+      </PageIntro>
 
       <section className="px-6 py-12 sm:py-20">
         <div className="mx-auto max-w-5xl">
@@ -73,10 +66,10 @@ export default function Blog() {
                       {new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
                     </span>
                   )}
-                  <span className="type-card-title mt-3 block text-[#162f2a] transition-colors group-hover:text-[#a53f43]">{post.title ?? post.slug}</span>
+                  <span className="type-card-title mt-3 block text-foreground transition-colors group-hover:text-[#a53f43]">{post.title ?? post.slug}</span>
                   <span className="type-body mt-3 block max-w-3xl text-[#53675f]">{post.description ?? 'No description provided for this post yet.'}</span>
                 </span>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d7ddd6] text-[#a53f43] transition group-hover:border-[#cc595a]/40 group-hover:bg-[#f7f2ea]">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d7ddd6] text-[#a53f43] transition group-hover:border-[#cc595a]/40 group-hover:bg-[var(--brand-cream)]">
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </span>
               </Link>

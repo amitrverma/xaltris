@@ -1,5 +1,7 @@
+import type { StudyId } from './case-studies'
+
 export type Project = {
-  id: string
+  id: StudyId
   kind: 'Independent product' | 'Vibe to Viable' | 'Client engagement' | 'Enterprise experience'
   category: string
   title: string
@@ -11,36 +13,6 @@ export type Project = {
 }
 
 export const projects: Project[] = [
-  {
-    id: "panoptic",
-    kind: "Independent product",
-    category: "Personal attention analytics",
-    title: "Panoptic",
-    context: "How do you recognise and change your own attention patterns?",
-    summary: "I built a Windows app, browser extension and web dashboard that let people retrace their day, spot patterns across apps and sites, and choose when to intervene.",
-    outcome: "People can compare sessions, set pauses or blocks, schedule breaks and control what they keep on their computer and in the cloud.",
-    tags: ["Rust","Tauri","Next.js","PostgreSQL","Browser extensions"],
-  },
-  {
-    id: "catalyser",
-    kind: "Vibe to Viable",
-    category: "Architecture and interior design",
-    title: "Catalyser",
-    context: "How does a design studio manage project finances across several sites?",
-    summary: "I turned an AI-built prototype into a shared financial workspace for architecture and interior design studios, bringing project budgets, invoices, payments and contractor ledgers together.",
-    outcome: "The team can reconcile payments across projects, review margins after salaries and overheads, and control access to financial records and documents.",
-    tags: ["React","TypeScript","Supabase","PostgreSQL"],
-  },
-  {
-    id: "virtuoso",
-    kind: "Client engagement",
-    category: "Restaurant market intelligence",
-    title: "Virtuoso Intelligence",
-    context: "How are local tastes changing across restaurants and cuisines?",
-    summary: "I built a market intelligence platform that discovers restaurants, analyses diner reviews and tracks how interest in dishes and cuisines changes across markets.",
-    outcome: "Teams can compare sentiment, momentum and restaurant coverage, investigate emerging dishes and trace weekly findings back to individual reviews.",
-    tags: ["Python","FastAPI","React","PostgreSQL","Natural language processing"],
-  },
   {
     id: "veltrix",
     kind: "Client engagement",
@@ -64,12 +36,22 @@ export const projects: Project[] = [
     websiteHref: "https://cloud-lab-frontend-240554129702.us-central1.run.app/",
   },
   {
+    id: "virtuoso",
+    kind: "Client engagement",
+    category: "Restaurant market intelligence",
+    title: "Virtuoso Intelligence",
+    context: "How are local tastes changing across restaurants and cuisines?",
+    summary: "I built a market intelligence platform that discovers restaurants, analyses diner reviews and tracks how interest in dishes and cuisines changes across markets.",
+    outcome: "Teams can compare sentiment, momentum and restaurant coverage, investigate emerging dishes and trace weekly findings back to individual reviews.",
+    tags: ["Python","FastAPI","React","PostgreSQL","Natural language processing"],
+  },
+  {
     id: "stocai",
     kind: "Client engagement",
     category: "Career development",
     title: "Better Corporate Life",
     context: "How can coaching pick up where the last session ended?",
-    summary: "I built and continue to maintain a platform that brings courses, guided exercises and coaching together. Its AI assistant uses course material and each learner’s progress to guide reflection.",
+    summary: "I built and maintain a platform that brings courses, guided exercises and coaching together. Its AI assistant uses course material and each learner’s progress to guide reflection.",
     outcome: "Learners can pick up where they left off and see how their goals and challenges change over time.",
     tags: ["React and FastAPI","PostgreSQL and pgvector","OpenAI","RAG"],
     websiteHref: "https://www.bettercorporatelife.com/",
@@ -97,6 +79,26 @@ export const projects: Project[] = [
     websiteHref: "https://neurocient.com/",
   },
   {
+    id: "catalyser",
+    kind: "Vibe to Viable",
+    category: "Architecture and interior design",
+    title: "Catalyser",
+    context: "How does a design studio manage project finances across several sites?",
+    summary: "I turned an AI-built prototype into a shared financial workspace for architecture and interior design studios, bringing project budgets, invoices, payments and contractor ledgers together.",
+    outcome: "The team can reconcile payments across projects, review margins after salaries and overheads, and control access to financial records and documents.",
+    tags: ["React","TypeScript","Supabase","PostgreSQL"],
+  },
+  {
+    id: "panoptic",
+    kind: "Independent product",
+    category: "Personal attention analytics",
+    title: "Panoptic",
+    context: "How do you recognise and change your own attention patterns?",
+    summary: "I built a Windows app, browser extension and web dashboard that let people retrace their day, spot patterns across apps and sites, and choose when to intervene.",
+    outcome: "People can compare sessions, set pauses or blocks, schedule breaks and control what they keep on their computer and in the cloud.",
+    tags: ["Rust","Tauri","Next.js","PostgreSQL","Browser extensions"],
+  },
+  {
     id: "corporate-longitudinal",
     kind: "Enterprise experience",
     category: "Enterprise engineering",
@@ -108,5 +110,6 @@ export const projects: Project[] = [
   },
 ]
 
-export const selectedWork = ['panoptic', 'catalyser', 'virtuoso', 'veltrix', 'stocai', 'sarasai']
-  .map(id => projects.find(project => project.id === id)!)
+export const selectedWork = projects.filter(project =>
+  ['veltrix', 'sarasai', 'virtuoso', 'stocai', 'catalyser', 'panoptic'].includes(project.id)
+)

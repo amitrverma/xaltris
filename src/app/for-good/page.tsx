@@ -1,66 +1,41 @@
+import { pages } from '@/lib/pages'
+import PageIntro from '@/components/PageIntro'
 import GoodCodeTitle from "@/components/GoodCodeTitle";
 import GoodCodeLabel from "@/components/GoodCodeLabel";
 import { createPageMetadata } from "@/lib/site-metadata";
 
-export const metadata = createPageMetadata({
-  title: "The Good Code Project",
-  description:
-    "A quarterly initiative by Xaltris offering pro bono strategy, mentorship, AI guidance, and technical support to mission-driven teams.",
-  path: "/for-good",
-  label: "For Good",
-  socialTitle: "Because good code should do good, too.",
-});
+export const metadata = createPageMetadata(pages.for_good);
 
 const causes = [
-  {
-    title: "Human Potential & Mental Wellbeing",
-    desc: "Tools and guidance that help people feel calmer, clearer, more grounded, and connected.",
-  },
-  {
-    title: "Education, Youth & Lifelong Learning",
-    desc: "From teachers needing strategy guidance to students building projects, anything that expands knowledge and capability.",
-  },
-  {
-    title: "Environmental Conservation & Climate Action",
-    desc: "Projects that enable awareness, action, or stewardship through tech, storytelling, or system design.",
-  },
-  {
-    title: "Humanitarian & Social Equity",
-    desc: "Grassroots organizations doing high-impact work with limited resources, often needing clarity, structure, and simple systems.",
-  },
-  {
-    title: "Health, Wellness & Preventive Care",
-    desc: "Initiatives that make health simpler, earlier, and more community-driven.",
-  },
+  { title: "Education", desc: "Help teachers share lessons and see which students need extra support." },
+  { title: "Community services", desc: "Help a volunteer coordinator fill open shifts or track requests for help." },
+  { title: "The environment", desc: "Give field teams a simple way to record observations and share the results." },
+  { title: "Health and wellbeing", desc: "Make local support groups and community programmes easier to find." },
 ];
 
 export default function ForGoodPage() {
   return (
-    <main className="bg-[#f7f2ea] text-[#162f2a]">
-      <section className="relative overflow-hidden bg-studio px-6 py-16 text-white sm:py-20">
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true"><div className="hero-grid" /></div>
-        <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-16">
+    <main className="bg-[var(--brand-cream)] text-foreground">
+      <PageIntro eyebrow="For Good">
+        <div className="grid gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
           <div>
-            <p className="type-kicker text-[#d9bf69]">
-              For Good
-            </p>
             <h1
-              className="hero-primary-title mt-6 max-w-4xl text-white"
+              className="font-display font-bold max-w-4xl text-foreground"
             >
-              <GoodCodeTitle className="text-white" />
+              <GoodCodeTitle className="text-foreground" />
             </h1>
-            <p className="mt-7 max-w-xl text-xl font-semibold leading-8 text-white sm:text-2xl sm:leading-9">
-              Because good code should do good, too.
+            <p className="mt-7 max-w-xl text-xl font-semibold leading-8 text-foreground sm:text-2xl sm:leading-9">
+              Pro bono software engineering for community and environmental projects.
             </p>
           </div>
 
-          <div className="border-t border-white/16 pt-7 text-white lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+          <div className="border-t border-[var(--brand-sage)] pt-7 text-foreground lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
             <div className="type-body-lg space-y-5">
               <p>
-                I give about 10% of my time to one project that helps people or the environment. I do the work for free when the people behind it can’t afford a software engineer.
+                I work directly with people who have a practical problem to solve for their community or the environment and cannot afford a software engineer.
               </p>
               <p>
-                We pick one task that would make a difference. I work directly with you to build it, test it with the people who’ll use it and agree on how you’ll keep it running.
+                We choose one task that would make a difference. I build the software, test it with the people who’ll use it and agree with you on how you’ll keep it running.
               </p>
             </div>
 
@@ -75,22 +50,22 @@ export default function ForGoodPage() {
             </a>
           </div>
         </div>
-      </section>
+      </PageIntro>
 
-      <section className="border-b border-[#d7ddd6] px-6 py-20 sm:py-24">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
+      <section className="border-b border-[#d7ddd6] studio-section bg-[var(--brand-cream)]">
+        <div className="studio-wrap grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
           <div>
             <p className="type-kicker text-[#a53f43]">
-              Causes I Support
+              Where I can help
             </p>
             <h2
               className="type-section-title mt-4"
             >
-              Technology that strengthens people, communities, and the planet.
+              What would make the work easier?
             </h2>
             <div className="type-body mt-6 space-y-5 text-[#53675f]">
               <p>
-                A teacher might need a simpler way to share lessons. A volunteer coordinator might need to see which shifts are still open. Tell me what people are doing by hand and who would benefit if it were easier.
+                Start with a task your team does repeatedly. A small change to the way you collect information or coordinate people can leave more time for the work itself.
               </p>
             </div>
           </div>
@@ -101,7 +76,7 @@ export default function ForGoodPage() {
                 key={cause.title}
                 className="rounded-lg border border-[#d7ddd6] bg-white p-5 shadow-[0_18px_45px_-38px_rgba(22,47,42,0.55)]"
               >
-                <p className="type-card-title text-[#162f2a]">
+                <p className="type-card-title text-foreground">
                   {cause.title}
                 </p>
                 <p className="type-body mt-2 text-[#53675f]">
@@ -113,19 +88,18 @@ export default function ForGoodPage() {
         </div>
       </section>
 
-      <section className="px-6 py-20 sm:py-24">
-        <div className="mx-auto max-w-4xl text-center">
+      <section className="studio-section bg-white">
+        <div className="studio-wrap">
           <p className="type-kicker text-[#a53f43]">
-            The Core Principle
+            Nominate a project
           </p>
           <h2
-            className="type-section-title mt-4"
+            className="type-section-title mt-4 max-w-4xl"
           >
-            If a project makes life better, fairer, calmer, or more human, it
-            belongs here.
+            Tell me about the people who would use it.
           </h2>
-          <p className="type-lead mx-auto mt-6 max-w-2xl text-[#53675f]">
-            I choose one initiative each quarter. Tell me who you serve, what’s getting in the way and what a useful first version would do.
+          <p className="type-lead mt-6 max-w-2xl text-[#53675f]">
+            Describe how they do the task today, where they get stuck and what a useful first version would let them do. Please leave out private records and personal details.
           </p>
           <a
             href="mailto:hello@xaltris.com?subject=Nomination%20for%20The%20Good%20Code%20Project"
@@ -138,16 +112,6 @@ export default function ForGoodPage() {
           </a>
         </div>
       </section>
-
-      <div className="bg-studio px-6 py-12 text-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-3 text-center">
-          <span className="h-px w-16 bg-[#d9bf69] sm:w-24" />
-          <p className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">
-            Powered by AI, <span className="text-[#edd687]">Shaped by OI.</span>
-          </p>
-          <span className="h-px w-16 bg-[#d9bf69] sm:w-24" />
-        </div>
-      </div>
     </main>
   );
 }
