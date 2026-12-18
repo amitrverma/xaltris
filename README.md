@@ -16,9 +16,17 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Edit `src/app/page.tsx` to update the homepage. Fast Refresh updates the browser when you save.
+
+Development uses `.next-dev/` so a production build can replace `.next/` while the dev server stays running. After switching from the old shared output directory, restart any dev server that has not restarted automatically and reload the browser once.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Website content
+
+Add approved quotes and LinkedIn attribution to `src/components/testimonials.json`. Set `audience` to `clients` for the homepage or `colleagues` for About. Readers can browse one quote at a time using the previous and next buttons.
+
+The company profile source is `scripts/company-profile.html`. Open it in Chromium with the repository assets in place, print all four pages to A4 PDF at 100% scale with backgrounds on and browser headers and footers off, then replace `public/profile-assets/xaltris-profile.pdf`. The older case study URL redirects to that file.
 
 ## Learn More
 

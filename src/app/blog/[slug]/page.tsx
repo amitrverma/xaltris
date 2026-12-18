@@ -131,6 +131,16 @@ export async function generateMetadata({
   }
 }
 
+function AuthorNote() {
+  return (
+    <aside className="mx-auto max-w-3xl border-t border-[var(--brand-gold)] px-6 py-10 font-sans text-base text-[var(--brand-ink)]">
+      <p>I’m Amit Verma. I run Xaltris, an AI-native, one-person software engineering team.</p>
+      <Link href="/about" className="studio-link mr-6">My story →</Link>
+      <Link href="/how-i-help" className="studio-link">How I work with founders →</Link>
+    </aside>
+  )
+}
+
 export default async function BlogPost({
   params,
 }: {
@@ -190,6 +200,7 @@ export default async function BlogPost({
               <MDXRemote source={articleContent} />
             </div>
           </article>
+        <AuthorNote />
         </main>
       </>
     )
@@ -205,6 +216,7 @@ export default async function BlogPost({
             <MDXRemote source={articleContent} />
           </div>
         </article>
+        <AuthorNote />
       </main>
     </>
   )

@@ -1,0 +1,68 @@
+{
+  "section_heading": "In the words of people I've worked with.",
+  "testimonials": [
+    {
+      "id": "sanjay-razdan",
+      "name": "Sanjay Razdan",
+      "organisation": "Capita",
+      "designation": "Former Managing Director",
+      "linkedin_url": "https://in.linkedin.com/in/sanjay-razdan-692297",
+      "testimonial": "Having worked with Amit at Capita, I have seen his ability to combine technical expertise with a strong understanding of business priorities. He brings clarity to complex problems, exercises sound judgement and takes ownership of delivery. Amit is someone I would confidently entrust with a business-critical technology initiative.",
+      "audience": "colleagues"
+    },
+    {
+      "id": "amit-jaiswal",
+      "name": "Amit Jaiswal",
+      "organisation": "Capita",
+      "designation": "Software Architecture Professional",
+      "linkedin_url": "https://www.linkedin.com/in/amit-jaiswal-9a414a37/",
+      "testimonial": "What stood out about Amit as an engineering leader was that he never stopped being an engineer himself. Whether it was an architectural decision or a difficult technical problem, he could get into the details and contribute meaningfully. He encouraged us to question assumptions, avoid unnecessary complexity and build software that would stand the test of time.",
+      "audience": "colleagues"
+    },
+    {
+      "id": "shekhar-jadhav",
+      "name": "Shekhar Jadhav",
+      "organisation": "Capita",
+      "designation": "Senior Operations Leader",
+      "linkedin_url": "https://www.linkedin.com/in/shekhar-jadhav-53474821/",
+      "testimonial": "What I appreciated about Amit at Capita was his ability to understand business operations and identify where technology could make a meaningful difference. Our conversations were as much about solving business problems as they were about software. He brings a pragmatic approach to technology, with a strong focus on simplifying processes and delivering tangible business value.",
+      "audience": "colleagues"
+    },
+    {
+      "id": "suyash-deshpande",
+      "name": "Suyash Deshpande",
+      "organisation": "Capita",
+      "designation": "Senior HR Leader",
+      "linkedin_url": "https://in.linkedin.com/in/suyash-deshpande-620079b",
+      "testimonial": "What I appreciated about Amit was his ability to look at business challenges beyond the technology lens. He takes the time to understand how people and processes work before proposing a solution. Working with him at Capita, I found him to be a thoughtful, pragmatic and dependable colleague.",
+      "audience": "colleagues"
+    },
+    {
+      "id": "gurinder-jit-kaur",
+      "name": "Gurinder Jit Kaur",
+      "organisation": "Capita",
+      "designation": "Product, Agile and Delivery Professional",
+      "linkedin_url": "https://in.linkedin.com/in/gurinderjk",
+      "testimonial": "I worked with Amit at Capita, where he was both my manager and my mentor. Everything I know about business analysis and product management, I learnt from him. He wanted us to understand our client's business first, so we knew which industry we were dealing with, and only then work on the requirements. He encouraged us to question those requirements, understand the underlying problem and focus on outcomes rather than just completing tasks, and he balanced engineering quality with the practical realities of delivering software.",
+      "audience": "colleagues"
+    },
+    {
+      "id": "sushant-sehra",
+      "name": "Sushant Sehra",
+      "organisation": "Better Corporate Life",
+      "designation": "Founder & CEO",
+      "linkedin_url": "https://in.linkedin.com/in/sushantsehra",
+      "testimonial": "What works for me about Amit is that I don't have to translate every business requirement into a technical specification. We discuss what we want to achieve, and he figures out how to make it work. He challenges my ideas when necessary and takes responsibility for both building the software and keeping it running. That leaves me more time to focus on the business.",
+      "audience": "clients"
+    },
+    {
+      "id": "sudhanshu-aggarwal",
+      "name": "Sudhanshu Aggarwal",
+      "organisation": "Veltrix Connect",
+      "designation": "Founder & CEO",
+      "linkedin_url": "https://in.linkedin.com/in/sudhanshuaggarwal",
+      "testimonial": "Amit helped us translate our business vision for Veltrix into a working technology platform. As our requirements evolved, he brought both engineering expertise and a practical understanding of our business needs. He took ownership of the development journey and subsequently helped transition the platform to our internal engineering team.",
+      "audience": "clients"
+    }
+  ]
+}

@@ -1,25 +1,27 @@
+import { selectedWork } from '../../lib/products'
+
 export const profileDocument = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#638475">
-  <title>Amit Verma · One-Person Software Engineering Team | Xaltris</title>
+  <title>Amit Verma · AI-Native, One-Person Software Engineering Team | Xaltris</title>
   <meta name="description" content="Work directly with Amit Verma to build, improve and maintain software.">
   <link rel="canonical" href="https://xaltris.com/profile">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://xaltris.com/profile">
-  <meta property="og:title" content="One-Person Software Engineering Team | Xaltris">
+  <meta property="og:title" content="AI-Native, One-Person Software Engineering Team | Xaltris">
   <meta property="og:description" content="Powered by AI, Shaped by OI. Build, improve and maintain software with Amit Verma.">
-  <meta property="og:image" content="https://xaltris.com/profile-assets/profile-social.png">
+  <meta property="og:image" content="https://xaltris.com/social-card?label=Amit%20Verma%20%C2%B7%20Xaltris">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Amit Verma · One-Person Software Engineering Team">
+  <meta property="og:image:alt" content="Amit Verma · AI-Native, One-Person Software Engineering Team">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="One-Person Software Engineering Team | Xaltris">
+  <meta name="twitter:title" content="AI-Native, One-Person Software Engineering Team | Xaltris">
   <meta name="twitter:description" content="Powered by AI, Shaped by OI. Build, improve and maintain software with Amit Verma.">
-  <meta name="twitter:image" content="https://xaltris.com/profile-assets/profile-social.png">
-  <meta name="twitter:image:alt" content="Amit Verma · One-Person Software Engineering Team">
+  <meta name="twitter:image" content="https://xaltris.com/social-card?label=Amit%20Verma%20%C2%B7%20Xaltris">
+  <meta name="twitter:image:alt" content="Amit Verma · AI-Native, One-Person Software Engineering Team">
   <link rel="icon" href="/profile-assets/logo.webp" type="image/webp">
   <link rel="preload" href="/profile-assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/profile-assets/profile.css">
@@ -37,12 +39,12 @@ export const profileDocument = `<!doctype html>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-content">
-        <p class="eyebrow">ONE-PERSON BOUTIQUE SOFTWARE STUDIO</p>
-        <h1 id="hero-title">One-Person Software Engineering <em>Team.</em></h1>
+        <p class="eyebrow">XALTRIS TECHNOLOGIES</p>
+        <h1 id="hero-title">AI-Native, One-Person Software Engineering <em>Team.</em></h1>
         <p class="hero-lead">Powered by AI, Shaped by OI.</p>
         <div class="hero-signoff"><span class="signoff-line"></span><span>(Original Intelligence)</span></div>
-        <p class="hero-copy">I’m Amit Verma, a software engineer. I use AI to help me build, improve and maintain your software. You work directly with me.</p>
-        <div class="hero-actions"><a class="button primary" href="#contact" data-action="contact_hero">Talk to Amit <span aria-hidden="true">↗</span></a><a class="text-link" href="#ways-to-work" data-action="services">How I work <span aria-hidden="true">↓</span></a></div>
+        <p class="hero-copy">I’m Amit Verma, a former Head of Engineering. I’ve spent 20+ years building software used by thousands. I built Panoptic independently. I also build, improve and run software for businesses.</p>
+        <div class="hero-actions"><a class="button primary" href="#contact" data-action="contact_hero">Talk to Amit <span aria-hidden="true">↗</span></a><a class="text-link" href="#ways-to-work" data-action="services">How I work <span aria-hidden="true">↓</span></a><a class="text-link" href="/profile-assets/xaltris-profile.pdf" download="Xaltris-Profile.pdf" data-action="profile_download">Download profile (PDF) ↓</a></div>
       </div>
       <aside class="founder" aria-label="Meet Amit Verma">
         <div class="founder-image"><img src="/profile-assets/amit-verma.webp" alt="Amit Verma, software engineer" width="640" height="800" fetchpriority="high"><div class="founder-label"><p>Work directly with</p><h2>Amit Verma</h2><span>Software engineer</span></div></div>
@@ -52,8 +54,8 @@ export const profileDocument = `<!doctype html>
     </section>
 
     <section class="ownership ownership-bridge wrap" aria-labelledby="ownership-title">
-      <div><p class="eyebrow">One engineer</p><h2 id="ownership-title">From the first conversation to production.</h2></div>
-      <div class="ownership-copy"><p>You explain how your business works directly to me. I design the solution, write and test the code, deploy it and look after it once it’s running.</p><p>AI helps me implement changes and automate repetitive work. I decide how the software should behave, check the results and take responsibility for what goes live.</p></div>
+      <div><p class="eyebrow">One engineer</p><h2 id="ownership-title">The Xaltris Engineering Engine.</h2></div>
+      <div class="ownership-copy"><p>You bring a product idea or an existing application. My Engineering OS turns lessons from live systems into questions about what to build first and where it could fail.</p><p>I direct AI agents to design, build and test the software. My Engineering Kit runs checks and records the results. I review the evidence and take responsibility for what goes live.</p><p><a class="text-link" href="/#examples">Explore five examples →</a></p></div>
     </section>
     <section class="engagements wrap" id="ways-to-work" aria-labelledby="engagements-title">
       <div class="engagements-heading"><p class="eyebrow">Software engineering</p><h2 id="engagements-title">Build. Evolve. Operate.</h2><p>Start wherever you are in the life of your software.</p></div>
@@ -65,17 +67,16 @@ export const profileDocument = `<!doctype html>
     </section>
 
     <section class="work-section wrap" id="work" aria-labelledby="work-title">
-      <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2 id="work-title">Software in <em>use.</em></h2></div><p>Explore three projects and the business needs behind them.</p></div>
-      <article class="case" aria-labelledby="saras-title"><div class="case-number">01 <span>Cloud training</span></div><div class="case-layout"><div><h3 id="saras-title">SarasAI Cloud Labs</h3><p class="case-promise">Instructors can create a practical exercise from a lesson objective.</p></div><div class="case-body"><p>Instructors review the instructions, marking guide and resources before the system sets up a lab on AWS, Azure or Google Cloud.</p><a class="text-link" href="/case-studies/sarasai-case-study.pdf" data-action="sarasai_case">Full case study <span aria-hidden="true">↗</span><span class="sr-only"> (PDF)</span></a></div></div></article>
-      <article class="case" aria-labelledby="veltrix-title"><div class="case-number">02 <span>Recruitment marketplace</span></div><div class="case-layout"><div><h3 id="veltrix-title">Veltrix Global Connect</h3><p class="case-promise">Employers and agencies can manage hiring in one place.</p></div><div class="case-body"><p>Verified partners can agree on a role, share candidate details privately and track payments without piecing together emails and spreadsheets.</p><a class="text-link" href="/case-studies/veltrix-case-study.pdf" data-action="veltrix_case">Full case study <span aria-hidden="true">↗</span><span class="sr-only"> (PDF)</span></a></div></div></article>
-      <article class="case" aria-labelledby="bcl-title"><div class="case-number">03 <span>Career development</span></div><div class="case-layout"><div><h3 id="bcl-title">Better Corporate Life</h3><p class="case-promise">A coaching platform I built and continue to maintain.</p></div><div class="case-body"><p>Learners can work through exercises, get support from a coach and track their progress between sessions.</p><a class="text-link" href="/case-studies/stocai-case-study.pdf" data-action="bcl_case">Full case study <span aria-hidden="true">↗</span><span class="sr-only"> (PDF)</span></a></div></div></article>
+      <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2 id="work-title">Products and <em>platforms.</em></h2></div><p>Explore my independent product, a Vibe to Viable project and four client engagements.</p></div>
+      ${selectedWork.map((product, i) => `<article class="case"><div class="case-number">0${i + 1} <span>${product.kind}</span></div><div class="case-layout"><div><h3>${product.title}</h3><p class="case-promise">${product.context}</p></div><div class="case-body"><p>${product.summary}</p><a class="text-link" href="/case-studies/${product.id}" data-action="${product.id}_case">Read the ${product.title} case study →</a></div></div></article>`).join('')}
+      <a class="text-link" href="/portfolio">All projects and enterprise experience →</a>
     </section>
 
     <section class="rescue wrap" aria-labelledby="specialist-title">
       <p class="eyebrow">Specialist engagements</p>
       <div class="rescue-layout"><h2 id="specialist-title">Two other ways I can help.</h2>
         <div><p>Prepare an AI-built prototype for production.</p><a class="text-link" href="/vibe-to-viable" data-action="vibe_to_viable">Vibe to Viable ↗</a>
-        <p>Build and scale an engineering team.</p><a class="text-link" href="/fractional-cto" data-action="fractional_cto">Fractional CTO ↗</a></div>
+        <p>Already have engineers? I can guide technical decisions and mentor your team.</p><a class="text-link" href="/fractional-cto" data-action="fractional_cto">Fractional CTO ↗</a></div>
       </div>
     </section>
 

@@ -1,0 +1,57 @@
+{
+  "title": "Neurocient Labs — A Behavioural Intelligence Platform for Sustainable Habit Change",
+  "intro": [],
+  "sections": [
+    {
+      "heading": "Overview",
+      "blocks": [
+        "Neurocient Labs is a behavior-change platform designed to help people build consistency through small actions, identity-based practice, and an evolutionary psychology lens.",
+        "The platform focuses on sense-making - helping users understand their behavior over time. Technology is used selectively to synthesize insight and reduce cognitive load, while keeping control and judgment with the user. The outcome is a lightweight system that turns everyday behavioural signals into clear weekly reflections that support learning and steady progress."
+      ]
+    },
+    {
+      "heading": "The Problem",
+      "blocks": [
+        "Many habit and self-improvement tools collect large amounts of data but offer little help in interpreting it. They tend to focus on adherence rather than understanding, frame lapses in ways that increase self-judgment, and depend heavily on motivation to sustain engagement. As users accumulate check-ins, notes, missed days, and friction points, clarity about what is actually shaping behavior remains limited. Over time, insight stalls and engagement drops. Neurocient was built to close this gap between tracking behavior and learning from it."
+      ]
+    },
+    {
+      "heading": "The Solution",
+      "blocks": [
+        "Neurocient generates a short weekly reflection, typically four to six sentences long, grounded entirely in the user’s real behavior data. Each reflection acknowledges effort alongside outcomes, surfaces meaningful patterns from the week, explains behavior through a human-nature lens, and suggests a realistic adjustment for the coming week. The tone remains calm and non-judgmental, supporting reflection without pressure or overwhelm."
+      ]
+    },
+    {
+      "heading": "How the Platform Works",
+      "blocks": [
+        {
+          "subheading": "Behavioural Inputs"
+        },
+        "Users begin with an identity statement paired with a small, intentional “tiny action.” Over time, they add daily check-ins with optional notes, participate in micro-challenges, and record “Caveman spots” to capture moments of friction, temptation, or lapse as they occur.",
+        {
+          "subheading": "Sense-Making Layer"
+        },
+        "These behavioural signals are synthesized weekly into a short narrative reflection. The system looks for patterns across timing, energy, environment, and triggers, and retains reflection history to support learning over time.",
+        "Technology is used primarily to synthesize and summarize. The intelligence of the platform comes from its behavioural framing and data structure, not from constant intervention."
+      ]
+    },
+    {
+      "heading": "Technology Stack",
+      "blocks": [
+        [
+          "Frontend: React",
+          "Backend: FastAPI",
+          "Database: PostgreSQL",
+          "AI / LLM: OpenAI API, used selectively for weekly reflection synthesis"
+        ]
+      ]
+    },
+    {
+      "heading": "Outcome & Value",
+      "blocks": [
+        "Neurocient helps users better understand patterns of consistency and breakdown, relate to lapses with less self-judgment, stay engaged without relying on motivation spikes, and make small adjustments that compound over time. By combining thoughtful behavioural design with selective use of AI, the platform supports a shift from reactive habit tracking to intentional, informed practice—driven by clarity rather than pressure."
+      ]
+    }
+  ]
+}
+

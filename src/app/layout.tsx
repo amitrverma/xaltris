@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Xaltris Technologies is a one-person boutique software studio. Work directly with Amit Verma to build, improve and maintain software.",
+    "Xaltris Technologies is an AI-native, one-person software engineering team. Work directly with Amit Verma to build, improve and maintain software.",
 
   icons: {
     icon: "/favicon.ico",

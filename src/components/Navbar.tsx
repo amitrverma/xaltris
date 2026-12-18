@@ -9,7 +9,7 @@ import MobileContact from "./MobileContact";
 
 const navItems = [
   { name: "How I Work", href: "/how-i-help" },
-  { name: "Work", href: "/portfolio" },
+  { name: "Projects", href: "/portfolio" },
   { name: "About", href: "/about" },
   { name: "Blog", href: "/blog" },
 ];
@@ -55,7 +55,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header ref={header} className="fixed top-0 z-50 w-full border-b border-white/12 bg-masthead px-4 text-white shadow-[0_14px_40px_-28px_rgba(0,0,0,0.8)] transition-colors duration-300 sm:px-8">
+      <header ref={header} className="fixed top-0 z-50 w-full border-b border-white/12 bg-masthead px-4 text-white transition-colors duration-300 sm:px-8">
         <div className="mx-auto flex h-16 md:h-20 max-w-7xl items-center justify-between">
           {/* Logo + Brand */}
           <Link

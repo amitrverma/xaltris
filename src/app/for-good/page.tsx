@@ -60,14 +60,7 @@ export default function ForGoodPage() {
                 I give about 10% of my time to one project that helps people or the environment. I do the work for free when the people behind it can’t afford a software engineer.
               </p>
               <p>
-                It is my way of paying it forward, using twenty-odd years of
-                experience and practical AI leverage to help mission-driven
-                founders, educators, or non-profits turn ideas into working
-                products.
-              </p>
-              <p>
-                No invoices, no shortcuts, no compromises on quality. Just clean
-                architecture, thoughtful design, and technology built for good.
+                We pick one task that would make a difference. I work directly with you to build it, test it with the people who’ll use it and agree on how you’ll keep it running.
               </p>
             </div>
 
@@ -97,14 +90,7 @@ export default function ForGoodPage() {
             </h2>
             <div className="type-body mt-6 space-y-5 text-[#53675f]">
               <p>
-                <GoodCodeTitle className="inline" /> focuses on causes where
-                thoughtful technology, clean design, and human insight can create
-                real, lasting change.
-              </p>
-              <p>
-                These are the spaces where a single well-built tool can unlock
-                outsized impact for communities that need it and ideas that
-                cannot wait for funding cycles.
+                A teacher might need a simpler way to share lessons. A volunteer coordinator might need to see which shifts are still open. Tell me what people are doing by hand and who would benefit if it were easier.
               </p>
             </div>
           </div>
@@ -139,9 +125,7 @@ export default function ForGoodPage() {
             belongs here.
           </h2>
           <p className="type-lead mx-auto mt-6 max-w-2xl text-[#53675f]">
-            Quarter after quarter, I choose one initiative that aligns with
-            these values and give it the architecture, craftsmanship, and
-            execution it deserves.
+            I choose one initiative each quarter. Tell me who you serve, what’s getting in the way and what a useful first version would do.
           </p>
           <a
             href="mailto:hello@xaltris.com?subject=Nomination%20for%20The%20Good%20Code%20Project"
@@ -159,11 +143,7 @@ export default function ForGoodPage() {
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-3 text-center">
           <span className="h-px w-16 bg-[#d9bf69] sm:w-24" />
           <p className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">
-            <span className="text-white">Original Intelligence</span>{" "}
-            <span className="text-[#d9bf69]">(OI)</span>{" "}
-            <span className="text-white/60">x</span>{" "}
-            <span className="text-white">Artificial Intelligence</span>{" "}
-            <span className="text-[#d9bf69]">(AI)</span>
+            Powered by AI, <span className="text-[#edd687]">Shaped by OI.</span>
           </p>
           <span className="h-px w-16 bg-[#d9bf69] sm:w-24" />
         </div>

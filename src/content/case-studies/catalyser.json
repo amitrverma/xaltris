@@ -1,0 +1,75 @@
+{
+  "title": "Catalyser — From an AI-built prototype to a financial workspace for design studios",
+  "intro": [
+    "An architecture or interior design studio can have several projects under way, each with its own client, budget, contractors, suppliers and payment schedule. I took an AI-built prototype through Vibe to Viable so the people running those projects could work from the same financial records."
+  ],
+  "sections": [
+    {
+      "heading": "What changes when a studio shares the books",
+      "blocks": [
+        "A studio owner wants to know which projects are making money. A project manager needs to know how much of a budget remains. The accountant needs to reconcile what a contractor has billed and what the studio has paid, sometimes across several sites.",
+        "The prototype gave the studio a starting point. The engineering challenge was to make those different views agree as several people entered figures, corrected mistakes and handed work to one another."
+      ]
+    },
+    {
+      "heading": "Inside a project",
+      "blocks": [
+        {
+          "subheading": "Budgets, billing and collections"
+        },
+        "Each project holds its details and budget alongside invoices, receipts and payments. The team can prepare an invoice for a client, record money as it arrives and compare that with what the studio has spent on the job.",
+        "Those distinctions matter. A client can approve a budget, receive an invoice and pay in instalments. Each event tells the owner something different about the project’s finances.",
+        {
+          "subheading": "The cost of delivering the work"
+        },
+        "The studio records payments to vendors, contractors and site workers against the relevant project. Supporting documents stay with the workspace so a colleague investigating an entry can check the paperwork behind it.",
+        {
+          "subheading": "One contractor, several sites"
+        },
+        "A contractor might fit out two offices and a home for the same studio. The project manager needs the cost for one site. The accountant needs the contractor’s overall balance. The directory and individual ledgers let the team follow receipts, payments, receivables and payables across those jobs."
+      ]
+    },
+    {
+      "heading": "From individual jobs to the whole studio",
+      "blocks": [
+        "The dashboard brings project budgets, receipts and expenditure together. The owner can also account for staff salaries and overheads when looking at margins and estimated taxes. A healthy balance on one fit-out can coexist with a tight month for the business.",
+        "Reports let the team narrow the figures by date, project, party, transaction type and payment method. An accountant reconciling bank entries can separate them from cash, cheque, card and UPI transactions, then trace a figure back to the project or party involved."
+      ]
+    },
+    {
+      "heading": "Taking the prototype into shared use",
+      "blocks": [
+        {
+          "subheading": "Giving people the right access"
+        },
+        "I separated people the studio does business with from people who can sign in. Adding a supplier to the directory creates a financial relationship. Joining the workspace requires an invitation and a role.",
+        "Owners, administrators, project managers, accountants, staff and viewers have different responsibilities. Staff access follows project assignments through to the associated records. The database enforces those boundaries, and the application protects the last remaining owner from being removed.",
+        {
+          "subheading": "Making edits dependable"
+        },
+        "Changing a budget looks simple on screen. The useful test is what another authorised person sees when they reopen the project. I followed edits through the form, the database write and the next read, and added browser tests that reopen the project to check the saved details.",
+        {
+          "subheading": "Keeping financial records private"
+        },
+        "I moved persistence and access rules into a shared PostgreSQL database with Supabase authentication. Row-level security limits the records each person can reach. Private file storage extends that control to uploaded documents."
+      ]
+    },
+    {
+      "heading": "Technology",
+      "blocks": [
+        [
+          "React, TypeScript and Vite for the studio workspace",
+          "Supabase authentication, PostgreSQL migrations and row-level security",
+          "Private document storage and Playwright browser tests"
+        ]
+      ]
+    },
+    {
+      "heading": "What the studio can do",
+      "blocks": [
+        "A project manager can check the remaining budget before authorising more work. The accountant can reconcile a contractor’s payments across sites. The owner can see what remains after the cost of running the studio. All three can follow the figures back to the same project records."
+      ]
+    }
+  ]
+}
+

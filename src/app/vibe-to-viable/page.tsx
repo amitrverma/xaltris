@@ -66,7 +66,7 @@ export default function VibeToViablePage() {
               Your AI-built app works.
               <span className="mt-3 block text-[clamp(1.28rem,5.75vw,4.5rem)] leading-[1.02] text-[#d9bf69] min-[380px]:text-[clamp(1.45rem,6.4vw,4.5rem)] sm:text-[0.68em]">Now make it dependable.</span>
             </h1>
-            <p className="type-lead mt-8 max-w-2xl text-white/94">You’ve built a working app with AI. Before you invite customers, I check what could go wrong, fix the most important problems and test the changes.</p>
+            <p className="type-lead mt-8 max-w-2xl text-white/94">You built the first version with AI. I use the same checks I apply to my own releases to find where your app could fail, fix the biggest risks and test the changes before customers arrive.</p>
             <p className="type-body-lg mt-5 max-w-2xl border-l border-white/30 pl-5 text-white/86">We keep what works. I’ll explain what needs to change now and what can wait.</p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-md border border-[#a53f43] bg-[#a53f43] px-7 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8f3438] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
@@ -125,6 +125,8 @@ export default function VibeToViablePage() {
           <div>
             <p className="type-kicker text-[#a53f43]">What changes</p>
             <h2 className="type-section-title mt-5 max-w-xl text-balance">Ready for real users and the next release.</h2>
+            <p className="type-body-lg mt-5">For Catalyser, I took an AI-built ledger prototype and added individual sign-ins, studio workspaces and private storage for project documents.</p>
+            <Link href="/case-studies/catalyser" className="studio-link">Read the Catalyser case study →</Link>
           </div>
           <ul className="rounded-xl border border-[#d7ddd6] bg-[#f7f2ea] px-6 py-2 sm:px-8 sm:py-3">
             {outcomes.map((outcome) => (

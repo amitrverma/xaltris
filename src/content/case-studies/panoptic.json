@@ -1,0 +1,70 @@
+{
+  "title": "Panoptic — Where does your attention go?",
+  "intro": [
+    "I built Panoptic as an independent product for people who want to understand how they spend their time at a computer and decide what, if anything, they want to change."
+  ],
+  "sections": [
+    {
+      "heading": "An hour can tell two stories",
+      "blocks": [
+        "Imagine two days when you spend an hour in your inbox. On Monday you clear it in one sitting. On Tuesday you keep reopening it between paragraphs of a proposal. The total is identical. Only Tuesday leaves you wondering why the proposal took all afternoon.",
+        "I wanted to make that difference visible. I also wanted to leave the interpretation to the person doing the work. For someone handling an incident, those frequent returns might have been exactly the right thing to do."
+      ]
+    },
+    {
+      "heading": "Reconstructing the day",
+      "blocks": [
+        {
+          "subheading": "From applications to websites"
+        },
+        "The Windows app records which application is in the foreground and when that changes. With the optional browser extension, Panoptic can distinguish a session in a document editor from a visit to a news site, even when both happen in the same browser.",
+        "I had to make those two sources agree. When the browser supplies a site, that site accounts for the interval already observed by Windows. Counting both would turn ten minutes at a desk into twenty minutes of activity. Locking the computer or putting it to sleep also breaks the timeline.",
+        {
+          "subheading": "From time spent to patterns"
+        },
+        "The daily view lets you retrace a sequence of visits. The history view lets you step back and compare days. You can examine an individual app or site, see how long visits last, and distinguish a sustained session from a string of brief returns.",
+        "What counts as a return matters. Switching between two tabs on the same site can be part of a single task. Leaving that site to use another application and coming back is a different event. The distinction changes which patterns stand out."
+      ]
+    },
+    {
+      "heading": "Choosing when to intervene",
+      "blocks": [
+        {
+          "subheading": "A pause at the point of choice"
+        },
+        "Once you recognise a pattern, you can set an intention for the app or site involved. If you keep opening a news site while writing, you can ask Panoptic to pause there. You decide in that moment whether to continue or leave it for later.",
+        {
+          "subheading": "Different kinds of support"
+        },
+        "A reminder may be enough for one site. For another, you can choose a block for a period of time. Screen breaks address a different pattern altogether, when you have stayed at the computer for a long stretch and want a reminder to step away.",
+        "I kept these decisions separate from the analysis. A website can be essential to your work in the morning and a distraction in the afternoon. You choose where to add friction and when to remove it."
+      ]
+    },
+    {
+      "heading": "What stays on the computer",
+      "blocks": [
+        "The desktop app keeps a local history. It queues observations while offline and synchronises them when the connection returns. The web app brings together history, patterns, intentions and connected computers.",
+        "A browsing history can reveal a great deal about a person. The extension reduces a page address to the site name. Private windows appear as a generic private session by default. Sharing the site in a private window requires a choice in Panoptic and permission in Chrome.",
+        "You can export your local records, clear local history that has already synchronised, or delete cloud history separately. Clearing acknowledged records leaves unsent activity in place. Deleting cloud history leaves the local copy and paired computers intact."
+      ]
+    },
+    {
+      "heading": "Engineering the product",
+      "blocks": [
+        [
+          "Windows desktop application and activity collector built with Tauri and Rust",
+          "SQLite for local history and the queue of records waiting to synchronise",
+          "Browser extension and native messaging for site context",
+          "Next.js, Supabase and PostgreSQL for the web application, accounts and synchronised history"
+        ]
+      ]
+    },
+    {
+      "heading": "What the user can learn",
+      "blocks": [
+        "The person writing that proposal can now see when the interruptions clustered, try a pause before opening the inbox, and look back over the following days to see whether the pattern changed. Panoptic can show the difference in behaviour. The writer decides whether it helped."
+      ]
+    }
+  ]
+}
+

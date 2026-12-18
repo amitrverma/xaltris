@@ -1,0 +1,42 @@
+{
+  "title": "Ferox Tech Services",
+  "intro": [
+    "Supervisors at Ferox relied on manual reports to spot delays, balance workloads and identify quality issues across distributed teams."
+  ],
+  "sections": [
+    {
+      "heading": "Two internal tools",
+      "blocks": [
+        {
+          "subheading": "MOMENTUM · PERFORMANCE TRACKING"
+        },
+        "Configurable dashboards bring activity, time allocation and performance signals into one view throughout the day.",
+        {
+          "subheading": "FLOW · WORKFLOW MANAGEMENT"
+        },
+        "Flow assigns tasks, tracks deadlines and includes quality checks. Planning views show how work moves through a team."
+      ]
+    },
+    {
+      "heading": "Two AI proofs of concept",
+      "blocks": [
+        {
+          "subheading": "LEXEL · E-COMMERCE QUALITY CHECKS"
+        },
+        "Lexel compares pages with an approved reference to flag discrepancies in prices, product descriptions and images.",
+        {
+          "subheading": "LIVECONTEXT · CALL CENTRE ASSISTANCE"
+        },
+        "LiveContext transcribes recorded calls and suggests actions. A language model phrases the guidance while the agent retains the decision."
+      ]
+    },
+    {
+      "heading": "Engineering scope",
+      "blocks": [
+        "The work used React, .NET, Azure SQL and AWS services. The project did not reach wider rollout, so operational gains were not measured.",
+        "xaltris.com   hello@xaltris.com   +91 85519 15656"
+      ]
+    }
+  ]
+}
+

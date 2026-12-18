@@ -2,8 +2,23 @@ import withMDX from '@next/mdx'
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // Keep production builds from replacing the running Turbopack server's manifests.
+  distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
   pageExtensions: ['ts', 'tsx', 'mdx'],
   output: 'standalone', // literal string, not general string
+
+  async redirects() {
+    const legacyStudies = ['veltrix', 'sarasai', 'stocai', 'ferox', 'neurocient', 'corporate-longitudinal']
+    return [...legacyStudies.map(slug => ({
+      source: `/case-studies/${slug}-case-study.pdf`,
+      destination: `/case-studies/${slug}`,
+      permanent: true,
+    })), {
+      source: '/case-studies/xaltris-technologies.pdf',
+      destination: '/profile-assets/xaltris-profile.pdf',
+      permanent: true,
+    }]
+  },
 
   async rewrites() {
     return [

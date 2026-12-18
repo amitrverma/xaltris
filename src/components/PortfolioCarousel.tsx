@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Download, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 
@@ -11,7 +11,7 @@ type CaseStudy = {
   summary: string;
   outcome: string;
   tags: string[];
-  pdfHref: string;
+  id: string;
   websiteHref?: string;
 };
 
@@ -51,7 +51,7 @@ export default function PortfolioCarousel({ items }: { items: CaseStudy[] }) {
 
       <div
         ref={railRef}
-        className="flex flex-col md:flex-row md:snap-x md:snap-mandatory gap-4 md:overflow-x-auto scroll-px-3 scroll-smooth pb-3 [scrollbar-width:none] sm:mx-0 sm:gap-6 sm:px-0 [&::-webkit-scrollbar]:hidden"
+        className="relative flex flex-col md:flex-row md:snap-x md:snap-mandatory gap-4 md:overflow-x-auto scroll-px-3 scroll-smooth pb-3 [scrollbar-width:none] sm:mx-0 sm:gap-6 sm:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {items.map((work) => (
           <article
@@ -59,7 +59,7 @@ export default function PortfolioCarousel({ items }: { items: CaseStudy[] }) {
             id={
               work.title === "Veltrix Global Connect"
                 ? "operational-products"
-                : undefined
+                : work.id
             }
             className="flex md:min-h-[31rem] w-full shrink-0 snap-start flex-col rounded-lg border border-[#d7ddd6] bg-white p-5 shadow-[0_18px_45px_-36px_rgba(22,47,42,0.55)] md:w-[72%] md:p-6 lg:w-[calc((100%-1.5rem)/2)]"
           >
@@ -104,7 +104,7 @@ function ProjectDetails({ work }: { work: CaseStudy }) {
         {work.summary}
       </p>
       <p className="type-body mt-5 border-l border-[#d7ddd6] pl-4 text-[#53675f]">
-        {work.outcome}
+        <strong className="block text-[var(--brand-ink)]">What changed</strong>{work.outcome}
       </p>
 
       <div className="mt-6 flex flex-wrap gap-2">
@@ -120,12 +120,12 @@ function ProjectDetails({ work }: { work: CaseStudy }) {
 
       <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
         <Link
-          href={work.pdfHref}
-          download
+          href={`/case-studies/${work.id}`}
+          aria-label={`Read case study for ${work.title}`}
           className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[#a53f43] bg-[#a53f43] px-4 py-2 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8f3438]"
         >
-          <Download className="h-4 w-4" strokeWidth={1.8} />
-          Case study (PDF)
+          <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
+          Read case study
         </Link>
         {work.websiteHref ? (
           <Link

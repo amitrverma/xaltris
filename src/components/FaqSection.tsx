@@ -4,14 +4,44 @@ const faqs = [
   {
     question: "How can one person cover both product and technology?",
     answer: [
-      "You show me how your business works and where people get stuck. I use that conversation to decide with you what the software needs to do, then design, build, test and deploy it.",
-      "AI helps me explore designs, write code and automate tests. I bring over two decades of engineering and business experience to the decisions, review the results and take responsibility for what goes live. That’s what I mean by Original Intelligence.",
+      "You can bring me a product idea, a prototype or a live application. We decide who we’re building for and what the next release needs to achieve. I design, build, test and deploy it.",
+      "AI agents help me explore designs, write code and run tests. I decide which risks matter, review the evidence and take responsibility for what goes live. That’s what I mean by Original Intelligence.",
     ],
   },
   {
-    question: "What is the difference between Product Build and Fractional CTO?",
+    question: "What if the AI gets it wrong?",
     answer: [
-      "Product Build means I build the software for you. We agree on what the first version needs to do, then I design, build, test and launch it. I can also maintain it afterwards.",
+      "We agree on examples of what must happen and what must never happen. I check the change against those examples in a separate review. If a check fails, I investigate the cause, fix it and run the checks again before release.",
+    ],
+  },
+  {
+    question: "What happens if you’re unavailable?",
+    answer: [
+      "We agree on support hours, who can respond and how to get the software running again. Your team keeps control of the code and cloud accounts. If you need round-the-clock cover, we should plan for additional people before launch.",
+    ],
+  },
+  {
+    question: "How much of my code and data can AI agents access?",
+    answer: [
+      "That depends on the tools and permissions we choose. Before sharing access, we should identify what is confidential, which environments are in scope and what has to stay outside AI tools. Please leave private data and credentials out of your first message.",
+    ],
+  },
+  {
+    question: "How do we agree on cost and availability?",
+    answer: [
+      "We start with one useful outcome. I review the scope, deadline and my existing commitments with you before we agree on a price and a start date. If you need ongoing support, we discuss the hours and responsibilities separately.",
+    ],
+  },
+  {
+    question: "What happens after launch?",
+    answer: [
+      "We decide who monitors the software, handles incidents and makes updates. I can stay involved under an agreed support arrangement or walk your team through running the system.",
+    ],
+  },
+  {
+    question: "What’s the difference between Build and Fractional CTO?",
+    answer: [
+      "With Build, I’m your engineer. We agree on what the first version needs to do, then I design, build, test and launch it. I can also maintain it afterwards.",
       "As your Fractional CTO, I work part-time with your own engineering team. Your engineers build the software. I guide technical decisions, mentor engineers and help you decide who to hire as you grow.",
     ],
   },
@@ -26,7 +56,7 @@ const faqs = [
     question: "Would an agency be a better fit?",
     answer: [
       "An agency may suit you better if you need several specialists working in parallel or round-the-clock support.",
-      "Xaltris works well when one engineer can own the work. You can show me what needs changing, discuss the options with me and review the result together.",
+      "Xaltris works well when one engineer can own the work. You work directly with me to shape a new product or improve one you already have.",
     ],
   },
   {

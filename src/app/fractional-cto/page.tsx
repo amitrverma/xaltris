@@ -98,7 +98,7 @@ export default function FractionalCtoPage() {
 
           <div className="border-t border-white/20 pt-6 lg:mb-2">
             <p className="type-lead max-w-2xl text-white/94">
-              I work part-time as your chief technology officer. Your engineers build the software. I help them make technical decisions, plan releases and take on more responsibility as the team grows.
+              Already have engineers? As your part-time CTO, I bring the judgement I developed as Head of Engineering to your team. Your engineers build the software. I help them make decisions, plan releases and take on more responsibility.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -201,7 +201,7 @@ export default function FractionalCtoPage() {
             <p className="type-body-lg mt-6 max-w-lg text-white/88">
               If your team needs ongoing technical direction and you’re not ready for a full-time chief technology officer, I can work alongside your engineers on a part-time basis.
             </p>
-            <Link href="/case-studies/corporate-longitudinal-case-study.pdf" className="mt-6 inline-flex items-center gap-2 font-semibold text-white underline decoration-white/35 underline-offset-4 hover:decoration-white">
+            <Link href="/case-studies/corporate-longitudinal" className="mt-6 inline-flex items-center gap-2 font-semibold text-white underline decoration-white/35 underline-offset-4 hover:decoration-white">
               Read about my earlier work
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

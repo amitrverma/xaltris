@@ -17,11 +17,11 @@ type BlogPost = {
 } & PostMeta
 
 export const metadata = createPageMetadata({
-  title: 'My Notes',
+  title: 'Amit’s Notes',
   description:
     'Essays from Amit Verma on technology, work, organizations, science, history, and the human patterns that connect them.',
   path: '/blog',
-  label: 'My Notes',
+  label: 'Amit’s Notes',
   socialTitle: 'Ideas, observations, and useful questions.',
 })
 
@@ -50,15 +50,15 @@ export default function Blog() {
         <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-end lg:gap-16">
           <div>
             <p className="type-kicker text-[#d9bf69]">Blog</p>
-            <h1 className="hero-primary-title mt-6 max-w-4xl text-white">My Notes.</h1>
+            <h1 className="hero-primary-title mt-6 max-w-4xl text-white">Amit’s Notes.</h1>
           </div>
           <p className="type-lead max-w-2xl border-t border-white/18 pt-6 text-white/90">
-            I write about technology, work, organizations, science, history, and the human patterns that connect them.
+            I write about building software, the way people work and the detours into science and history that keep me curious.
           </p>
         </div>
       </section>
 
-      <section className="px-6 py-20 sm:py-24">
+      <section className="px-6 py-12 sm:py-20">
         <div className="mx-auto max-w-5xl">
           <ul className="grid gap-5">
           {posts.map((post) => (
@@ -86,7 +86,7 @@ export default function Blog() {
         </div>
       </section>
 
-      <SiteCta eyebrow="Have a product question?" title="A useful conversation beats another generic framework." copy="If one of these ideas connects with a product you are building, bring the real context and we can work through it." />
+      <SiteCta eyebrow="Have a product question?" title="What are you working on?" copy="If an essay reminded you of a problem in your product, tell me what happened." />
     </main>
   )
 }

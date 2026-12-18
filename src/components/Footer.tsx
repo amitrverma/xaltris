@@ -8,7 +8,7 @@ const footerGroups = [
       ["Company profile", "/profile"],
       ["Fractional CTO", "/fractional-cto"],
       ["Vibe to Viable", "/vibe-to-viable"],
-      ["Work", "/portfolio"],
+      ["Projects", "/portfolio"],
     ],
   },
   {
@@ -29,7 +29,7 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1">
             <p className="font-display text-3xl font-extrabold leading-tight">Xaltris</p>
             <p className="mt-4 max-w-sm leading-7 text-white/78">
-              Amit Verma’s one-person boutique software studio.
+              An AI-native, one-person software engineering team.
             </p>
           </div>
           {footerGroups.map((group) => (

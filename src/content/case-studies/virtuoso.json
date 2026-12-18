@@ -1,0 +1,78 @@
+{
+  "title": "Virtuoso Intelligence — Reading a local restaurant market through diners’ reviews",
+  "intro": [
+    "I built Virtuoso Intelligence for a client who wanted to understand how tastes change across a restaurant market. The platform discovers restaurants, collects reviews, identifies dishes and cuisines, and tracks what diners say about them over time."
+  ],
+  "sections": [
+    {
+      "heading": "What does a rise in mentions mean?",
+      "blocks": [
+        "A restaurant team considering a menu change needs to know more than which dishes appear most often in reviews. A surge in mentions could come from a single popular opening. Diners could be talking about a dish because they were disappointed. And a spike in the volume of reviews could lift almost every dish at once.",
+        "I designed the product so the team can investigate each of those possibilities, from a market-wide trend down to the words a diner used."
+      ]
+    },
+    {
+      "heading": "Defining the market",
+      "blocks": [
+        {
+          "subheading": "From a location to a set of restaurants"
+        },
+        "The team defines a market by country, postal code and search radius. Virtuoso uses geographic coordinates to discover nearby restaurants through Google Places. It keeps the restaurant records and their classifications so analysts can narrow a comparison to the venues that matter to them.",
+        {
+          "subheading": "Keeping the evidence current"
+        },
+        "Discovery, review collection and analysis run as background jobs. The team can follow progress and refresh a market on a schedule. The work is broken into stages so a temporary provider failure can be retried without starting the whole market analysis again.",
+        "I separated the code that talks to external providers from the code that interprets reviews. That keeps the meaning of a trend independent of the mechanics of collecting the next batch of reviews."
+      ]
+    },
+    {
+      "heading": "Teaching the system the menu",
+      "blocks": [
+        {
+          "subheading": "Different names for the same thing"
+        },
+        "Diners use different spellings and names for the same dish. Virtuoso maintains a shared catalogue of dishes and cuisines, including aliases and relationships between broad categories and specific varieties. Analysts can search, import and edit the catalogue across markets.",
+        "A review that mentions “shoyu ramen” illustrates why the hierarchy matters. The system can recognise the specific dish and retain its relationship to ramen without treating the overlapping words as two separate mentions.",
+        {
+          "subheading": "Finding unfamiliar dishes"
+        },
+        "A fixed catalogue would miss the very changes the client wanted to discover. Virtuoso looks for potential dish names in reviews and puts them forward for human review. An analyst can decide which terms belong in the catalogue before they become part of the analysis.",
+        {
+          "subheading": "Separating praise from criticism"
+        },
+        "A diner can love the noodles and dislike the broth in the same review. The analysis looks at the wording around each mention, including expressions of negation. That gives the team a way to examine sentiment towards individual dishes even when a review contains mixed opinions."
+      ]
+    },
+    {
+      "heading": "Comparing markets and periods",
+      "blocks": [
+        "Analysts can filter by cuisine, dish and restaurant classification, then examine weekly, monthly or quarterly changes. Each measure answers a different business question.",
+        [
+          "Mentions show how often a dish comes up in the reviews collected.",
+          "Share shows how much of the conversation it accounts for as overall volume changes.",
+          "Restaurant coverage shows whether interest is concentrated in a few venues or spread across the market.",
+          "Momentum shows which dishes are gaining or losing attention over time."
+        ],
+        "The weekly commentary highlights specific dishes behind broader changes and links observations back to the evidence. It checks whether the latest week has enough data before comparing it with a full week. That helps keep a partly collected week from looking like a sudden collapse in interest."
+      ]
+    },
+    {
+      "heading": "Technology",
+      "blocks": [
+        [
+          "React and Vite for market exploration, catalogue management and reporting",
+          "Python and FastAPI for market configuration, collection and analysis",
+          "PostgreSQL for restaurants, reviews, dish relationships and historical measures",
+          "Background workers with scheduled refreshes, job leases and retries"
+        ]
+      ]
+    },
+    {
+      "heading": "From a trend to a menu decision",
+      "blocks": [
+        "A team investigating ramen can see which varieties are gaining attention, how many restaurants account for the change and what diners liked or criticised. It can read the underlying reviews before deciding what to test on the menu. The figures describe the conversation among reviewers. Sales data would be needed to establish how many portions diners actually bought."
+      ]
+    }
+  ]
+}
+

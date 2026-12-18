@@ -1,3 +1,4 @@
+import { projects } from '../../lib/products'
 import { readFileSync, readdirSync } from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
@@ -12,6 +13,8 @@ export async function GET() {
     '/about',
     '/vibe-to-viable',
     '/portfolio',
+    '/profile',
+    ...projects.map(({ id }) => `/case-studies/${id}`),
     '/blog',
     '/for-good',
     '/contact',

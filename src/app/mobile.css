@@ -7,7 +7,7 @@
   .studio-label, .type-kicker { font-size: .72rem; letter-spacing: .14em; }
   .studio-label { margin-bottom: .8rem; }
   .studio-split { gap: 1rem; }
-  .studio-section .type-section-title { font-size: clamp(1.8rem, 7.6vw, 2.2rem); }
+  :is(.studio-section, .studio-home, .studio-about) .type-section-title { font-size: clamp(1.8rem, 7.6vw, 2.2rem); }
   .studio-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; }
   .type-body-lg, .type-body, .type-lead { font-size: 1rem; line-height: 1.55; }
   .studio-portrait {
@@ -29,7 +29,7 @@
     outline-offset: 3px;
   }
   .studio-portrait figcaption { display: grid; gap: .125rem; margin-top: 0; }
-  .bg-studio .type-kicker, .bg-studio .type-meta, .studio-hero .type-kicker, .studio-home h3 span.text-3xl { color: #ffe596; }
+  .bg-studio .type-kicker, .bg-studio .type-meta, .studio-hero:not(.home-hero) .type-kicker, .studio-home h3 span.text-3xl { color: #ffe596; }
   .contact-page textarea { height: 7.5rem; }
   body > footer a { min-height: 44px; display: inline-flex; align-items: center; }
 }
