@@ -20,7 +20,7 @@ export default function Footer() {
             ))}
             <Link href="/for-good" className="inline-flex min-h-11 items-center hover:underline">For Good</Link>
           </nav>
-          <Link href="/contact" className="inline-flex min-h-11 items-center justify-self-start rounded-md bg-[#a53f43] px-5 font-semibold text-white hover:bg-[#8f3438]">
+          <Link href="/contact" className="inline-flex min-h-11 items-center justify-self-start rounded-md bg-[var(--primary)] px-5 font-semibold text-white hover:bg-[var(--primary-hover)]">
             Contact Amit
           </Link>
         </div>

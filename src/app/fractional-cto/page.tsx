@@ -59,7 +59,7 @@ export const metadata = createPageMetadata(pages.fractional_cto);
 
 export default function FractionalCtoPage() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[var(--brand-cream)] text-foreground">
+    <main className="min-h-screen overflow-x-hidden bg-[var(--surface-tint)] text-foreground">
       <PageIntro eyebrow="Fractional CTO">
         <div className="grid gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-20">
           <div>
@@ -69,21 +69,21 @@ export default function FractionalCtoPage() {
             </h1>
           </div>
 
-          <div className="border-t border-[var(--brand-sage)] pt-6 lg:mb-2">
+          <div className="border-t border-[var(--surface-divider)] pt-6 lg:mb-2">
             <p className="type-lead max-w-2xl text-foreground">
               I join your team part-time as a hands-on CTO. I write code alongside your developers, review designs and help resolve the technical decisions holding up a release. As a former Head of Engineering, I also help your engineers take on more responsibility.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-[#a53f43] bg-[#a53f43] px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#8f3438] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-[var(--primary)] bg-[var(--primary)] px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
               >
                 Tell me about your team
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
                 href="#responsibility"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-[var(--brand-sage)] bg-white px-7 py-3.5 font-semibold text-foreground transition hover:-translate-y-0.5 hover:bg-[var(--brand-cream)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-[var(--surface-divider)] bg-white px-7 py-3.5 font-semibold text-foreground transition hover:-translate-y-0.5 hover:bg-[var(--surface-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
               >
                 See what I take on
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -93,7 +93,7 @@ export default function FractionalCtoPage() {
         </div>
       </PageIntro>
 
-      <section className="bg-[var(--brand-cream)] studio-section">
+      <section className="bg-[var(--surface-tint)] studio-section">
         <div className="studio-wrap grid gap-10 lg:grid-cols-[0.62fr_1.38fr] lg:gap-16">
           <div>
             <p className="type-kicker text-[var(--primary)]">What changes</p>
@@ -103,7 +103,7 @@ export default function FractionalCtoPage() {
           </div>
           <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {changes.map((change) => (
-              <li key={change} className="flex gap-3 border-t border-[var(--brand-sage)] pt-5 text-foreground">
+              <li key={change} className="flex gap-3 border-t border-[var(--surface-divider)] pt-5 text-foreground">
                 <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[var(--primary)]" aria-hidden="true" />
                 <span className="type-body-lg font-semibold">{change}</span>
               </li>
@@ -116,7 +116,7 @@ export default function FractionalCtoPage() {
         <div className="studio-wrap">
           <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
             <div>
-              <p className="type-kicker text-[#a53f43]">An example</p>
+              <p className="type-kicker text-[var(--primary)]">An example</p>
               <h2 className="type-section-title mt-5 max-w-xl">
                 Why are releases taking longer?
               </h2>
@@ -126,28 +126,28 @@ export default function FractionalCtoPage() {
             </p>
           </div>
 
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-xl bg-[#d7ddd6] p-px sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-12 grid gap-px overflow-hidden rounded-xl bg-[var(--surface-divider)] p-px sm:grid-cols-2 lg:grid-cols-4">
             {connection.map(([number, title, copy]) => (
-              <li key={number} className="bg-[var(--brand-cream)] p-6 lg:p-7">
-                <p className="type-meta text-[#a53f43]">{number}</p>
+              <li key={number} className="bg-[var(--surface-tint)] p-6 lg:p-7">
+                <p className="type-meta text-[var(--primary)]">{number}</p>
                 <h3 className="mt-4 text-base font-bold leading-6 text-foreground">{title}</h3>
-                <p className="type-small mt-2 text-[#53675f]">{copy}</p>
+                <p className="type-small mt-2 text-[var(--brand-muted)]">{copy}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section id="responsibility" aria-labelledby="responsibility-title" className="bg-[var(--brand-cream)] studio-section">
+      <section id="responsibility" aria-labelledby="responsibility-title" className="bg-[var(--surface-tint)] studio-section">
         <div className="studio-wrap">
           <div className="max-w-3xl">
-            <p className="type-kicker text-[#a53f43]">What I take responsibility for</p>
+            <p className="type-kicker text-[var(--primary)]">What I take responsibility for</p>
             <h2 id="responsibility-title" className="type-section-title mt-5">
               How I help your team.
             </h2>
           </div>
 
-          <ul role="list" className="mt-8 divide-y divide-[var(--brand-sage)] border-y border-[var(--brand-sage)] sm:mt-10">
+          <ul role="list" className="mt-8 divide-y divide-[var(--surface-divider)] border-y border-[var(--surface-divider)] sm:mt-10">
             {responsibilityAreas.map(({ label, title, copy }) => (
               <li key={label} className="grid items-start gap-2 py-5 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-8 md:py-6">
                 <p className="type-meta text-[var(--primary)] md:pt-1">{label}</p>
@@ -177,11 +177,11 @@ export default function FractionalCtoPage() {
             </Link>
           </div>
 
-          <div className="rounded-xl border border-[var(--brand-sage)] bg-[var(--brand-cream)] p-7 sm:p-8">
+          <div className="rounded-xl border border-[var(--surface-divider)] bg-[var(--surface-tint)] p-7 sm:p-8">
             <Network className="h-8 w-8 text-[var(--primary)]" strokeWidth={1.8} aria-hidden="true" />
             <ul className="mt-6 space-y-5">
               {fit.map((item) => (
-                <li key={item} className="flex gap-3 border-t border-[var(--brand-sage)] pt-5 first:border-t-0 first:pt-0">
+                <li key={item} className="flex gap-3 border-t border-[var(--surface-divider)] pt-5 first:border-t-0 first:pt-0">
                   <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[var(--primary)]" aria-hidden="true" />
                   <span className="type-body-lg text-foreground">{item}</span>
                 </li>

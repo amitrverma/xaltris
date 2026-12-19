@@ -91,7 +91,7 @@ export default function About() {
           </figure>
         </div>
 
-        <dl className="mt-9 grid gap-4 border-t border-[var(--brand-sage)] pt-6 md:grid-cols-3 md:gap-6 lg:mt-12">
+        <dl className="mt-9 grid gap-4 border-t border-[var(--surface-divider)] pt-6 md:grid-cols-3 md:gap-6 lg:mt-12">
           {credentials.map(([title, detail]) => (
             <div key={title} className="border-l-2 border-[var(--brand-gold)] pl-4">
               <dt className="font-display text-xl font-bold">{title}</dt>
@@ -105,14 +105,14 @@ export default function About() {
         </div>
       </PageIntro>
 
-      <section id="story" aria-labelledby="story-title" className="studio-section scroll-mt-20 bg-[var(--brand-cream)]">
+      <section id="story" aria-labelledby="story-title" className="studio-section scroll-mt-20 bg-[var(--surface-tint)]">
         <div className="studio-wrap">
           <h2 className="type-section-title" id="story-title">Why I built Xaltris.</h2>
           <ol role="list" className="mt-8 space-y-6 lg:mt-10">
             {chapters.map(({ label, title, paragraphs, link }) => (
-              <li key={label} className="group relative pl-7 before:absolute before:-bottom-[2.125rem] before:left-[5px] before:top-2.5 before:w-px before:bg-[var(--brand-sage)] last:before:hidden lg:pl-10">
-                <span aria-hidden="true" className="absolute left-0 top-1 size-3 rounded-full border border-[var(--brand-green)] bg-[var(--brand-cream)]" />
-                <div className="grid gap-3 border-b border-[var(--brand-sage)] pb-6 group-last:border-b-0 group-last:pb-0 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+              <li key={label} className="group relative pl-7 before:absolute before:-bottom-[2.125rem] before:left-[5px] before:top-2.5 before:w-px before:bg-[var(--surface-divider)] last:before:hidden lg:pl-10">
+                <span aria-hidden="true" className="absolute left-0 top-1 size-3 rounded-full border border-[var(--brand-green)] bg-[var(--surface-tint)]" />
+                <div className="grid gap-3 border-b border-[var(--surface-divider)] pb-6 group-last:border-b-0 group-last:pb-0 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
                   <div>
                     <p className="type-meta mb-2 text-[var(--primary)]">{label}</p>
                     <h3 className="type-subsection-title font-display">
@@ -130,7 +130,7 @@ export default function About() {
         </div>
       </section>
 
-      <section id="working" aria-labelledby="support-title" className="studio-section scroll-mt-20 border-t border-[var(--brand-sage)] bg-[var(--brand-cream)]">
+      <section id="working" aria-labelledby="support-title" className="studio-section scroll-mt-20 border-t border-[var(--surface-divider)] bg-[var(--surface-tint)]">
         <div className="studio-wrap grid items-start gap-7 lg:grid-cols-2 lg:gap-12">
           <div>
             <h2 id="support-title" className="type-section-title">You work with the engineer who builds it.</h2>
@@ -139,15 +139,15 @@ export default function About() {
               <p>For software I build, we can also agree on ongoing support or a documented handover to your team.</p>
             </div>
           </div>
-          <div className="border-t border-[var(--brand-sage)]">
+          <div className="border-t border-[var(--surface-divider)]">
             {support.map(({ page, question, copy }) => (
-              <details key={page.path} className="group border-b border-[var(--brand-sage)]">
+              <details key={page.path} className="group border-b border-[var(--surface-divider)]">
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-sm py-4">
                   <span>
                     <span className="block text-lg font-bold">{page.label}</span>
                     <span className="type-small mt-1 block text-[var(--brand-muted)]">{question}</span>
                   </span>
-                  <Plus aria-hidden="true" className="size-7 shrink-0 rounded-full border border-[var(--brand-sage)] p-1 text-[var(--primary)] group-open:rotate-45" />
+                  <Plus aria-hidden="true" className="size-7 shrink-0 rounded-full border border-[var(--surface-divider)] p-1 text-[var(--primary)] group-open:rotate-45" />
                 </summary>
                 <div className="type-body max-w-[58ch] pb-5">
                   <p>{copy}</p>

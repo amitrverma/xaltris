@@ -23,7 +23,7 @@
   border-radius: 2rem;
   border: 1px solid var(--brand-green);
 }
-.picker button:hover { background: var(--brand-cream); }
+.picker button:hover { background: var(--surface-tint); }
 .picker button[aria-pressed=true] { background: var(--brand-ink); color: white; }
 .examples h3 {
   font-size: clamp(1.65rem, 4vw, 2.55rem);
@@ -65,7 +65,7 @@
   stroke-width: 1.7;
 }
 .chart h4 { font-size: 1.2em; font-weight: 700; }
-.context { background: color-mix(in srgb, var(--brand-gold) 40%, var(--brand-cream)); }
+.context { background: color-mix(in srgb, var(--brand-gold) 40%, var(--surface-tint)); }
 .method, .kit, .lesson { background: color-mix(in srgb, var(--brand-sage) 70%, white); }
 .decision { background: var(--brand-ink); color: white; }
 .chart .agents { border: 3px solid var(--brand-green); }

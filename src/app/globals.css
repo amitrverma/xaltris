@@ -9,12 +9,16 @@
   --brand-header: #638475;
   --brand-green: #3f6759;
   --brand-sage: #d7ddd6;
-  --brand-cream: #f7f2ea;
   --brand-ink: #162f2a;
   --brand-muted: #53675f;
   --brand-gold: #d9bf69;
+  --surface-paper: #fffcf4;
+  --surface-wash: #f7eed6;
+  --surface-tint: #fbf5e6;
+  --surface-divider: #dfcf99;
   --brand-coral: #cc595a;
   --primary: #a53f43;
+  --primary-hover: #8f3438;
 }
 
 html {
@@ -31,6 +35,7 @@ html {
   outline: 2px solid var(--brand-gold);
   outline-offset: 3px;
 }
+:is(main, #quick-contact) :where(a, button, summary):focus-visible { outline-color: var(--primary); }
 
 summary::-webkit-details-marker {
   display: none;
@@ -367,7 +372,7 @@ body {
   --fermat-muted: var(--brand-muted);
   --fermat-accent: var(--primary);
   --fermat-accent-soft: var(--brand-gold);
-  --fermat-paper: var(--brand-cream);
+  --fermat-paper: var(--surface-tint);
   --fermat-panel: #ffffff;
   overflow-x: hidden;
 }
@@ -790,19 +795,31 @@ body {
 .studio-about .type-section-title { font-size: clamp(2.1rem, 3.5vw, 3.15rem); }
 .studio-about .studio-hero { scroll-margin-top: 5rem; }
 .studio-label { margin-bottom: 1.25rem; font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--primary); }
-.studio-link { display: inline-block; margin-top: 1rem; font-weight: 600; color: var(--primary); text-decoration: underline; text-underline-offset: .3em; text-decoration-color: #a53f4355; }
+.studio-link { display: inline-block; margin-top: 1rem; font-weight: 600; color: var(--primary); text-decoration: underline; text-underline-offset: .3em; text-decoration-color: var(--brand-gold); text-decoration-thickness: 2px; }
 .studio-link:hover { text-decoration-color: currentColor; }
 .studio-split { display: grid; gap: 2rem; }
 .studio-hero {
   position: relative;
   isolation: isolate;
-  border-bottom: 1px solid var(--brand-sage);
+  border-bottom: 1px solid var(--surface-divider);
   padding: clamp(2rem, 5vw, 5rem) 6%;
   color: var(--foreground);
-  background: white;
+  background: var(--surface-paper);
 }
 .studio-hero.home-hero {
   padding-block: clamp(1.25rem, 2vw, 2rem) clamp(2.5rem, 4.5vw, 5rem);
+}
+.studio-home .home-hero h1 { font-size: min(10.3cqw, 4.5rem); line-height: 1.08; }
+.studio-home #why-xaltris { background: var(--surface-wash); }
+.studio-home :is(#engineering-engine, #faq) { background: var(--surface-tint); }
+.studio-label::after {
+  content: '';
+  display: inline-block;
+  width: clamp(1.25rem, 4vw, 2.75rem);
+  height: 2px;
+  margin-inline-start: 0.7rem;
+  vertical-align: middle;
+  background: var(--brand-gold);
 }
 .studio-hero h1 { font-size: clamp(1.8rem, 9.7vw, 5rem); line-height: 1.02; letter-spacing: -.04em; }
 @media (48rem <= width < 64rem) {

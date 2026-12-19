@@ -24,7 +24,7 @@ export default function PortfolioPage() {
       </PageIntro>
 
       <section id="startup-ai-work" aria-labelledby="projects-title"
-        className="studio-section scroll-mt-20 bg-[var(--brand-cream)]">
+        className="studio-section scroll-mt-20 bg-[var(--surface-wash)]">
         <div className="studio-wrap">
           <h2 id="projects-title" className="studio-label">Selected work</h2>
           <PortfolioProjects items={examples} />

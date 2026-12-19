@@ -41,11 +41,11 @@ export default function EnterpriseFlow({ heading, children }: { heading: ReactNo
   }, [])
 
   return (
-    <section aria-labelledby="enterprise-operations" className="border-t border-[var(--brand-sage)] pt-10 lg:pt-12">
+    <section aria-labelledby="enterprise-operations" className="border-t border-[var(--surface-divider)] pt-10 lg:pt-12">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         {heading}
         <button type="button" onClick={replay} aria-controls="enterprise-lifecycle"
-          className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[var(--brand-sage)] px-4 text-sm font-semibold hover:bg-white motion-reduce:hidden">
+          className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[var(--surface-divider)] px-4 text-sm font-semibold hover:bg-white motion-reduce:hidden">
           <RotateCcw size={16} aria-hidden="true" /> Replay flow
         </button>
       </div>

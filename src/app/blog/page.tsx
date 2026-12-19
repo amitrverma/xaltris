@@ -39,13 +39,13 @@ export default function Blog() {
   })
 
   return (
-    <main className="min-h-screen bg-[var(--brand-cream)] text-foreground">
+    <main className="min-h-screen bg-[var(--surface-tint)] text-foreground">
       <PageIntro eyebrow="Blog">
         <div className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
           <div>
             <h1 className="font-display font-bold max-w-4xl text-foreground">Amit’s Notes.</h1>
           </div>
-          <p className="type-lead max-w-2xl border-t border-[var(--brand-sage)] pt-6 text-foreground">
+          <p className="type-lead max-w-2xl border-t border-[var(--surface-divider)] pt-6 text-foreground">
             I write about building software, the way people work and the detours into science and history that keep me curious.
           </p>
         </div>
@@ -57,19 +57,19 @@ export default function Blog() {
           {posts.map((post) => (
             <li
               key={post.slug}
-              className="group rounded-xl border border-[#d7ddd6] bg-white p-6 shadow-[0_18px_45px_-38px_rgba(22,47,42,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#cc595a]/35 sm:p-8"
+              className="group rounded-xl border border-[var(--surface-divider)] bg-white p-6 shadow-[0_18px_45px_-38px_rgba(22,47,42,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--brand-coral)]/35 sm:p-8"
             >
               <Link href={`/blog/${post.slug}`} className="grid gap-5 sm:grid-cols-[1fr_auto] sm:items-center">
                 <span>
                   {post.date && (
-                    <span className="type-meta text-[#a53f43]">
+                    <span className="type-meta text-[var(--primary)]">
                       {new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
                     </span>
                   )}
-                  <span className="type-card-title mt-3 block text-foreground transition-colors group-hover:text-[#a53f43]">{post.title ?? post.slug}</span>
-                  <span className="type-body mt-3 block max-w-3xl text-[#53675f]">{post.description ?? 'No description provided for this post yet.'}</span>
+                  <span className="type-card-title mt-3 block text-foreground transition-colors group-hover:text-[var(--primary)]">{post.title ?? post.slug}</span>
+                  <span className="type-body mt-3 block max-w-3xl text-[var(--brand-muted)]">{post.description ?? 'No description provided for this post yet.'}</span>
                 </span>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d7ddd6] text-[#a53f43] transition group-hover:border-[#cc595a]/40 group-hover:bg-[var(--brand-cream)]">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--surface-divider)] text-[var(--primary)] transition group-hover:border-[var(--brand-coral)]/40 group-hover:bg-[var(--surface-tint)]">
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </span>
               </Link>

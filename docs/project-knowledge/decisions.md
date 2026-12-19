@@ -105,6 +105,14 @@ Amit supplied `xaltris-about.html` as the reference for About. Lead with the fou
 
 Amit supplied a two-column reference for Why Xaltris and directed that the content stay as it is. Keep the eyebrow, headline, both paragraphs, client-work link and five benefits with their current wording and order. Replace D11’s puzzle with a compact, static collaboration illustration using icons and connectors without new labels. Set the first four benefits in two columns and let the production benefit span both. Stack the section and benefits on phones. Keep the shared section spacing, cream surface and eyebrow alignment. The rest of the homepage is outside this change. Verify the rendered text and destinations against the previous version and the layout against the reference.
 
+### D30 · Homepage Soft Gold Wash, 19 December 2026
+
+Amit selected Soft Gold Wash from the four homepage palette previews and asked for centrally defined colours. Use the preview’s pale gold hero, gold Why Xaltris surface and lighter gold Engine and FAQ surfaces. Use brand gold for eyebrow strokes, links and collaboration connectors, with a lighter gold for dividers. Keep the green header and footer, the established text and action colours, and the homepage copy, order and layout. This adds a homepage-only exception to DS02. Define the palette in the shared stylesheet and verify the exact surfaces, contrast and responsive rendering. Other pages and the shared cream token retain their existing treatments.
+
+### D31 · Soft Gold Wash across the website, 19 December 2026
+
+Amit clarified that the homepage preview was the palette reference for the entire website. Apply Soft Gold Wash across public pages through shared surface and divider tokens. Use pale gold for shared page introductions, light gold for formerly cream content surfaces, and the stronger wash for the lead benefit and selected-work sections. Use brand gold on eyebrows, links and decorative connectors. Keep the green header and footer, current page content and layouts, and the established colours of diagrams and print assets. This supersedes D30’s homepage-only scope. Verify home and representative inner pages, articles, legal pages and contact controls at phone and desktop widths.
+
 ## Recommendations awaiting agreement
 
 - “I build the software your business needs.” is a candidate. Alternatives remain open.

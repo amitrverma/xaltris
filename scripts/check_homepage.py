@@ -15,6 +15,12 @@ AUDIT = r"""() => {
   const text = main.innerText.replace(/\s+/g, ' ')
   const ids = ['why-xaltris', 'how-i-work', 'engineering-engine']
   const positions = ids.map(id => sections.findIndex(s => s.id === id))
+  const surfaces = {
+    hero: 'rgb(255, 252, 244)',
+    'why-xaltris': 'rgb(247, 238, 214)',
+    'engineering-engine': 'rgb(251, 245, 230)',
+    faq: 'rgb(251, 245, 230)',
+  }
   if (positions.some((n,i) => n < 0 || (i && n <= positions[i-1]))) errors.push('section-order')
   if (document.documentElement.scrollWidth > innerWidth) errors.push('overflow')
   const hero = main.querySelector('h1')
@@ -39,11 +45,11 @@ AUDIT = r"""() => {
       if (raised) errors.push('above-eyebrow:' + name)
     }
     // DS02: check the first painted section background, including its wrapper.
-    const palette = ['rgb(255, 255, 255)', 'rgb(247, 242, 234)']
+    const expectedColor = surfaces[name] ?? 'rgb(255, 255, 255)'
     for (let layer = s; layer; layer = layer.parentElement) {
       const style = getComputedStyle(layer)
       if (style.backgroundImage === 'none' && style.backgroundColor === 'rgba(0, 0, 0, 0)') continue
-      if (style.backgroundImage !== 'none' || !palette.includes(style.backgroundColor))
+      if (style.backgroundImage !== 'none' || style.backgroundColor !== expectedColor)
         errors.push('background:' + name)
       break
     }
@@ -81,20 +87,20 @@ def challenge(page):
     page.goto('about:blank')
     page.set_content("""
       <main class="studio-home" style="background:white">
-        <section><p class="studio-label">Xaltris</p>
+        <section style="background:#fffcf4"><p class="studio-label">Xaltris</p>
           <h1 style="line-height:1.2">AI-Native,<br>One-Person Software<br>Engineering Team.</h1>
         </section>
-        <section id="why-xaltris" style="background:#f7f2ea"><p class="studio-label">Why Xaltris</p>
+        <section id="why-xaltris" style="background:#f7eed6"><p class="studio-label">Why Xaltris</p>
           <h2>Working together</h2><svg><circle r="10"/></svg></section>
         <section id="how-i-work"><p class="studio-label">OI + AI</p>
           <h2>How I work</h2><h3>Original Intelligence</h3><p>Engineering practices</p>
           <h3>Artificial Intelligence</h3></section>
-        <section id="engineering-engine"><p class="studio-label">Delivery</p>
+        <section id="engineering-engine" style="background:#fbf5e6"><p class="studio-label">Delivery</p>
           <h2>Engineering Engine</h2><svg><circle r="10"/></svg></section>
         <section id="experience"><p class="studio-label">Experience</p><h2>An engineer first.</h2>
           <p>20+ years of experience</p><a href="/portfolio">Selected work</a>
           <p>Hands-on fractional CTO</p><a href="/fractional-cto">Explore the fractional CTO role</a></section>
-        <section id="faq"><p class="studio-label">Frequently asked questions</p>
+        <section id="faq" style="background:#fbf5e6"><p class="studio-label">Frequently asked questions</p>
           <h2>Working with one engineer.</h2><details><summary>Question</summary>Answer</details></section>
       </main>
     """)

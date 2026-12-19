@@ -1,6 +1,6 @@
 .flowShell {
   overflow: hidden;
-  border: 1px solid var(--brand-sage);
+  border: 1px solid var(--surface-divider);
   border-radius: 0.75rem;
 }
 
@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1px;
-  background: var(--brand-sage);
+  background: var(--surface-divider);
 }
 
 .product {
@@ -17,7 +17,7 @@
   min-width: 0;
   flex-direction: column;
   padding: 1.25rem;
-  background: var(--brand-cream);
+  background: var(--surface-tint);
 }
 
 .product:nth-child(2) { --phase-delay: 650ms; }
@@ -38,7 +38,7 @@
   box-sizing: content-box;
   flex: none;
   padding: 0.35rem;
-  border: 1px solid var(--brand-sage);
+  border: 1px solid var(--surface-divider);
   border-radius: 0.4rem;
   background: white;
 }
@@ -147,7 +147,7 @@
   box-sizing: content-box;
   flex: none;
   padding: 0.2rem;
-  border: 1px solid var(--brand-sage);
+  border: 1px solid var(--surface-divider);
   border-radius: 50%;
 }
 

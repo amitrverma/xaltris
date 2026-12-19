@@ -73,17 +73,17 @@ export default function VibeToViablePage() {
             <span className="mt-3 block text-[clamp(1.28rem,5.75vw,4.5rem)] leading-[1.02] text-[var(--primary)] min-[380px]:text-[clamp(1.45rem,6.4vw,4.5rem)] sm:text-[0.68em]">Now make it dependable.</span>
           </h1>
           <p className="type-lead mt-8 max-w-2xl text-foreground">You built the first version with AI. I use the same checks I apply to my own releases to find where your app could fail, fix the biggest risks and test the changes before customers arrive.</p>
-          <p className="type-body-lg mt-5 max-w-2xl border-l border-[var(--brand-sage)] pl-5 text-foreground">We keep what works. I’ll explain what needs to change now and what can wait.</p>
+          <p className="type-body-lg mt-5 max-w-2xl border-l border-[var(--surface-divider)] pl-5 text-foreground">We keep what works. I’ll explain what needs to change now and what can wait.</p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-md border border-[#a53f43] bg-[#a53f43] px-7 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8f3438] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]">
+            <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-md border border-[var(--primary)] bg-[var(--primary)] px-7 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]">
               Tell me about your app<ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </Link>
-            <a href="#hardening" className="inline-flex items-center justify-center rounded-md border border-[var(--brand-sage)] bg-white px-7 py-3.5 text-base font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--brand-sage)] hover:bg-[var(--brand-cream)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]">See what I check</a>
+            <a href="#hardening" className="inline-flex items-center justify-center rounded-md border border-[var(--surface-divider)] bg-white px-7 py-3.5 text-base font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--surface-divider)] hover:bg-[var(--surface-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]">See what I check</a>
           </div>
         </div>
       </PageIntro>
 
-      <section id="hardening" aria-labelledby="hardening-title" className="bg-[var(--brand-cream)] studio-section">
+      <section id="hardening" aria-labelledby="hardening-title" className="bg-[var(--surface-tint)] studio-section">
         <div className="studio-wrap">
           <p className="type-kicker text-[var(--primary)]">What I check</p>
           <h2 id="hardening-title" className="type-section-title mt-5">What happens outside the demo?</h2>
@@ -91,7 +91,7 @@ export default function VibeToViablePage() {
 
           <div className="mt-8 lg:mt-12 lg:grid lg:grid-cols-3 lg:gap-y-5">
             {launchChecks.map(({ question, checks }) => (
-              <div key={question} className="border-b border-[var(--brand-sage)] py-6 first:pt-0 last:border-b-0 last:pb-0 lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:border-b-0 lg:border-r lg:px-7 lg:py-0 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0">
+              <div key={question} className="border-b border-[var(--surface-divider)] py-6 first:pt-0 last:border-b-0 last:pb-0 lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:border-b-0 lg:border-r lg:px-7 lg:py-0 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0">
                 <h3 className="type-card-title text-pretty">{question}</h3>
                 <dl className="mt-4 max-w-[60ch] space-y-5 lg:mt-0">
                   {checks.map(({ title, copy }) => (
@@ -117,7 +117,7 @@ export default function VibeToViablePage() {
             </div>
             <ol className="grid gap-5 sm:grid-cols-2">
               {stages.map(({ label, title, copy }) => (
-                <li key={label} className="rounded-lg border border-[var(--brand-sage)] bg-white p-6">
+                <li key={label} className="rounded-lg border border-[var(--surface-divider)] bg-white p-6">
                   <p className="type-meta text-[var(--primary)]">{label}</p>
                   <h3 className="type-card-title mt-4 text-foreground">{title}</h3>
                   <p className="type-body mt-3 text-foreground">{copy}</p>
@@ -128,18 +128,18 @@ export default function VibeToViablePage() {
         </div>
       </section>
 
-      <section className="bg-[var(--brand-cream)] studio-section">
+      <section className="bg-[var(--surface-tint)] studio-section">
         <div className="studio-wrap grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <div>
-            <p className="type-kicker text-[#a53f43]">What changes</p>
+            <p className="type-kicker text-[var(--primary)]">What changes</p>
             <h2 className="type-section-title mt-5 max-w-xl text-balance">Ready for real users and the next release.</h2>
             <p className="type-body-lg mt-5">For Catalyser, I took an AI-built ledger prototype and added individual sign-ins, studio workspaces and private storage for project documents.</p>
             <Link href="/portfolio#catalyser" className="studio-link">See the Catalyser example →</Link>
           </div>
-          <ul className="rounded-xl border border-[#d7ddd6] bg-white px-6 py-2 sm:px-8 sm:py-3">
+          <ul className="rounded-xl border border-[var(--surface-divider)] bg-white px-6 py-2 sm:px-8 sm:py-3">
             {outcomes.map((outcome) => (
-              <li key={outcome} className="flex gap-3 border-t border-[#d7ddd6] py-4 first:border-t-0">
-                <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#cc595a]" aria-hidden="true" />
+              <li key={outcome} className="flex gap-3 border-t border-[var(--surface-divider)] py-4 first:border-t-0">
+                <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[var(--brand-coral)]" aria-hidden="true" />
                 <span className="type-body-lg text-foreground">{outcome}</span>
               </li>
             ))}

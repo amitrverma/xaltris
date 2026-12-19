@@ -15,7 +15,7 @@ const causes = [
 
 export default function ForGoodPage() {
   return (
-    <main className="bg-[var(--brand-cream)] text-foreground">
+    <main className="bg-[var(--surface-tint)] text-foreground">
       <PageIntro eyebrow="For Good">
         <div className="grid gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
           <div>
@@ -29,7 +29,7 @@ export default function ForGoodPage() {
             </p>
           </div>
 
-          <div className="border-t border-[var(--brand-sage)] pt-7 text-foreground lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+          <div className="border-t border-[var(--surface-divider)] pt-7 text-foreground lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
             <div className="type-body-lg space-y-5">
               <p>
                 I work directly with people who have a practical problem to solve for their community or the environment and cannot afford a software engineer.
@@ -41,7 +41,7 @@ export default function ForGoodPage() {
 
             <a
               href="mailto:hello@xaltris.com?subject=Nomination%20for%20The%20Good%20Code%20Project"
-              className="mt-8 inline-flex items-center justify-center rounded-md border border-[#a53f43] bg-[#a53f43] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-20px_rgba(165,63,67,0.8)] transition hover:-translate-y-0.5 hover:bg-[#8f3438]"
+              className="mt-8 inline-flex items-center justify-center rounded-md border border-[var(--primary)] bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-20px_rgba(165,63,67,0.8)] transition hover:-translate-y-0.5 hover:bg-[var(--primary-hover)]"
             >
               <span className="sm:hidden">Nominate a project</span>
               <span className="hidden sm:inline">
@@ -52,10 +52,10 @@ export default function ForGoodPage() {
         </div>
       </PageIntro>
 
-      <section className="border-b border-[#d7ddd6] studio-section bg-[var(--brand-cream)]">
+      <section className="border-b border-[var(--surface-divider)] studio-section bg-[var(--surface-tint)]">
         <div className="studio-wrap grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
           <div>
-            <p className="type-kicker text-[#a53f43]">
+            <p className="type-kicker text-[var(--primary)]">
               Where I can help
             </p>
             <h2
@@ -63,7 +63,7 @@ export default function ForGoodPage() {
             >
               What would make the work easier?
             </h2>
-            <div className="type-body mt-6 space-y-5 text-[#53675f]">
+            <div className="type-body mt-6 space-y-5 text-[var(--brand-muted)]">
               <p>
                 Start with a task your team does repeatedly. A small change to the way you collect information or coordinate people can leave more time for the work itself.
               </p>
@@ -74,12 +74,12 @@ export default function ForGoodPage() {
             {causes.map((cause) => (
               <article
                 key={cause.title}
-                className="rounded-lg border border-[#d7ddd6] bg-white p-5 shadow-[0_18px_45px_-38px_rgba(22,47,42,0.55)]"
+                className="rounded-lg border border-[var(--surface-divider)] bg-white p-5 shadow-[0_18px_45px_-38px_rgba(22,47,42,0.55)]"
               >
                 <p className="type-card-title text-foreground">
                   {cause.title}
                 </p>
-                <p className="type-body mt-2 text-[#53675f]">
+                <p className="type-body mt-2 text-[var(--brand-muted)]">
                   {cause.desc}
                 </p>
               </article>
@@ -90,7 +90,7 @@ export default function ForGoodPage() {
 
       <section className="studio-section bg-white">
         <div className="studio-wrap">
-          <p className="type-kicker text-[#a53f43]">
+          <p className="type-kicker text-[var(--primary)]">
             Nominate a project
           </p>
           <h2
@@ -98,12 +98,12 @@ export default function ForGoodPage() {
           >
             Tell me about the people who would use it.
           </h2>
-          <p className="type-lead mt-6 max-w-2xl text-[#53675f]">
+          <p className="type-lead mt-6 max-w-2xl text-[var(--brand-muted)]">
             Describe how they do the task today, where they get stuck and what a useful first version would let them do. Please leave out private records and personal details.
           </p>
           <a
             href="mailto:hello@xaltris.com?subject=Nomination%20for%20The%20Good%20Code%20Project"
-            className="mt-8 inline-flex items-center justify-center rounded-md border border-[#a53f43] bg-[#a53f43] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-20px_rgba(165,63,67,0.8)] transition hover:-translate-y-0.5 hover:bg-[#8f3438]"
+            className="mt-8 inline-flex items-center justify-center rounded-md border border-[var(--primary)] bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-20px_rgba(165,63,67,0.8)] transition hover:-translate-y-0.5 hover:bg-[var(--primary-hover)]"
           >
             <span className="sm:hidden">Nominate a project</span>
             <span className="hidden sm:inline">

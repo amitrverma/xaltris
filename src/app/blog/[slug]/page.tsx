@@ -57,7 +57,7 @@ function BlogPostHeader({ data, title }: { data: PostData; title: string }) {
         By{' '}
         <Link
           href="/about"
-          className="text-[#a53f43] underline decoration-1 underline-offset-4 transition-colors hover:text-[#8f3438]"
+          className="text-[var(--primary)] underline decoration-1 underline-offset-4 transition-colors hover:text-[var(--primary-hover)]"
         >
           {author}
         </Link>
@@ -203,7 +203,7 @@ export default async function BlogPost({
     return (
       <>
         <JsonLd data={articleStructuredData} />
-        <main className="fermat-post min-h-screen bg-[#f7f2ea] text-foreground">
+        <main className="fermat-post min-h-screen bg-[var(--surface-tint)] text-foreground">
           <article className="blog-essay fermat-article">
             <BlogPostHeader data={data} title={title} />
             <div className="fermat-article-content">
@@ -219,7 +219,7 @@ export default async function BlogPost({
   return (
     <>
       <JsonLd data={articleStructuredData} />
-      <main className="min-h-screen bg-[#f7f2ea] text-foreground transition-colors duration-300">
+      <main className="min-h-screen bg-[var(--surface-tint)] text-foreground transition-colors duration-300">
         <article className="blog-essay">
           <BlogPostHeader data={data} title={title} />
           <div className="blog-essay-content">

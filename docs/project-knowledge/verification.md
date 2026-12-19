@@ -20,6 +20,10 @@ Coverage includes the [section rules](design-system.md) for visible content abov
 
 For [D29](decisions.md#d29--why-xaltris-presentation-19-december-2026), the rendered headings, paragraphs, benefit order and client-work URL matched the captured pre-change section at 320, 375, 1020 and 1440 pixels. A disposable version with a missing benefit description failed the comparison. The wide layout follows the reference’s two columns, with a wordless collaboration graphic below the existing eyebrow. Phones stack the benefit rows in reading order. Keyboard activation reached the existing client-work destination, and the local homepage challenge passed at all four of its widths.
 
+For [D31](decisions.md#d31--soft-gold-wash-across-the-website-19-december-2026), the local homepage check expects each approved tone on its assigned section. The site check accepts only the shared white and gold content surfaces and checks the green header and footer. Compare About, Portfolio, Blog and an article, Contact, both services, For Good and the legal pages on desktop and phone. The palette and divider values are defined in `src/app/globals.css`.
+
+On the working tree based on `a82288f`, the site layout check passed on 23 pages at five widths. Independent Chromium review checked the exact surfaces and green navigation at 1440 and 375 pixels across 11 representative routes, including the mobile contact bar. The homepage challenge, lint and TypeScript also passed.
+
 ## Site layout
 
 The site check verifies that “How I work” targets the homepage Engineering Engine. It checks the six Portfolio tabs and summaries, exercises direct links and keyboard navigation, and checks control placement on the two testimonial carousels. It rejects visible position counters and includes a temporary carousel variant with top-aligned arrows and a counter to prove both defects are detected. When changing a profile download, verify its actual PDF links and rendered pages separately.

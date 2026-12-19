@@ -13,9 +13,16 @@ WIDTHS = (1440, 1024, 768, 375, 320)
 AUDIT = r"""() => {
   const main = document.querySelector('main')
   const label = '.studio-label, .type-kicker, .eyebrow'
-  const allowed = ['rgb(255, 255, 255)', 'rgb(247, 242, 234)', 'rgba(0, 0, 0, 0)']
+  const paper = 'rgb(255, 252, 244)'
+  const tint = 'rgb(251, 245, 230)'
+  const allowed = ['rgb(255, 255, 255)', paper, tint, 'rgb(247, 238, 214)', 'rgba(0, 0, 0, 0)']
   const green = ['rgb(63, 103, 89)', 'rgb(99, 132, 117)']
   const issues = []
+  for (const [selector, color] of [['header.site-header', green[1]], ['footer.site-footer', green[0]]]) {
+    const element = document.querySelector(selector)
+    if (!element || getComputedStyle(element).backgroundColor !== color)
+      issues.push('site chrome colour: ' + selector)
+  }
   const isPanel = (node, surface) => {
     if (!node) return false
     const style = getComputedStyle(node)
@@ -25,7 +32,7 @@ AUDIT = r"""() => {
   for (const card of main.querySelectorAll('.studio-content-card')) {
     const style = getComputedStyle(card)
     const sectionSurface = getComputedStyle(card.closest('section') ?? main).backgroundColor
-    if (![allowed[2], sectionSurface].includes(style.backgroundColor) ||
+    if (!['rgba(0, 0, 0, 0)', sectionSurface].includes(style.backgroundColor) ||
         style.backgroundImage !== 'none' || style.boxShadow !== 'none' ||
         style.borderTopWidth !== '1px' || parseFloat(style.borderTopLeftRadius) <= 0)
       issues.push('content cards must blend with their section and have a thin outline')
@@ -151,7 +158,7 @@ AUDIT = r"""() => {
       const figure = panel.querySelector('figure[aria-labelledby]')
       if (labels.join() !== 'Engineering,Technology' || !figure || !document.getElementById(figure.getAttribute('aria-labelledby')))
         issues.push('missing engineering, technology or illustration for ' + panel.id)
-      if (!isPanel(panel.querySelector('.project-outcome'), allowed[1]))
+      if (!isPanel(panel.querySelector('.project-outcome'), tint))
         issues.push('missing distinct project outcome for ' + panel.id)
     }
     if (main.querySelector('#virtuoso .studio-label')?.textContent.trim() !== 'MVP')
@@ -181,7 +188,8 @@ AUDIT = r"""() => {
       issues.push('heading colour ' + style.color)
     const surface = node.matches('main, section, header, footer')
     if (green.includes(style.backgroundColor) ||
-        (surface && (!allowed.includes(style.backgroundColor) || style.backgroundImage !== 'none')))
+        (surface && (!allowed.includes(style.backgroundColor) || style.backgroundImage !== 'none')) ||
+        (node.matches('.studio-hero') && style.backgroundColor !== paper))
       issues.push('background ' + node.tagName + ' ' + node.className)
     // Screen-reader descriptions intentionally clip their text to a 1px box.
     if (!node.matches('.sr-only') && node.matches('main, h1, h2, h3, p, li, form, button, a') &&

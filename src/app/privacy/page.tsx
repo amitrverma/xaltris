@@ -5,16 +5,16 @@ export const metadata = createPageMetadata(pages.privacy);
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-[#f7f2ea] px-4 py-20 text-foreground sm:px-8 sm:py-24">
-      <section className="mx-auto max-w-3xl rounded-lg border border-[#d7ddd6] bg-white p-8 shadow-[0_18px_45px_-36px_rgba(22,47,42,0.55)] sm:p-10">
+    <main className="min-h-screen bg-[var(--surface-tint)] px-4 py-20 text-foreground sm:px-8 sm:py-24">
+      <section className="mx-auto max-w-3xl rounded-lg border border-[var(--surface-divider)] bg-white p-8 shadow-[0_18px_45px_-36px_rgba(22,47,42,0.55)] sm:p-10">
         <h1 className="type-section-title">
           Privacy Policy
         </h1>
-        <p className="type-meta mt-3 text-[#53675f]">
+        <p className="type-meta mt-3 text-[var(--brand-muted)]">
           Updated 18 December 2026
         </p>
 
-        <div className="type-body mt-8 space-y-6 text-[#53675f]">
+        <div className="type-body mt-8 space-y-6 text-[var(--brand-muted)]">
           <p>
             When you contact Xaltris Technologies, I use your name, email address and message to respond to your enquiry and discuss the work. The contact form sends your message by email through Gmail. Please leave out passwords and confidential records.
           </p>
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
             For privacy requests, contact{" "}
             <a
               href="mailto:hello@xaltris.com"
-              className="font-semibold text-[#a53f43] underline underline-offset-2 transition-colors hover:text-[#8f3438]"
+              className="font-semibold text-[var(--primary)] underline underline-offset-2 transition-colors hover:text-[var(--primary-hover)]"
             >
               hello@xaltris.com
             </a>

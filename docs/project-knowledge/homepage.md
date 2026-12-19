@@ -137,6 +137,8 @@ About · Portfolio · Blog · Contact
 
 ## Decision history
 
+- 19 December 2026 · [D30](decisions.md#d30--homepage-soft-gold-wash-19-december-2026) adopts Soft Gold Wash with centrally defined colours for the hero, Why Xaltris, Engine and FAQ. This changes the palette without changing the homepage copy or layout.
+
 - 19 December 2026 · [D29](decisions.md#d29--why-xaltris-presentation-19-december-2026) replaces the Why Xaltris puzzle with a collaboration illustration and ruled benefit rows. All existing copy and the client-work link stay in place.
 
 - 19 December 2026 · [D19](decisions.md#d19--fractional-cto-from-home-19-december-2026) sends the fractional CTO invitation in Experience & selected work to the restored service page. The general contact action stays in the hero.
