@@ -1,5 +1,6 @@
 """Check DS01 through DS04 on the local site's public pages. Requires Python Playwright."""
 
+from argparse import ArgumentParser
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
@@ -574,4 +575,7 @@ def check():
 
 
 if __name__ == '__main__':
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--port', type=int, default=3176, help='Local website port')
+    ROOT = f'http://127.0.0.1:{parser.parse_args().port}'
     raise SystemExit(check())

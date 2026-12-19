@@ -35,8 +35,6 @@ def render_fractional_cto(page):
     source = Path(__file__).with_name('company-profile.html')
     page.route('**/*', lambda route: route.continue_() if route.request.url.startswith('file:') else route.abort())
     page.goto(source.as_uri())
-    page.locator('body > section:not(.cto)').evaluate_all('sections => sections.forEach(section => section.remove())')
-    page.evaluate("document.title = 'Xaltris Technologies | Fractional CTO'")
     page.evaluate('document.fonts.ready')
     page.pdf(path=DESTINATION / 'xaltris-fractional-cto-service.pdf', print_background=True,
              prefer_css_page_size=True, tagged=True)

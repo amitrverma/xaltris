@@ -61,7 +61,7 @@ export default function ProfilePage() {
 
       <section id="work" aria-labelledby="profile-work-title" className="studio-section scroll-mt-20 bg-[var(--surface-tint)]">
         <div className="studio-wrap">
-          <h2 id="profile-work-title" className="type-section-title">Client engagements</h2>
+          <h2 id="profile-work-title" className="type-section-title">Software I’ve built.</h2>
           <ul role="list" className={`${styles.projects} mt-6 grid border-y border-[var(--surface-divider)] sm:mt-8`}>
             {profile.projects.map(({ name, category, copy, href }) => (
               <li key={href} className="flex min-w-0 flex-col items-start py-6 lg:px-7 lg:py-8 lg:first:pl-0 lg:last:pr-0">
