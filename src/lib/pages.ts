@@ -57,7 +57,7 @@ export const pages = {
   },
   profile: {
     title: 'Amit Verma · Software Engineering Profile',
-    description: 'Meet Amit Verma, see how he works with clients at Xaltris, and explore three prior software engineering engagements.',
+    description: 'Work directly with Amit Verma to design and build software around how your business works.',
     path: '/profile',
     label: 'Amit Verma · Xaltris',
     socialTitle: 'One-Person Software Engineering Team.',
