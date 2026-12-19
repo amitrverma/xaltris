@@ -1,118 +1,84 @@
 {
-  "title": "Two Decades of Building Operational Systems That Scale",
+  "title": "Business processes and enterprise software",
+  "portfolioIntro": "Before Xaltris, my work spanned business process management at Cordys and iNautix / BNY Mellon, and enterprise product engineering at Capita — turning complex business processes into working software.",
   "intro": [
-    "It is a longitudinal case study in how large organisations actually function - and how technology either clarifies that reality or quietly makes it worse.",
-    "Over the course of my industry career, I’ve led and built a portfolio of internal platforms that rarely make headlines, but run the operational spine of organisations at scale. These systems were used daily by thousands of people, across locations, functions, and regulatory environments. They replaced fragile, Excel-driven workflows and became embedded in how work actually happened.",
-    "What ties this work together is not a domain or a stack. It’s the kind of problems I was repeatedly trusted to solve."
+    "Before Xaltris, my work covered how cases move between teams and how people manage the work at each step. It included business process management (BPM) at Cordys and iNautix / BNY Mellon and 16 enterprise software solutions I built at Capita for operations, HR and payroll, group finance, procurement, IT, information security, and facilities.",
+    "At Capita, managers needed timely information to allocate work. Employees needed simpler ways to access services. Finance, procurement, and IT needed reliable records of approvals, controls, and assets. I turned processes that depended on spreadsheets, email, and manual follow-up into software teams could use to manage the work directly."
   ],
   "sections": [
     {
-      "heading": "The Class of Problems",
+      "heading": "Business Optimization Platform",
       "blocks": [
-        "Across years, organisations, and contexts, the same structural issues kept resurfacing:",
-        [
-          "Work moving across teams with no end-to-end visibility",
-          "Productivity and quality tracked manually, after the fact",
-          "Managers accountable for outcomes they couldn’t see in real time",
-          "Decisions driven by lagging reports and intuition",
-          "Legacy systems that were expensive, opaque, and resistant to change"
-        ],
-        "On paper, processes looked clean. In reality, work was fragmented, delayed, and managed through heroics.",
-        "My role was rarely just “build software.” It was to translate operational complexity into systems that made work visible, measurable, and improvable - without disrupting business-as-usual."
-      ]
-    },
-    {
-      "heading": "The Systems That Emerged",
-      "blocks": [
-        "Over time, this led to a family of platforms that became part of the organisation’s nervous system:",
-        [
-          "Workflow management systems mapping real end-to-end case journeys across sites and functions, supporting thousands of FTEs",
-          "Operational intelligence platforms converting raw activity data into insight - cycle time, utilisation, SLA risk, and capacity forecasts",
-          "Quality and audit systems automating sampling, reducing bias, and enabling “checking the checker”",
-          "Performance systems designed to support correction and learning, not retrospective blame",
-          "Enterprise utilities - attendance, service desks, asset tracking, visitor management, PO workflows - that quietly removed friction from daily operations"
-        ],
-        "Many replaced Excel-based coordination. Several became systems of record, not optional tools."
-      ]
-    },
-    {
-      "heading": "What Changed Because of These Systems",
-      "blocks": [
-        "The real measure of success wasn’t delivery velocity. It was sustained operational impact.",
-        "Across implementations, outcomes included:",
-        [
-          "Double-digit reductions in end-to-end cycle time",
-          "Measurable efficiency gains and capacity creation",
-          "Improved auditability, compliance, and managerial confidence",
-          "Reduced reliance on manual coordination and tribal knowledge"
-        ],
-        "These gains held because the systems were designed to reflect reality - not an idealised process map."
-      ]
-    },
-    {
-      "heading": "Technology Choices — Guided by Judgment, Not Fashion",
-      "blocks": [
-        "Over two decades, the technology stack evolved. The principles behind it didn’t.",
+        "At Capita, I built four products that gave operations leaders visibility from the moment work entered a queue through allocation, delivery, and quality review. Teams could deploy the products independently or use them together."
+      ],
+      "examples": [
         {
-          "subheading": "Architectural Approach"
+          "title": "WorkWatch",
+          "phase": "Allocate",
+          "summary": "Skills-based routing, priority queues and service-level alerts.",
+          "copy": "Replaced spreadsheet-based work allocation with skills-based routing, priority queues, and alerts for work at risk of missing service levels."
         },
-        [
-          "Cloud-first, security-first design",
-          "Enterprise SSO using O365 / Active Directory"
-        ],
         {
-          "subheading": "Application & Data Layer"
+          "title": "Exion",
+          "phase": "Monitor",
+          "summary": "Live visibility into volumes, productivity and utilisation.",
+          "copy": "Gave managers a live view of volumes, productivity, and utilisation so they could see where capacity was available or under pressure during the day."
         },
-        [
-          "Web-based enterprise applications with modular, service-oriented design",
-          "Relational databases for transactional integrity",
-          "API-driven integration between workflow, analytics, and quality systems",
-          "Role-based access control and data anonymisation designed in from day one"
-        ],
         {
-          "subheading": "Analytics & Decision Support"
+          "title": "iQAT",
+          "phase": "Review",
+          "summary": "Automated audit sampling and reviewer consistency checks.",
+          "copy": "Automated case sampling for quality audits and gave quality leads a way to check the consistency of reviewers’ decisions."
         },
-        [
-          "Real-time and near-real-time dashboards for operational decisions",
-          "KPI frameworks covering productivity, utilisation, SLA, ageing, and quality",
-          "Forecasting of demand, capacity, and service-level risk",
-          "Automated reporting to eliminate manual MI effort"
-        ],
         {
-          "subheading": "Enterprise Integration"
-        },
-        [
-          "Deep integration with existing ecosystems (Citrix, HR platforms, identity systems)",
-          "Minimal disruption during rollout",
-          "Configurability prioritised over hard-coded customisation"
-        ],
-        "The stack changed. The judgment behind it didn’t."
+          "title": "DigiScore",
+          "phase": "Understand",
+          "summary": "Workforce and operational reporting with detailed drill-downs.",
+          "copy": "Brought workforce and operational reporting together, with drill-downs from headline measures to the teams and work types behind them."
+        }
       ]
     },
     {
-      "heading": "What 20 Years of Experience Actually Buys",
+      "heading": "Other Enterprise Solutions",
       "blocks": [
-        "This work represents more than tenure. It represents pattern recognition earned over time.",
-        "Across repeated cycles of building, scaling, and living with systems, I’ve learned:",
-        [
-          "How productivity theatre creeps into metrics and dashboards",
-          "Which problems need automation - and which need restraint",
-          "When “quick fixes” quietly become permanent technical debt",
-          "What breaks at 50 users vs 500 vs 5,000",
-          "Which decisions are reversible, and which will be lived with for years"
-        ],
-        "Most importantly: Adoption is a design problem, not a change-management problem.",
-        "This kind of judgment doesn’t come from frameworks or courses. It comes from watching systems succeed, fail, and evolve inside real organisations."
+        "I built 12 additional applications at Capita that made employee services easier to access and gave business functions better control over recurring work."
+      ],
+      "examples": [
+        {
+          "title": "HR, payroll, and distributed work",
+          "displayTitle": "HR, payroll & distributed work",
+          "topics": "Time and payroll · Mobile HR · Team availability",
+          "domain": "people",
+          "copy": "Connected attendance, leave, overtime, and payroll to reduce manual reconciliation. Introduced mobile HR self-service and approvals through mIntouch, and gave managers visibility into team availability through a web and Windows application."
+        },
+        {
+          "title": "Group finance and procurement",
+          "displayTitle": "Group finance & procurement",
+          "topics": "Financial controls · Purchase orders · Approvals",
+          "domain": "finance",
+          "copy": "Digitised the group’s twice-yearly financial control submissions, creating a record that could be reviewed across reporting cycles. Brought purchase order creation, approvals, and delivery tracking into one workflow."
+        },
+        {
+          "title": "IT and information security",
+          "displayTitle": "IT & information security",
+          "topics": "Service desk · Asset lifecycle · Security exceptions",
+          "domain": "security",
+          "copy": "Automated service desk ticket creation, introduced asset tracking from procurement to retirement, used device scripts to reconcile remote equipment, and gave security teams a way to manage exceptions through approval and expiry."
+        },
+        {
+          "title": "Learning, continuous improvement, and facilities",
+          "displayTitle": "Learning, improvement & facilities",
+          "topics": "Assessments · Improvement ideas · Facility booking",
+          "domain": "learning",
+          "copy": "Enabled teams to publish their own knowledge assessments, track improvement ideas and their benefits, and book shared facilities without manual coordination."
+        }
       ]
     },
     {
-      "heading": "Why This Matters Now",
+      "heading": "Platforms and integration",
       "blocks": [
-        "I no longer optimise for shipping software. I optimise for building the right systems, at the right time, with minimal waste and maximum leverage - especially for teams that don’t yet have the luxury of large internal tech organisations.",
-        "This body of work is proof of execution at scale. It is also the foundation for how I now operate as a Fractional CTO and technology partner.",
-        "20 years. Same problems. Better judgment."
+        "The Capita portfolio spanned web applications, iOS and Android apps, Windows desktop software, and Azure cloud services. It combined workflow automation, business intelligence, enterprise integrations, and device-level scripting, and included a migration from on-premises hosting to Azure."
       ]
     }
   ]
 }
-

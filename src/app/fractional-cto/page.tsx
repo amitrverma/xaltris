@@ -4,11 +4,7 @@ import {
   ArrowDown,
   ArrowRight,
   CheckCircle2,
-  Compass,
-  Gauge,
   Network,
-  ShieldCheck,
-  UsersRound,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -24,32 +20,24 @@ const changes = [
 
 const responsibilityAreas = [
   {
-    number: "01",
     label: "Direction",
     title: "Decide what to build first.",
     copy: "I help you weigh a new feature against the cost of fixing a system that keeps slowing the team down.",
-    Icon: Compass,
   },
   {
-    number: "02",
     label: "Delivery",
     title: "Build alongside your team.",
     copy: "I take on implementation work with your developers, review changes and test the critical paths with them before release.",
-    Icon: Gauge,
   },
   {
-    number: "03",
     label: "Team",
     title: "Help engineers take the lead.",
     copy: "I mentor engineers through design and code reviews and help you decide which skills to hire for next.",
-    Icon: UsersRound,
   },
   {
-    number: "04",
     label: "Reliability",
     title: "Prevent repeat incidents.",
     copy: "After an outage, I help the team find the cause, test the fix and set up an earlier warning.",
-    Icon: ShieldCheck,
   },
 ];
 
@@ -150,29 +138,26 @@ export default function FractionalCtoPage() {
         </div>
       </section>
 
-      <section id="responsibility" className="bg-[var(--brand-cream)] studio-section">
+      <section id="responsibility" aria-labelledby="responsibility-title" className="bg-[var(--brand-cream)] studio-section">
         <div className="studio-wrap">
           <div className="max-w-3xl">
             <p className="type-kicker text-[#a53f43]">What I take responsibility for</p>
-            <h2 className="type-section-title mt-5">
+            <h2 id="responsibility-title" className="type-section-title mt-5">
               How I help your team.
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {responsibilityAreas.map(({ number, label, title, copy, Icon }) => (
-              <article key={label} className="rounded-xl border border-[#d7ddd6] bg-white p-7 shadow-[0_20px_55px_-44px_rgba(22,47,42,0.6)] sm:p-8">
-                <div className="flex items-center justify-between gap-4">
-                  <p className="type-meta text-[#a53f43]">{number} · {label}</p>
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--brand-cream)] text-[#315348]">
-                    <Icon className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
-                  </span>
+          <ul role="list" className="mt-8 divide-y divide-[var(--brand-sage)] border-y border-[var(--brand-sage)] sm:mt-10">
+            {responsibilityAreas.map(({ label, title, copy }) => (
+              <li key={label} className="grid items-start gap-2 py-5 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-8 md:py-6">
+                <p className="type-meta text-[var(--primary)] md:pt-1">{label}</p>
+                <div>
+                  <h3 className="type-card-title">{title}</h3>
+                  <p className="type-body-lg mt-2 max-w-[64ch]">{copy}</p>
                 </div>
-                <h3 className="type-subsection-title mt-5 max-w-lg">{title}</h3>
-                <p className="type-body-lg mt-4 text-foreground">{copy}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -186,7 +171,7 @@ export default function FractionalCtoPage() {
             <p className="type-body-lg mt-6 max-w-lg text-foreground">
               If your team needs ongoing technical direction and you’re not ready for a full-time chief technology officer, I can work alongside your engineers on a part-time basis.
             </p>
-            <Link href="/case-studies/corporate-longitudinal" className="mt-6 inline-flex items-center gap-2 font-semibold text-foreground underline decoration-[var(--brand-gold)] underline-offset-4 hover:decoration-current">
+            <Link href="/portfolio#featured-foundation" className="mt-6 inline-flex items-center gap-2 font-semibold text-foreground underline decoration-[var(--brand-gold)] underline-offset-4 hover:decoration-current">
               Read about my earlier work
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

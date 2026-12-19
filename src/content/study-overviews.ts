@@ -1,8 +1,8 @@
 import {
-  Activity, BookOpen, Boxes, CalendarDays, ChartNoAxesCombined, CheckCheck,
-  ClipboardCheck, Cloud, Database, FileCheck, GitBranch, History, KeyRound, Layers,
-  LockKeyhole, MessagesSquare, Network, NotebookPen, Search, ShieldCheck,
-  SlidersHorizontal, Target, Timer, Users, type LucideIcon,
+  BookOpen, ChartNoAxesCombined, CheckCheck,
+  ClipboardCheck, Cloud, Database, GitBranch, History, KeyRound, Layers,
+  LockKeyhole, MessagesSquare, Network, Search, ShieldCheck,
+  SlidersHorizontal, Timer, Users, type LucideIcon,
 } from 'lucide-react'
 import type { studies } from '@/lib/case-studies'
 
@@ -61,7 +61,7 @@ export const overviews: Record<keyof typeof studies, Overview> = {
     outcome: 'A learner can return to an earlier goal, reflect on what happened at work and see how their challenges have changed over time.',
   },
   virtuoso: {
-    intro: 'I built a market intelligence platform that analyses diner reviews so restaurant teams can investigate which dishes are attracting attention and why.',
+    intro: 'I built a market intelligence MVP that analyses diner reviews so restaurant teams can investigate which dishes are attracting attention and why.',
     label: 'Reading a market signal',
     heading: 'What does a rise in ramen mentions mean?',
     engineering: 'Making comparisons meaningful',
@@ -73,34 +73,6 @@ export const overviews: Record<keyof typeof studies, Overview> = {
     stack: 'React · Vite · Python · FastAPI · PostgreSQL',
     result: 'A menu team can check the evidence.',
     outcome: 'Teams can trace a trend to the restaurants and reviews behind it. Review activity shows what diners discuss. Sales data would be needed to establish demand.',
-  },
-  ferox: {
-    intro: 'I built two internal tools for supervisors at Ferox Tech Services. Two separate AI proofs of concept explored product quality checks and support for call centre agents.',
-    label: 'Scope of the work',
-    heading: 'Two internal tools and two experiments.',
-    engineering: 'Where people make the decision',
-    decisions: [
-      [Activity, 'Make work visible', 'Supervisors can review time allocation and activity alongside deadlines and quality checks.'],
-      [FileCheck, 'Compare with a reference', 'Lexel flags differences in prices, descriptions and images against an approved page.'],
-      [MessagesSquare, 'Keep the agent in charge', 'LiveContext uses recorded calls to suggest actions. The call centre agent decides what to do.'],
-    ],
-    stack: 'React · .NET · Azure SQL · AWS',
-    result: 'What the work demonstrated.',
-    outcome: 'The tools demonstrated ways to track work and flag quality issues. The project did not reach wider rollout, so operational gains were not measured.',
-  },
-  neurocient: {
-    intro: 'I built a habit tracker that brings together small actions, daily check-ins and the obstacles people encounter. Each week it turns those observations into a short reflection.',
-    label: 'From daily notes to a weekly reflection',
-    heading: 'What happened on the days you missed?',
-    engineering: 'How a week becomes a reflection',
-    decisions: [
-      [NotebookPen, 'Record the circumstances', 'A check-in can capture effort and obstacles alongside whether someone completed an action.'],
-      [CalendarDays, 'Review the whole week', 'The reflection draws on actual entries, including missed days and recurring difficulties.'],
-      [Target, 'Leave room for choice', 'The user decides which adjustment to try next. The reflection gives them a starting point.'],
-    ],
-    stack: 'React · FastAPI · PostgreSQL · OpenAI',
-    result: 'A practical next step for the week ahead.',
-    outcome: 'People can look back at what helped, notice recurring obstacles and choose one change to try.',
   },
   catalyser: {
     intro: 'I took an AI-built prototype and turned it into a financial workspace for architecture and interior design studios managing several projects at once.',
@@ -131,17 +103,17 @@ export const overviews: Record<keyof typeof studies, Overview> = {
     outcome: 'People can see when switches cluster, try a pause and compare sessions. They decide whether those switches were useful or distracting.',
   },
   'corporate-longitudinal': {
-    intro: 'Before Xaltris, I built software and led engineering teams at Cordys, iNautix / BNY Mellon and Capita. Our internal platforms supported thousands of people across sites and business functions.',
-    label: 'Across multiple enterprise systems',
-    heading: 'Where does a case lose time between teams?',
-    engineering: 'Designing for day-to-day operations',
+    intro: 'My corporate work covered business process management at Cordys and iNautix / BNY Mellon and 16 enterprise software solutions I built at Capita. It spanned case handoffs, work allocation, quality review and day-to-day business services.',
+    label: 'Business Optimization Platform',
+    heading: 'From work allocation to quality review',
+    engineering: 'How the platform supported daily work',
     decisions: [
-      [Network, 'Follow the whole case', 'We mapped how work moved across teams and locations so managers could see where delays accumulated.'],
-      [ClipboardCheck, 'Review the reviewers', 'Automated sampling supported quality checks and a second review of the assessments themselves.'],
-      [Boxes, 'Connect existing systems', 'APIs linked workflow, quality and reporting systems. Enterprise sign-on connected access to existing identities.'],
+      [Network, 'Allocate work by skill and priority', 'WorkWatch routed work by skill, organised it into priority queues and flagged cases at risk of missing service levels.'],
+      [ChartNoAxesCombined, 'See capacity during the day', 'Exion showed volumes, productivity and utilisation. DigiScore let managers drill down from headline measures to teams and work types.'],
+      [ClipboardCheck, 'Check review consistency', 'iQAT automated case sampling and gave quality leads a way to check the consistency of audit decisions.'],
     ],
-    stack: 'Enterprise SSO · Relational databases · API integration · Operational analytics',
-    result: 'Less time spent coordinating work.',
-    outcome: 'Some implementations reduced end-to-end cycle times by double-digit percentages. Teams also gained a clearer audit history and relied less on manual coordination.',
+    stack: 'Web applications · iOS and Android · Windows desktop · Azure',
+    result: 'Teams could manage work directly in the software.',
+    outcome: 'At Capita, operations teams could allocate and review work. Employees could access services, and finance, procurement and IT could track approvals, controls and assets.',
   },
 }

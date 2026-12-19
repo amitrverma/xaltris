@@ -44,9 +44,7 @@ export default function Navbar() {
   }, [isOpen]);
 
   function isCurrent(href: string) {
-    return pathname === href ||
-      (href === "/blog" && pathname.startsWith("/blog/")) ||
-      (href === "/portfolio" && pathname.startsWith("/case-studies/"));
+    return pathname === href || (href === "/blog" && pathname.startsWith("/blog/"));
   }
 
   return (

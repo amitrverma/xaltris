@@ -10,9 +10,10 @@ On 18 December 2026 Amit requested website implementation, ending the hold on im
 
 - Follow the visitor’s questions in order. What do you do? What do I gain? How can one person deliver it? How does that work in practice? What have you delivered? How can we talk?
 - Keep the centred three-line hero and regular-weight supporting sentence. Below it, use consistent left-aligned eyebrows, headings, spacing and established brand colours. The current grey backgrounds are not approved design references.
-- Keep the five benefits around a static puzzle, without numerals or arrows. Explain OI before AI, then show the static Engineering Engine. No playback controls. Keep the illustrated stories off Home, including the booking and payment scenario.
+- Present the five benefits under a compact, static collaboration illustration. Keep their existing wording and order. [D29](decisions.md#d29--why-xaltris-presentation-19-december-2026) replaces the puzzle. Explain OI before AI, then show the static Engineering Engine. No playback controls. Keep the illustrated stories off Home, including the booking and payment scenario.
+- Later owner correction, 18 December 2026. Swap the two cards in the Engine diagram so AI agents sit in the centre and Amit’s Original Intelligence card sits at upper right. This replaces the original placement and the production feedback arrow. Show that tests and reviews guide decisions during the build.
 - Close with the owner’s “An engineer first.” reference. Use an experience statement, an Explore my work link, three compact rows with right-aligned categories and a final fractional CTO invitation with a Let’s talk link. Follow this immediately with the FAQ section before the footer.
-- Use About, Portfolio, Blog and Contact in the header. Link the logo to Home. See [information architecture](information-architecture.md) for existing routes.
+- Use About, Portfolio, Blog and Contact in that order in the desktop and mobile header. Link the logo to Home. See [D23](decisions.md#d23--header-navigation-19-december-2026) and [information architecture](information-architecture.md).
 
 ## Complete editorial draft
 
@@ -135,6 +136,14 @@ About · Portfolio · Blog · Contact
 5. When implementation is requested, compare the rendered desktop and phone journey with the agreed copy and [design system](design-system.md). Check the diagrams, navigation, project and contact links, metadata and relevant downloads. Record deviations and review evidence separately from lint and build results.
 
 ## Decision history
+
+- 19 December 2026 · [D29](decisions.md#d29--why-xaltris-presentation-19-december-2026) replaces the Why Xaltris puzzle with a collaboration illustration and ruled benefit rows. All existing copy and the client-work link stay in place.
+
+- 19 December 2026 · [D19](decisions.md#d19--fractional-cto-from-home-19-december-2026) sends the fractional CTO invitation in Experience & selected work to the restored service page. The general contact action stays in the hero.
+
+- 19 December 2026 · [D17](decisions.md#d17--restore-blog-19-december-2026) restores Blog to the shared header and footer.
+
+- 19 December 2026 · [D15](decisions.md#d15--smaller-public-site-19-december-2026) changes the header to Home, Portfolio, About and Contact, and moves the selected-work destinations to portfolio summaries. The fractional CTO invitation leads to the existing contact action. The hero, section order, Engine, FAQ and rest of the approved copy and palette stay in place.
 
 - 18 December 2026 · Draft 1 preserves the full proposal for review, including the owner-supplied closing section. It supersedes the booking-led narrative and separate oversized contact section as the working direction. See [D11](decisions.md).
 

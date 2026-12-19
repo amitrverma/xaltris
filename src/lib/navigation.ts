@@ -1,8 +1,17 @@
-const sharedPages = [
-  { name: "About", href: "/about" },
-  { name: "Portfolio", href: "/portfolio" },
-  { name: "Blog", href: "/blog" },
+const about = { name: "About", href: "/about" } as const;
+const portfolio = { name: "Portfolio", href: "/portfolio" } as const;
+const blog = { name: "Blog", href: "/blog" } as const;
+
+export const mainPages = [
+  about,
+  portfolio,
+  blog,
+  { name: "Contact", href: "/contact" },
 ] as const;
 
-export const mainPages = [...sharedPages, { name: "Contact", href: "/contact" }] as const;
-export const footerPages = [{ name: "Home", href: "/" }, ...sharedPages] as const;
+export const footerPages = [
+  { name: "Home", href: "/" },
+  portfolio,
+  about,
+  blog,
+] as const;

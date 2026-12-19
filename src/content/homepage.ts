@@ -58,11 +58,11 @@ export const home = {
     capabilities: [
       ['Project knowledge', 'Your business rules, requirements, constraints and acceptance criteria'],
       ['AI agents', 'Analyse, design, implement, test, deploy and investigate issues'],
-      ['Engineering OS', 'The engineering practices and standards I’ve developed over two decades'],
-      ['Engineering Kit', 'Reusable evaluation methods, test harnesses and guardrails'],
+      ['Engineering OS', 'Two decades of engineering practices, codified as standards agents follow'],
+      ['Engineering Kit', 'Evaluation methods, test harnesses and guardrails, versioned and runnable'],
     ],
     judgment: 'My experience and knowledge of your business guide the work.',
-    feedback: 'Test results and feedback from production guide my next decision.',
+    feedback: 'Test results and reviews guide my decisions as we build.',
   },
   experience: {
     eyebrow: 'Experience & selected work',
@@ -70,8 +70,8 @@ export const home = {
     lead: '20+ years of experience',
     description: 'building and running software, from enterprise platforms at BNY Mellon and Capita to hands-on product engineering for early-stage businesses.',
     projects: [
-      { title: 'B2B hiring platform', category: 'Marketplace', href: '/case-studies/veltrix' },
-      { title: 'AI-enabled learning and coaching', category: 'Product engineering', href: '/case-studies/stocai' },
+      { title: 'B2B hiring platform', category: 'Marketplace', href: '/portfolio#veltrix' },
+      { title: 'AI-enabled learning and coaching', category: 'Product engineering', href: '/portfolio#stocai' },
       { title: 'Multi-tenant product architecture', category: 'Production engineering', attribution: 'Earlier corporate work' },
     ],
     invitation: 'I can also work alongside them as a hands-on fractional CTO.',

@@ -21,13 +21,24 @@ function HomeSection({ id, copy, surface, diagram, children }: {
   diagram?: ReactNode
   children: ReactNode
 }) {
+  const isRelationship = id === 'why-xaltris'
+  const columns = isRelationship
+    ? 'min-[56rem]:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] min-[56rem]:gap-10'
+    : 'lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14'
+  const firstSentenceEnd = isRelationship ? copy.title.indexOf('. ') + 1 : 0
+
   return (
     <section id={id} aria-labelledby={id + '-title'} className={`${surfaces[surface]} px-[6%] py-10 md:scroll-mt-20 md:py-14`}>
       <div className="studio-wrap">
         <p className="studio-label">{copy.eyebrow}</p>
-        <div className={diagram ? 'grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14' : undefined}>
+        <div className={diagram ? `grid items-start gap-8 ${columns}` : undefined}>
           <div>
-            <h2 id={id + '-title'} className="type-section-title mb-6 max-w-[22ch] md:mb-8">{copy.title}</h2>
+            <h2 id={id + '-title'} className="type-section-title mb-6 max-w-[22ch] md:mb-8">
+              {firstSentenceEnd ? <>
+                {copy.title.slice(0, firstSentenceEnd)}{' '}
+                <span className="block">{copy.title.slice(firstSentenceEnd + 1)}</span>
+              </> : copy.title}
+            </h2>
             {children}
           </div>
           {diagram}
@@ -66,9 +77,9 @@ function Experience() {
         ))}
       </ul>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <p className="type-body-lg"><strong>Already have developers?</strong> {experience.invitation} <Link href="/fractional-cto" className="font-semibold underline underline-offset-4">Explore the fractional CTO role</Link></p>
-        <Link href="/contact" className="inline-flex min-h-11 items-center font-bold underline decoration-[var(--brand-gold)] decoration-2 underline-offset-8">
-          Let’s talk<span aria-hidden="true" className="ml-1">↗</span>
+        <p className="type-body-lg"><strong>Already have developers?</strong> {experience.invitation}</p>
+        <Link href="/fractional-cto" className="inline-flex min-h-11 items-center font-bold underline decoration-[var(--brand-gold)] decoration-2 underline-offset-8">
+          Explore the fractional CTO role<span aria-hidden="true" className="ml-1">↗</span>
         </Link>
       </div>
     </HomeSection>

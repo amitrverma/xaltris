@@ -8,12 +8,17 @@ const nextConfig: NextConfig = {
   output: 'standalone', // literal string, not general string
 
   async redirects() {
-    const legacyStudies = ['veltrix', 'sarasai', 'stocai', 'ferox', 'neurocient', 'corporate-longitudinal']
+    const legacyStudies = ['veltrix', 'sarasai', 'stocai', 'corporate-longitudinal']
+    const retiredStudies = ['ferox', 'neurocient']
     return [...legacyStudies.map(slug => ({
       source: `/case-studies/${slug}-case-study.pdf`,
-      destination: `/case-studies/${slug}`,
+      destination: `/portfolio#${slug === 'corporate-longitudinal' ? 'featured-foundation' : slug}`,
       permanent: true,
-    })), {
+    })), ...retiredStudies.flatMap(slug => [slug, slug + '-case-study.pdf'].map(path => ({
+      source: `/case-studies/${path}`,
+      destination: '/portfolio',
+      permanent: true,
+    }))), {
       source: '/case-studies/xaltris-technologies.pdf',
       destination: '/profile-assets/xaltris-profile.pdf',
       permanent: true,

@@ -786,6 +786,9 @@ body {
   text-wrap: balance;
   font-size: clamp(2.1rem, 4vw, 3.6rem);
 }
+.studio-about .studio-section { padding-block: clamp(2.5rem, 4.25vw, 4rem); }
+.studio-about .type-section-title { font-size: clamp(2.1rem, 3.5vw, 3.15rem); }
+.studio-about .studio-hero { scroll-margin-top: 5rem; }
 .studio-label { margin-bottom: 1.25rem; font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--primary); }
 .studio-link { display: inline-block; margin-top: 1rem; font-weight: 600; color: var(--primary); text-decoration: underline; text-underline-offset: .3em; text-decoration-color: #a53f4355; }
 .studio-link:hover { text-decoration-color: currentColor; }

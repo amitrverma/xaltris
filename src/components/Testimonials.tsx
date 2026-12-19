@@ -1,18 +1,18 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, Linkedin, Quote } from 'lucide-react'
+import { Linkedin, Quote } from 'lucide-react'
+import CarouselControls, { carouselFrameClass } from './CarouselControls'
 import content from './testimonials.json'
 
 type Audience = 'clients' | 'colleagues'
-
-const control = 'absolute top-1/2 -translate-y-1/2 grid size-10 sm:size-11 cursor-pointer place-items-center rounded-full border border-[var(--brand-sage)] text-foreground hover:bg-[var(--brand-cream)] hover:text-[var(--primary)]'
 
 export default function Testimonials({ audience }: { audience: Audience }) {
   const [index, setIndex] = useState(0)
   const entries = content.testimonials.filter(entry => entry.audience === audience)
   const count = entries.length
   if (!count) return null
+  const slidesId = audience + '-testimonials'
 
   return (
     <section className="studio-section bg-white text-foreground" aria-labelledby={audience + '-heading'}>
@@ -24,9 +24,10 @@ export default function Testimonials({ audience }: { audience: Audience }) {
           </h2>
         </div>
         <div className="max-w-2xl">
-          <div className={count > 1 ? 'relative -mx-4 px-11 sm:-mx-6 sm:px-14 lg:-mx-12 lg:px-16' : ''}>
+          <div className={count > 1 ? carouselFrameClass : undefined} role="group"
+            aria-roledescription={count > 1 ? 'carousel' : undefined} aria-labelledby={audience + '-heading'}>
             <Quote size={34} fill="currentColor" aria-hidden="true" className="mb-3 rotate-180 text-[var(--brand-gold)]" />
-            <div className="grid" aria-live="polite" aria-atomic="true">
+            <div id={slidesId} className="grid" aria-live="polite" aria-atomic="true">
               {entries.map(({ id, name, designation, organisation, linkedin_url, testimonial }, i) => (
                 <figure key={id} className={`col-start-1 row-start-1 ${index === i ? '' : 'invisible'}`}>
                   <blockquote className="text-base leading-relaxed font-normal md:text-lg">“{testimonial}”</blockquote>
@@ -42,16 +43,8 @@ export default function Testimonials({ audience }: { audience: Audience }) {
               ))}
             </div>
             {count > 1 && (
-              <>
-                <button type="button" className={`${control} left-0`} aria-label="Previous testimonial"
-                  onClick={() => setIndex(i => (i + count - 1) % count)}>
-                  <ArrowLeft size={20} aria-hidden="true" />
-                </button>
-                <button type="button" className={`${control} right-0`} aria-label="Next testimonial"
-                  onClick={() => setIndex(i => (i + 1) % count)}>
-                  <ArrowRight size={20} aria-hidden="true" />
-                </button>
-              </>
+              <CarouselControls itemName="testimonial" controls={slidesId}
+                onMove={direction => setIndex(i => (i + direction + count) % count)} />
             )}
           </div>
         </div>

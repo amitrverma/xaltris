@@ -1,10 +1,18 @@
 # Information architecture
 
+## Current site · 19 December 2026
+
+[D15](decisions.md#d15--smaller-public-site-19-december-2026) simplified the main site, and [D17](decisions.md#d17--restore-blog-19-december-2026) restored Blog. The menu lists Home, Portfolio, About, Blog and Contact. The footer provides For Good and legal links. Portfolio gives each project a direct fragment for its short business, technology and engineering summary. Previous study URLs and study PDF links resolve there. Under [D19](decisions.md#d19--fractional-cto-from-home-19-december-2026), Home links to Fractional CTO. [D21](decisions.md#d21--additional-ways-to-work-together-19-december-2026) adds Fractional CTO and Vibe to Viable links to About and keeps both testimonial groups on Portfolio. The sitemap includes both service pages and the published essays.
+
+The D17 layout check passed on 21 pages at five widths. Desktop and phone browser checks opened Blog from the menu, verified all 13 essay links and selected an essay by keyboard. The sitemap and preview checks passed. Earlier D15 verification covered the portfolio destinations, legacy redirects, both regenerated downloads, the homepage challenge and the contact handler.
+
+For D21, desktop and phone browser checks followed both About support links and the Catalyser example from Vibe to Viable. The layout check passed on 23 pages at five widths. Production sitemap and preview checks included both service URLs.
+
 ## Owner direction · 18 December 2026
 
-The desktop and mobile headers list About, Portfolio, Blog and Contact. Contact uses the same styling as the other links. The Xaltris logo links home. The footer retains Home and its separate Contact Amit link. Home answers three questions in order. What does Amit do? How does it help the business? How does he deliver it? This supersedes the proposal to give How I Work a separate place in the main navigation.
+On 18 December, the desktop and mobile headers listed About, Portfolio, Blog and Contact. Contact shared the styling of the other links. The Xaltris logo linked home. The footer retained Home and its separate Contact Amit link. Home answers three questions in order. What does Amit do? How does it help the business? How does he deliver it? This supersedes the proposal to give How I Work a separate place in the main navigation.
 
-The current implementation keeps Portfolio at `/portfolio`, puts client testimonials with project evidence and keeps former colleagues on About. The Engineering Engine stays on Home. The owner subsequently removed the illustrated examples from Home and retained the material for possible reuse. The old `#examples` links lead to the Engine diagram. Preserve public routes, downloads and redirects until individual changes are agreed.
+The 18 December implementation kept Portfolio at `/portfolio`, put client testimonials with project evidence and kept former colleagues on About. The Engineering Engine stayed on Home. The owner subsequently removed the illustrated examples from Home and retained the material for possible reuse. The old `#examples` links lead to the Engine diagram.
 
 ### Release alignment · D12
 

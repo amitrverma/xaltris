@@ -1,25 +1,38 @@
 import { pages } from '@/lib/pages'
+import ContentCard from '@/components/ContentCard'
 import SiteCta from '@/components/SiteCta'
 import PageIntro from '@/components/PageIntro'
 import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  Eye,
-  FileSearch,
   Gauge,
   ShieldCheck,
-  Wrench,
 } from "lucide-react";
 import { createPageMetadata } from "../../lib/site-metadata";
 
-const hardeningAreas = [
-  { title: "Account access", copy: "I check that people can only see and change the information they’re allowed to access.", Icon: ShieldCheck },
-  { title: "Data protection", copy: "I check how the app handles mistakes, deletions and backups so you have a way to recover lost data.", Icon: Wrench },
-  { title: "Interrupted tasks", copy: "I test what happens if a connection drops or a customer presses Submit twice.", Icon: Gauge },
-  { title: "Safer updates", copy: "I add tests for the tasks people rely on so you can spot problems before releasing a change.", Icon: CheckCircle2 },
-  { title: "Early warnings", copy: "I set up alerts and logs so you can tell when something breaks and trace the cause.", Icon: Eye },
-  { title: "Room to grow", copy: "I look for the parts likely to slow down as more people use the app and explain which ones need attention now.", Icon: FileSearch },
+const launchChecks = [
+  {
+    question: "Can customers use it safely?",
+    checks: [
+      { title: "Account access", copy: "I check that people can only see and change the information they’re allowed to access." },
+      { title: "Data protection", copy: "I check how the app handles mistakes, deletions and backups so you have a way to recover lost data." },
+    ],
+  },
+  {
+    question: "Will it hold up when things go wrong?",
+    checks: [
+      { title: "Interrupted tasks", copy: "I test what happens if a connection drops or a customer presses Submit twice." },
+      { title: "Safer updates", copy: "I add tests for the tasks people rely on so you can spot problems before releasing a change." },
+    ],
+  },
+  {
+    question: "Can we keep it running as it grows?",
+    checks: [
+      { title: "Early warnings", copy: "I set up alerts and logs so you can tell when something breaks and trace the cause." },
+      { title: "Room to grow", copy: "I look for the parts likely to slow down as more people use the app and explain which ones need attention now." },
+    ],
+  },
 ];
 
 const stages = [
@@ -70,23 +83,26 @@ export default function VibeToViablePage() {
         </div>
       </PageIntro>
 
-      <section id="hardening" className="bg-[var(--brand-cream)] studio-section">
+      <section id="hardening" aria-labelledby="hardening-title" className="bg-[var(--brand-cream)] studio-section">
         <div className="studio-wrap">
-          <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
-            <div>
-              <p className="type-kicker text-[#a53f43]">What I check</p>
-              <h2 className="type-section-title mt-5 max-w-xl text-foreground">What happens outside the demo?</h2>
-              <p className="type-body-lg mt-6 max-w-lg text-foreground">A demo shows that a customer can place an order. It may leave you wondering whether they can see another customer’s order or accidentally pay twice.</p>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {hardeningAreas.map(({ title, copy, Icon }) => (
-                <article key={title} className="rounded-lg border border-[#d7ddd6] bg-white p-6">
-                  <Icon className="h-6 w-6 text-[#cc595a]" strokeWidth={1.9} aria-hidden="true" />
-                  <h3 className="type-card-title mt-4 text-foreground">{title}</h3>
-                  <p className="type-body mt-3 text-foreground">{copy}</p>
-                </article>
-              ))}
-            </div>
+          <p className="type-kicker text-[var(--primary)]">What I check</p>
+          <h2 id="hardening-title" className="type-section-title mt-5">What happens outside the demo?</h2>
+          <p className="type-body-lg mt-6 max-w-[68ch]">A demo shows that a customer can place an order. It may leave you wondering whether they can see another customer’s order or accidentally pay twice.</p>
+
+          <div className="mt-8 lg:mt-12 lg:grid lg:grid-cols-3 lg:gap-y-5">
+            {launchChecks.map(({ question, checks }) => (
+              <div key={question} className="border-b border-[var(--brand-sage)] py-6 first:pt-0 last:border-b-0 last:pb-0 lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:border-b-0 lg:border-r lg:px-7 lg:py-0 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0">
+                <h3 className="type-card-title text-pretty">{question}</h3>
+                <dl className="mt-4 max-w-[60ch] space-y-5 lg:mt-0">
+                  {checks.map(({ title, copy }) => (
+                    <div key={title}>
+                      <dt className="text-base font-bold">{title}</dt>
+                      <dd className="type-body mt-1">{copy}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -118,7 +134,7 @@ export default function VibeToViablePage() {
             <p className="type-kicker text-[#a53f43]">What changes</p>
             <h2 className="type-section-title mt-5 max-w-xl text-balance">Ready for real users and the next release.</h2>
             <p className="type-body-lg mt-5">For Catalyser, I took an AI-built ledger prototype and added individual sign-ins, studio workspaces and private storage for project documents.</p>
-            <Link href="/case-studies/catalyser" className="studio-link">Read the Catalyser case study →</Link>
+            <Link href="/portfolio#catalyser" className="studio-link">See the Catalyser example →</Link>
           </div>
           <ul className="rounded-xl border border-[#d7ddd6] bg-white px-6 py-2 sm:px-8 sm:py-3">
             {outcomes.map((outcome) => (
@@ -158,7 +174,7 @@ export default function VibeToViablePage() {
 
 function FitList({ title, items, muted = false }: { title: string; items: string[]; muted?: boolean }) {
   return (
-    <article className="rounded-lg border border-[var(--brand-sage)] bg-white p-6">
+    <ContentCard>
       <div className="flex items-center gap-3">
         <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[var(--primary)]">
           {muted ? <Gauge className="h-6 w-6" strokeWidth={1.9} /> : <ShieldCheck className="h-6 w-6" strokeWidth={1.9} />}
@@ -173,6 +189,6 @@ function FitList({ title, items, muted = false }: { title: string; items: string
           </li>
         ))}
       </ul>
-    </article>
+    </ContentCard>
   );
 }

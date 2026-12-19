@@ -1,6 +1,12 @@
 import { cardUrl } from '../../lib/site-metadata'
-import { pages } from '../../lib/pages'
 import { selectedWork } from '../../lib/products'
+
+const profile = {
+  path: '/profile',
+  title: 'Amit Verma · AI-Native, One-Person Software Engineering Team',
+  description: 'Amit Verma designs, builds, deploys and maintains software independently.',
+  socialTitle: 'Amit Verma · Software engineer',
+}
 
 export const profileDocument = `<!doctype html>
 <html lang="en">
@@ -9,23 +15,23 @@ export const profileDocument = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#638475">
   <title>Amit Verma · AI-Native, One-Person Software Engineering Team | Xaltris</title>
-  <meta name="description" content="${pages.profile.description}">
+  <meta name="description" content="${profile.description}">
   <link rel="canonical" href="https://xaltris.com/profile">
   <meta property="og:site_name" content="Xaltris">
   <meta property="og:image:type" content="image/png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://xaltris.com/profile">
-  <meta property="og:title" content="${pages.profile.title}">
-  <meta property="og:description" content="${pages.profile.description}">
-  <meta property="og:image" content="${cardUrl(pages.profile.path)}">
+  <meta property="og:title" content="${profile.title}">
+  <meta property="og:description" content="${profile.description}">
+  <meta property="og:image" content="${cardUrl(profile.path)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${pages.profile.socialTitle} — Xaltris">
+  <meta property="og:image:alt" content="${profile.socialTitle} — Xaltris">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${pages.profile.title}">
-  <meta name="twitter:description" content="${pages.profile.description}">
-  <meta name="twitter:image" content="${cardUrl(pages.profile.path)}">
-  <meta name="twitter:image:alt" content="${pages.profile.socialTitle} — Xaltris">
+  <meta name="twitter:title" content="${profile.title}">
+  <meta name="twitter:description" content="${profile.description}">
+  <meta name="twitter:image" content="${cardUrl(profile.path)}">
+  <meta name="twitter:image:alt" content="${profile.socialTitle} — Xaltris">
   <link rel="icon" href="/profile-assets/logo.webp" type="image/webp">
   <link rel="preload" href="/profile-assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/profile-assets/profile.css">
@@ -70,7 +76,7 @@ export const profileDocument = `<!doctype html>
     </section>
 
     <section class="work-section wrap" id="work" aria-labelledby="work-title">
-      <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2 id="work-title">Products and <em>platforms.</em></h2></div><p>Four client engagements, followed by a Vibe to Viable project and my independent product, Panoptic.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2 id="work-title">Products and <em>platforms.</em></h2></div><p>Three client engagements, a Vibe to Viable project, an independent product and an MVP.</p></div>
       ${selectedWork.map((product, i) => `<article class="case"><div class="case-number">0${i + 1} <span>${product.kind}</span></div><div class="case-layout"><div><h3>${product.title}</h3><p class="case-promise">${product.context}</p></div><div class="case-body"><p>${product.summary}</p><a class="text-link" href="/case-studies/${product.id}" data-action="${product.id}_case">Read the ${product.title} case study →</a></div></div></article>`).join('')}
       <a class="text-link" href="/portfolio">Full portfolio and enterprise experience →</a>
     </section>

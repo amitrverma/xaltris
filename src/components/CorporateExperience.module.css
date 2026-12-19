@@ -1,0 +1,187 @@
+.flowShell {
+  overflow: hidden;
+  border: 1px solid var(--brand-sage);
+  border-radius: 0.75rem;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--brand-sage);
+}
+
+.product {
+  --phase-delay: 0ms;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1.25rem;
+  background: var(--brand-cream);
+}
+
+.product:nth-child(2) { --phase-delay: 650ms; }
+.product:nth-child(3) { --phase-delay: 1300ms; }
+.product:nth-child(4) { --phase-delay: 1950ms; }
+
+.phase {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.phaseIcon {
+  box-sizing: content-box;
+  flex: none;
+  padding: 0.35rem;
+  border: 1px solid var(--brand-sage);
+  border-radius: 0.4rem;
+  background: white;
+}
+
+.illustration {
+  display: grid;
+  align-items: center;
+  height: clamp(6rem, 11vw, 9.25rem);
+  margin-bottom: 1rem;
+  padding: clamp(0.65rem, 1.45vw, 1.25rem);
+  border-radius: 0.45rem;
+  background: var(--brand-sage);
+  color: var(--brand-ink);
+  overflow: hidden;
+}
+
+.queue, .review { display: grid; gap: 0.4rem; }
+
+.queue > span, .review > span {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.queue > span {
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.25rem;
+  background: white;
+}
+
+.queue i, .review i {
+  display: grid;
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.65rem;
+  font-style: normal;
+}
+
+.queue i { width: 0.48rem; height: 0.48rem; background: currentColor; }
+
+.queue b, .review b, .reports :is(b, i) {
+  display: block;
+  width: 84%;
+  height: 0.24rem;
+  border-radius: 1rem;
+  background: currentColor;
+  opacity: 0.42;
+}
+
+.queue span:nth-child(2) b, .review span:nth-child(2) b { width: 56%; }
+
+.bars {
+  display: flex;
+  height: 100%;
+  align-items: end;
+  gap: 0.4rem;
+  border-bottom: 1px solid currentColor;
+}
+
+.bars span {
+  flex: 1;
+  border-radius: 0.2rem 0.2rem 0 0;
+  background: currentColor;
+  opacity: 0.56;
+  transform-origin: bottom;
+}
+
+.bars span:nth-child(even) { opacity: 0.32; }
+
+.reports {
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.reports span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.35rem;
+  border-radius: 0.25rem;
+  background: white;
+}
+
+.reports b { width: 56%; }
+.reports i { opacity: 0.28; }
+
+.trigger {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 0.25rem;
+}
+
+.plus {
+  box-sizing: content-box;
+  flex: none;
+  padding: 0.2rem;
+  border: 1px solid var(--brand-sage);
+  border-radius: 50%;
+}
+
+details[open] > .trigger .plus { transform: rotate(45deg); }
+
+@media (min-width: 34rem) {
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .product:not(:last-child) .phase::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    margin-left: 0.3rem;
+    background: var(--brand-gold);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flowShell[data-playing] .product { animation: highlight 900ms var(--phase-delay) ease-out; }
+  .flowShell[data-playing] :is(.queue, .review, .reports) { animation: reveal 650ms var(--phase-delay) both; }
+  .flowShell[data-playing] .bars span { animation: rise 650ms var(--phase-delay) both; }
+}
+
+@keyframes highlight {
+  45% { background: white; }
+}
+
+@keyframes reveal {
+  from { opacity: 0.3; transform: translateX(-0.5rem); }
+}
+
+@keyframes rise {
+  from { transform: scaleY(0.15); }
+}

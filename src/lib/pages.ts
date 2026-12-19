@@ -15,12 +15,11 @@ export const pages = {
     description: "Why Amit Verma went from Head of Engineering to founding Xaltris, an AI-native, one-person software engineering team.",
     path: "/about",
     label: "About Amit",
-    socialTitle: "From Head of Engineering to a team of one.",
+    socialTitle: "An engineer, first and foremost.",
   },
   blog: {
     title: 'Amit Verma’s blog on technology, work and science',
-    description:
-      'Essays from Amit Verma on technology, work, organizations, science, history, and the human patterns that connect them.',
+    description: 'Essays from Amit Verma on technology, work, organizations, science, history, and the human patterns that connect them.',
     path: '/blog',
     label: 'Amit’s Notes',
     socialTitle: 'Essays on technology, work and science.',
@@ -43,20 +42,18 @@ export const pages = {
   },
   fractional_cto: {
     title: "Fractional CTO for Growing Engineering Teams",
-    description:
-      "Amit Verma works part-time as a hands-on fractional CTO, writing code alongside your developers, guiding architecture and mentoring engineers.",
+    description: "Amit Verma works part-time as a hands-on fractional CTO, writing code alongside your developers, guiding architecture and mentoring engineers.",
     path: "/fractional-cto",
     label: "Fractional CTO",
     socialTitle: "Build and scale your engineering team.",
-    socialDescription:
-      "I work alongside your developers, writing code, guiding architecture and helping your team ship reliably.",
+    socialDescription: "I work alongside your developers, writing code, guiding architecture and helping your team ship reliably.",
   },
   portfolio: {
-    title: 'Software engineering projects and case studies',
+    title: 'Software engineering portfolio',
     description: 'See how I built a hiring marketplace for Veltrix, a cloud lab tool for SarasAI and a coaching platform for Better Corporate Life.',
     path: '/portfolio',
     label: 'Portfolio',
-    socialTitle: 'Software I’ve built for clients.',
+    socialTitle: 'Software I’ve built.',
   },
   privacy: {
     title: "Privacy Policy",
@@ -77,12 +74,5 @@ export const pages = {
     label: "Vibe to Viable",
     socialTitle: "Your AI-built app works. Now make it dependable.",
     socialDescription: "Find and fix problems before customers depend on your app.",
-  },
-  profile: {
-    path: '/profile',
-    title: 'Amit Verma · AI-Native, One-Person Software Engineering Team',
-    description: 'Amit Verma designs, builds, deploys and maintains software independently.',
-    label: 'Engineer profile',
-    socialTitle: 'Amit Verma · Software engineer',
   },
 } satisfies Record<string, PageMetadataOptions>

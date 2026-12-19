@@ -14,7 +14,7 @@ export const faqs: { question: string; answer: string[]; more?: { href: string; 
       "I can help you define the first release, build it with AI agents and get it into users’ hands. Seeing which parts change most often gives you a clearer idea of who to hire first.",
       "If you already have developers, I can join them part-time as a fractional CTO. I write code alongside them, review designs and help resolve technical decisions.",
     ],
-    more: { href: '/fractional-cto', label: 'Explore the hands-on fractional CTO role' },
+    more: { href: '/#experience', label: 'Working with your developers' },
   },
   {
     question: "Isn't hiring an agency the safer option?",
@@ -47,7 +47,7 @@ export const faqs: { question: string; answer: string[]; more?: { href: string; 
       "AI agents help me implement changes, test them, investigate failures and document the system. Managed services and automation reduce routine operational work. My experience running production systems guides what I check before release and what we monitor afterwards.",
       "For software I build, we can agree on ongoing support or I can help your team take over.",
     ],
-    more: { href: '/vibe-to-viable', label: 'Preparing an AI-built prototype for launch' },
+    more: { href: '/portfolio#catalyser', label: 'See the Catalyser example' },
   },
   {
     question: "What happens when the product starts to grow?",

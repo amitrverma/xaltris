@@ -12,7 +12,6 @@
   flex-direction: column;
   font-size: clamp(.8125rem, 2.2cqw, .97rem);
 }
-.upper { order: -1; }
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -32,7 +31,7 @@
 .upper .capability { background: #fcf5de; border-color: #c09f42; }
 .capability svg { flex: none; width: 5cqw; height: 5cqw; stroke-width: 1.7; }
 .capability h3 { font-size: 1.16em; line-height: 1.18; font-weight: 700; margin-bottom: .22em; }
-.links, .feedback {
+.links {
   display: block;
   width: 100%;
   height: 6.2cqw;
@@ -47,7 +46,7 @@
   position: relative;
   align-items: center;
 }
-.person {
+.agents {
   display: flex;
   align-items: center;
   gap: 2cqw;
@@ -59,18 +58,18 @@
   text-align: left;
   box-shadow: 0 4px 12px #162f2a20;
 }
-.person img {
+.portrait {
   flex-shrink: 0;
-  width: 12cqw;
-  height: 12cqw;
+  width: clamp(2.75rem, 8cqw, 4rem);
+  aspect-ratio: 1;
+  height: auto;
   object-fit: cover;
   object-position: top;
   border: 2px solid var(--brand-gold);
   border-radius: 50%;
 }
-.person h3 { font-size: 1.4em; font-weight: 700; }
-.person strong { color: #f4dc8c; font-size: 1em; }
-.person p { margin-top: .4em; }
+.agents h3 { font-size: 1.4em; font-weight: 700; }
+.agents p, .capability strong + p { margin-top: .4em; }
 .input, .output {
   display: flex;
   align-items: center;
@@ -84,17 +83,10 @@
 .input { padding-right: 5cqw; }
 .output { padding-left: 5cqw; }
 .middle svg { width: 6cqw; height: 6cqw; stroke-width: 1.7; color: var(--brand-green); }
+.agents svg { flex: none; color: #f4dc8c; }
 .middle .arrow { position: absolute; top: 1cqw; width: 5cqw; height: 5cqw; }
 .input .arrow { right: .5cqw; }
 .output .arrow { left: .5cqw; }
-.engine .feedback {
-  position: absolute;
-  right: 0;
-  top: calc(100% + .35em);
-  width: 100%;
-  height: 3.6cqw;
-}
-.feedback path { vector-effect: non-scaling-stroke; stroke-width: 2; }
 .engine figcaption {
   margin-top: 1.25em;
   text-wrap: balance;
@@ -109,14 +101,12 @@
 @container (width < 570px) {
   .capability { flex-direction: column; text-align: center; padding: 2.3cqw; text-wrap: balance; }
   .capability svg { width: 1.55rem; height: 1.55rem; }
-  .person { flex-direction: column; text-align: center; text-wrap: balance; }
-  .person img { width: 3.3rem; height: 3.3rem; }
-  .person h3 { font-size: 1.24em; }
+  .agents { flex-direction: column; text-align: center; text-wrap: balance; }
+  .agents h3 { font-size: 1.24em; }
   .input, .output { padding: 0 .25rem; text-wrap: balance; }
   .output .full { max-width: 8em; }
   .middle .arrow { top: .28rem; width: 5cqw; height: 1.3rem; }
   .input svg:first-child { margin-right: 4cqw; }
   .output svg:first-child { margin-left: 4cqw; }
   .middle svg { width: 1.9rem; height: 1.9rem; }
-  .engine .feedback { height: 6cqw; }
 }

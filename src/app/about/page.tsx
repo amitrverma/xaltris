@@ -1,118 +1,165 @@
-import { pages } from '@/lib/pages'
+import { ArrowDown, ArrowUpRight, Plus } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import JsonLd from '@/components/JsonLd'
 import PageIntro from '@/components/PageIntro'
-import Testimonials from "../../components/Testimonials";
-import Image from "next/image";
-import Link from "next/link";
+import SiteCta from '@/components/SiteCta'
+import { pages } from '@/lib/pages'
+import { AMIT_PERSON_ID, createPageMetadata, ORGANIZATION_ID, SITE_URL } from '@/lib/site-metadata'
 
-import JsonLd from "../../components/JsonLd";
-import SiteCta from "../../components/SiteCta";
-import { AMIT_PERSON_ID, createPageMetadata, ORGANIZATION_ID, SITE_URL } from "../../lib/site-metadata";
+const companyProfileHref = '/profile-assets/xaltris-profile.pdf'
 
-const companyProfileHref = "/profile-assets/xaltris-profile.pdf";
+const credentials = [
+  ['20+ years', 'Building software and leading teams'],
+  ['Former Head of Engineering', 'Enterprise software delivery'],
+  ['NIT Warangal · IIM Calcutta', 'Engineering and business education'],
+]
 
-export const metadata = createPageMetadata(pages.about);
+const chapters = [
+  {
+    label: 'Before Xaltris',
+    title: ['I built software.', 'Then I built teams.'],
+    paragraphs: [
+      'My corporate career took me from business process management at Cordys and iNautix / BNY Mellon to building 16 enterprise software solutions at Capita. As Head of Engineering, I built and led teams that delivered, maintained and evolved those systems as business needs changed.',
+    ],
+    link: { href: '/portfolio#featured-foundation', label: 'See the systems we built' },
+  },
+  {
+    label: 'Back to the craft',
+    title: ['I missed building software.'],
+    paragraphs: [
+      'As my teams grew, I spent more of my time leading engineers and less of it writing software myself. I missed working directly with the people who would use it. I wanted to understand their problems, build something they could try and go back to the code when their feedback showed me what I’d missed.',
+    ],
+  },
+  {
+    label: 'The turning point',
+    title: ['AI changed what one engineer could do.'],
+    paragraphs: [
+      'AI made it possible for me to lead the work and still be the engineer building the product. I could use agents to explore approaches, implement changes and help test them.',
+      'An agent can misunderstand a business rule and write a perfectly good test for the wrong behaviour. I founded Xaltris as an AI-native, one-person software engineering team and built the Engineering Engine to guide the agents’ work and give me evidence to decide what ships.',
+    ],
+    link: { href: '/#engineering-engine', label: 'Explore the Engineering Engine' },
+  },
+]
+
+const support = [
+  {
+    page: pages.fractional_cto,
+    question: 'Already have a development team?',
+    copy: 'I work alongside your developers part-time. I write code and help resolve the technical decisions holding up delivery.',
+  },
+  {
+    page: pages.vibe_to_viable,
+    question: 'Have an AI-built prototype?',
+    copy: 'I check where the app could fail outside the demo, fix the biggest risks and test the changes before people rely on it.',
+  },
+]
+
+export const metadata = createPageMetadata(pages.about)
 
 const personStructuredData = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": AMIT_PERSON_ID,
-  name: "Amit Verma",
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': AMIT_PERSON_ID,
+  name: 'Amit Verma',
   url: `${SITE_URL}/about`,
   image: `${SITE_URL}/amit-verma.png`,
-  jobTitle: "Software Engineer",
-  worksFor: { "@id": ORGANIZATION_ID },
-  sameAs: ["https://www.linkedin.com/in/amitrverma/"],
-};
+  jobTitle: 'Software Engineer',
+  worksFor: { '@id': ORGANIZATION_ID },
+  sameAs: ['https://www.linkedin.com/in/amitrverma/'],
+}
 
 export default function About() {
   return (
     <main className="studio-about bg-white text-foreground">
       <JsonLd data={personStructuredData} />
       <PageIntro id="amit-verma" eyebrow="Amit Verma · Founder, Xaltris">
-        <div className="grid gap-8 md:grid-cols-[1.5fr_1fr] md:gap-12">
+        <div className="grid items-center gap-6 md:grid-cols-[1.6fr_0.8fr] md:gap-10 lg:gap-16">
           <div>
-            <h1 className="font-display font-bold">From Head of Engineering to a team of one.</h1>
-            <div className="mt-7 flex flex-wrap gap-6 font-semibold underline underline-offset-8">
-              <a href={personStructuredData.sameAs[0]}>LinkedIn ↗</a>
-              <a href={companyProfileHref} download>Company profile (PDF) ↓</a>
-            </div>
+            <h1 className="font-display font-bold">
+              An engineer, <span className="block">first and foremost.</span>
+            </h1>
+            <p className="type-lead mt-5 max-w-[55ch]">I’ve spent more than two decades building software, leading engineering teams and understanding how businesses work. Today, I bring that experience directly to the software I build.</p>
+            <a className="studio-link" href="#story">
+              The story behind Xaltris <ArrowDown className="ml-1 inline-block size-4" aria-hidden="true" />
+            </a>
           </div>
-          <div className="relative">
-            <Image className="mx-auto w-full max-w-[18rem] rounded-t-full md:absolute md:inset-x-0 md:h-full md:w-auto md:max-w-full md:object-cover md:object-top" src="/profile-assets/amit-verma.webp" alt="Amit Verma" width={640} height={800} priority />
-          </div>
+          <figure className="order-first w-36 md:order-last md:mx-auto md:w-full md:max-w-[15.5rem]">
+            <Image className="h-auto w-full rounded-t-full rounded-b-sm" src="/profile-assets/amit-verma.webp"
+              alt="Portrait of Amit Verma" width={640} height={800} sizes="(min-width: 768px) 248px, 144px" priority />
+            <figcaption className="type-small mt-2 hidden text-center text-[var(--brand-muted)] md:block">Amit Verma</figcaption>
+          </figure>
         </div>
-        <dl className="studio-wrap mt-10 grid gap-5 border-t border-[var(--brand-sage)] pt-8 md:mt-14 md:grid-cols-3">
-          {[
-            ['20+ years in the trenches', 'Building systems used by thousands'],
-            ['Former Head of Engineering', 'Leading teams and shipping software'],
-            ['NIT Warangal · IIM Calcutta', 'Engineering and business education'],
-          ].map(([title, detail]) => (
+
+        <dl className="mt-9 grid gap-4 border-t border-[var(--brand-sage)] pt-6 md:grid-cols-3 md:gap-6 lg:mt-12">
+          {credentials.map(([title, detail]) => (
             <div key={title} className="border-l-2 border-[var(--brand-gold)] pl-4">
               <dt className="font-display text-xl font-bold">{title}</dt>
-              <dd className="mt-1 text-sm text-foreground">{detail}</dd>
+              <dd className="type-small mt-1 text-[var(--brand-muted)]">{detail}</dd>
             </div>
           ))}
         </dl>
+        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold underline underline-offset-4">
+          <a href={personStructuredData.sameAs[0]}>LinkedIn <ArrowUpRight className="inline-block size-3.5" aria-hidden="true" /></a>
+          <a href={companyProfileHref} download>Company profile (PDF) <ArrowDown className="inline-block size-3.5" aria-hidden="true" /></a>
+        </div>
       </PageIntro>
-      <section className="studio-section bg-[var(--brand-cream)]">
-        <div className="studio-wrap studio-split">
-          <div>
-            <p className="studio-label">Before Xaltris</p>
-            <h2 className="type-section-title">I built software. Then I built teams.</h2>
-          </div>
-          <div className="type-body-lg">
-            <p>At Cordys, iNautix / BNY Mellon and Capita, I helped build internal software that thousands of people used every day. We replaced spreadsheets with systems that tracked cases across departments and automatically selected completed cases for quality reviews.</p>
-            <p className="mt-4">As Head of Engineering, I built and led the teams responsible for keeping those systems running and adapting them as the business changed.</p>
-            <Link className="studio-link" href="/portfolio#featured-foundation">See the systems we built →</Link>
-          </div>
-        </div>
-      </section>
 
-      <section className="studio-section">
-        <div className="mx-auto max-w-3xl">
-          <p className="studio-label">The builder in me</p>
-          <h2 className="type-section-title">I missed building software.</h2>
-          <div className="type-body-lg mt-5 space-y-4">
-            <p>As my teams grew, I spent more of my time leading engineers and less of it writing software myself.</p>
-            <p>What I missed most was sitting down with the person who would use the software, understanding how they worked and building something they could try. Watching them use it often showed me what I’d missed. Then I’d go back to the code.</p>
-          </div>
-          <Link className="studio-link" href="/blog/full-cycle-engineer">Read my essay on full-cycle engineering →</Link>
-        </div>
-      </section>
-
-      <section className="studio-section bg-[var(--brand-cream)]">
-        <div className="studio-wrap studio-split">
-          <div>
-            <p className="studio-label">The turning point</p>
-            <h2 className="type-section-title">Then AI changed what one engineer could do.</h2>
-          </div>
-          <div className="type-body-lg space-y-4">
-            <p>I could direct AI agents to explore designs, write code and look for flaws. I could lead the work and still be the engineer building the product.</p>
-            <p>There was a catch. An agent that misunderstands a business rule can write a perfectly good test for the wrong behaviour.</p>
-            <p>That’s where my years in engineering leadership came in. I knew which questions to ask, where a release could go wrong and what evidence I needed before I’d put my name to it.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="studio-section bg-white">
+      <section id="story" aria-labelledby="story-title" className="studio-section scroll-mt-20 bg-[var(--brand-cream)]">
         <div className="studio-wrap">
-          <p className="type-kicker mb-4 text-[var(--primary)]">Founding Xaltris</p>
-          <h2 className="type-section-title">The biggest bet of my career.</h2>
-          <div className="type-body-lg mt-6 max-w-3xl space-y-4">
-            <p>I left corporate leadership to build a company around a conviction that one experienced engineer, directing AI agents, could take a product from idea to production and keep it running.</p>
-            <p>I turned two decades of engineering practice into the Xaltris Engineering Engine. Its standards guide the agents as they work. Its tools test each change against the rules of your business. I review the results and decide what ships.</p>
-          </div>
-          <p className="mt-7 text-balance font-display text-2xl font-bold text-[var(--primary)] md:text-3xl">That’s Xaltris. An AI-native, one-person software engineering team.</p>
-          <Link className="mt-6 inline-block font-semibold underline decoration-[var(--brand-gold)] underline-offset-8 hover:text-[var(--primary)]" href="/#engineering-engine">Explore the Engineering Engine →</Link>
+          <h2 className="type-section-title" id="story-title">Why I built Xaltris.</h2>
+          <ol role="list" className="mt-8 space-y-6 lg:mt-10">
+            {chapters.map(({ label, title, paragraphs, link }) => (
+              <li key={label} className="group relative pl-7 before:absolute before:-bottom-[2.125rem] before:left-[5px] before:top-2.5 before:w-px before:bg-[var(--brand-sage)] last:before:hidden lg:pl-10">
+                <span aria-hidden="true" className="absolute left-0 top-1 size-3 rounded-full border border-[var(--brand-green)] bg-[var(--brand-cream)]" />
+                <div className="grid gap-3 border-b border-[var(--brand-sage)] pb-6 group-last:border-b-0 group-last:pb-0 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+                  <div>
+                    <p className="type-meta mb-2 text-[var(--primary)]">{label}</p>
+                    <h3 className="type-subsection-title font-display">
+                      {title.map(line => <span key={line} className="block">{line}</span>)}
+                    </h3>
+                  </div>
+                  <div className="type-body max-w-[65ch] space-y-3">
+                    {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                    {link && <Link className="studio-link" href={link.href}>{link.label} <ArrowUpRight className="inline-block size-4" aria-hidden="true" /></Link>}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <Testimonials audience="colleagues" />
-      <SiteCta
-        eyebrow="Working with me"
-        title="You work with the engineer who builds it."
-        copy="You work directly with me from the first conversation through release. For software I build, we can agree on ongoing support after launch."
-      />
+      <section id="working" aria-labelledby="support-title" className="studio-section scroll-mt-20 border-t border-[var(--brand-sage)] bg-[var(--brand-cream)]">
+        <div className="studio-wrap grid items-start gap-7 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <h2 id="support-title" className="type-section-title">You work with the engineer who builds it.</h2>
+            <div className="type-body mt-5 max-w-[58ch] space-y-4">
+              <p>When you work with Xaltris, you work with me directly. I get to know your business, make the engineering decisions, write the software and take responsibility for getting it into production.</p>
+              <p>For software I build, we can also agree on ongoing support or a documented handover to your team.</p>
+            </div>
+          </div>
+          <div className="border-t border-[var(--brand-sage)]">
+            {support.map(({ page, question, copy }) => (
+              <details key={page.path} className="group border-b border-[var(--brand-sage)]">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-sm py-4">
+                  <span>
+                    <span className="block text-lg font-bold">{page.label}</span>
+                    <span className="type-small mt-1 block text-[var(--brand-muted)]">{question}</span>
+                  </span>
+                  <Plus aria-hidden="true" className="size-7 shrink-0 rounded-full border border-[var(--brand-sage)] p-1 text-[var(--primary)] group-open:rotate-45" />
+                </summary>
+                <div className="type-body max-w-[58ch] pb-5">
+                  <p>{copy}</p>
+                  <Link href={page.path} className="studio-link">Explore {page.label} <ArrowUpRight className="inline-block size-4" aria-hidden="true" /></Link>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <SiteCta compact eyebrow="" title="Let’s talk about what you need to build." copy="" />
     </main>
   )
 }

@@ -10,9 +10,9 @@ function Artwork({ name }: { name: 'office' | 'agency' | 'brief' | 'profile' | '
   )
 }
 
-export default function HiringWorkflow() {
+export default function HiringWorkflow({ labelledBy = 'workflow-title', compact }: { labelledBy?: string; compact?: boolean }) {
   return (
-    <figure aria-labelledby="workflow-title">
+    <figure aria-labelledby={labelledBy} className={compact ? `${styles.figure} ${styles.compact}` : styles.figure}>
       <p className="sr-only">
         A verified employer submits a hiring brief. Once approved, the role is visible to eligible
         recruitment agencies. A verified agency can express interest. When the partnership is accepted,

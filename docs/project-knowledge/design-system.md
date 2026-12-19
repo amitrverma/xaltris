@@ -19,6 +19,22 @@ Apply these constraints when composing the section. The shared component should 
 
 Preserve useful design decisions pending explicit changes. Keep the founder portrait credible, contact form beside the headline on desktop and stacked on mobile, and testimonials readable one at a time with accessible looping controls and attribution.
 
-Illustrate relationships. Under [D11](decisions.md), the homepage puzzle and Engine are static, with all labels visible and no playback controls. Preserve legible connectors in the Engine, keyboard access and readable labels. Test narrow screens and zoom. Promote genuine product evidence only with permission.
+Illustrate relationships. The Why Xaltris relationship illustration and the Engine are static. Keep the surrounding benefit copy and all Engine labels visible. Preserve legible connectors in the Engine, keyboard access and readable labels. Test narrow screens and zoom. Promote genuine product evidence only with permission. See [D11](decisions.md) and [D29](decisions.md#d29--why-xaltris-presentation-19-december-2026).
 
 Review desktop and mobile independently. Measure whether the first screen identifies the work and the engineer, how soon a visitor can recognise their need, and whether competing headlines or duplicated actions obscure the next step.
+
+## Carousel controls
+
+Use the testimonial carousel as the site reference for equivalent card carousels. Place Previous on the left and Next on the right, both vertically centred on the card, at every breakpoint. Omit visible position counters such as “1 of 6”. Use the shared [CarouselControls](../../src/components/CarouselControls.tsx) and keep keyboard focus visible. Announce the active item accessibly when needed.
+
+The [site layout check](verification.md#site-layout) checks the rendered arrow placement and flags a visible count. A number above the card or a toolbar of arrows along the top fails the rule.
+
+## Presenting evidence
+
+Use [Fractional CTO](../../src/app/fractional-cto/page.tsx) as the reference for pages that explain work or show evidence. Separate the outcome, the example and the supporting detail so visitors can scan the page before reading closely. Use titled cards for distinct examples or meaningful groups of related examples. Use a sequence when the order of the work matters. Reuse the same card treatment for equivalent content and let the page purpose determine its reading order.
+
+For shared informational cards, use the section colour as the card fill, with a thin sage outline and rounded corners. Keep the surface flat. The Vibe to Viable steps on white illustrate the accepted level of contrast. Apply the same principle on cream through [ContentCard](../../src/components/ContentCard.tsx).
+
+On Portfolio, give each summary a distinct outcome, and use individually titled cards for the Capita products and other enterprise solutions. The Portfolio introduction remains headline-only. A single prose column with empty space beside it or a long undifferentiated list of multiple products fails this comparison even if typography, palette and overflow checks pass.
+
+Before a significant layout change, identify the closest reference and what the candidate should share with it. Review the rendered pages side by side at desktop and phone widths. Document deliberate differences. When a refinement changes the shared pattern, record the decision and update the component and project checks together.

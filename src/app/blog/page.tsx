@@ -22,7 +22,7 @@ export const metadata = createPageMetadata(pages.blog)
 
 export default function Blog() {
   const postsDir = path.join(process.cwd(), 'src/content/blog')
-  const files = fs.readdirSync(postsDir)
+  const files = fs.readdirSync(postsDir).filter(file => file.endsWith('.mdx'))
 
   const posts: BlogPost[] = files.map((filename) => {
     const fileContent = fs.readFileSync(path.join(postsDir, filename), 'utf-8')

@@ -1,4 +1,4 @@
-"""Check the local rendered homepage against D11. Requires Python Playwright and Chromium."""
+"""Check the local rendered homepage against the approved design and destinations."""
 
 import argparse
 from urllib.parse import urlsplit
@@ -68,7 +68,7 @@ AUDIT = r"""() => {
     const copy = experience.innerText.replace(/\s+/g,' ')
     if (!/20\+ years/i.test(copy) || !/selected work/i.test(copy) || !/fractional CTO/i.test(copy))
       errors.push('incomplete-close')
-    for (const href of ['/portfolio','/contact']) {
+    for (const href of ['/portfolio','/fractional-cto']) {
       if (!visible(experience.querySelector('a[href="'+href+'"]'))) errors.push('closing-link:' + href)
     }
   }
@@ -93,7 +93,7 @@ def challenge(page):
           <h2>Engineering Engine</h2><svg><circle r="10"/></svg></section>
         <section id="experience"><p class="studio-label">Experience</p><h2>An engineer first.</h2>
           <p>20+ years of experience</p><a href="/portfolio">Selected work</a>
-          <p>Hands-on fractional CTO</p><a href="/contact">Contact</a></section>
+          <p>Hands-on fractional CTO</p><a href="/fractional-cto">Explore the fractional CTO role</a></section>
         <section id="faq"><p class="studio-label">Frequently asked questions</p>
           <h2>Working with one engineer.</h2><details><summary>Question</summary>Answer</details></section>
       </main>
@@ -112,6 +112,7 @@ def challenge(page):
         'oi-regression': '''document.querySelector('#how-i-work h3 + p').textContent = "I decide what’s worth building."''',
         'booking-story': "why.append('Booking failed after payment.')",
         'missing-close': "document.querySelector('#experience').remove()",
+        'closing-link:/fractional-cto': """document.querySelector('#experience a[href="/fractional-cto"]').href = '/contact'""",
         'missing-faq': "document.querySelector('#faq').remove()",
         'faq-order': "engine.before(document.querySelector('#experience'))",
         'motion:why-xaltris': "why.querySelector('svg').animate([{opacity:1},{opacity:.5}], 10000)",

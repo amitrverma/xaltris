@@ -28,7 +28,6 @@ export default function Footer() {
         <div className="flex flex-col gap-4 pt-7 text-white sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} Xaltris Technologies.</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <Link href="/profile" className="hover:text-white">Company profile</Link>
             <Link href="/privacy" className="hover:text-white">Privacy</Link>
             <Link href="/terms" className="hover:text-white">Terms</Link>
             <a href="mailto:hello@xaltris.com" className="hover:text-white">Email</a>
