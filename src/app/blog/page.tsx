@@ -1,47 +1,20 @@
 import { pages } from '@/lib/pages'
 import PageIntro from '@/components/PageIntro'
-import fs from 'fs'
-import path from 'path'
-import matter from 'gray-matter'
+import { formatBlogDate, listBlogPosts } from '@/lib/blog'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import SiteCta from '../../components/SiteCta'
 import { createPageMetadata } from '../../lib/site-metadata'
 
-type PostMeta = {
-  title?: string
-  description?: string
-  date?: string
-}
-
-type BlogPost = {
-  slug: string
-} & PostMeta
-
 export const metadata = createPageMetadata(pages.blog)
 
 export default function Blog() {
-  const postsDir = path.join(process.cwd(), 'src/content/blog')
-  const files = fs.readdirSync(postsDir).filter(file => file.endsWith('.mdx'))
-
-  const posts: BlogPost[] = files.map((filename) => {
-    const fileContent = fs.readFileSync(path.join(postsDir, filename), 'utf-8')
-    const { data } = matter(fileContent)
-    const slug = filename.replace('.mdx', '')
-    return { slug, ...data } as BlogPost
-  })
-
-  // Sort by date descending
-  posts.sort((a, b) => {
-    const dateA = a.date ? new Date(a.date).getTime() : 0
-    const dateB = b.date ? new Date(b.date).getTime() : 0
-    return dateB - dateA
-  })
+  const [latest, ...archive] = listBlogPosts()
 
   return (
-    <main className="min-h-screen bg-[var(--surface-tint)] text-foreground">
+    <main className="min-h-screen bg-white text-foreground">
       <PageIntro eyebrow="Blog">
-        <div className="grid gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
+        <div className="grid gap-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
           <div>
             <h1 className="font-display font-bold max-w-4xl text-foreground">Amit’s Notes.</h1>
           </div>
@@ -51,31 +24,53 @@ export default function Blog() {
         </div>
       </PageIntro>
 
-      <section className="px-6 py-12 sm:py-20">
+      <section className="studio-section bg-white">
         <div className="mx-auto max-w-5xl">
-          <ul className="grid gap-5">
-          {posts.map((post) => (
-            <li
-              key={post.slug}
-              className="group rounded-xl border border-[var(--surface-divider)] bg-white p-6 shadow-[0_18px_45px_-38px_rgba(22,47,42,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--brand-coral)]/35 sm:p-8"
-            >
-              <Link href={`/blog/${post.slug}`} className="grid gap-5 sm:grid-cols-[1fr_auto] sm:items-center">
-                <span>
-                  {post.date && (
-                    <span className="type-meta text-[var(--primary)]">
-                      {new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
-                    </span>
+          {latest && (
+            <article id="latest-note" className="border-y border-[var(--surface-divider)] bg-[var(--surface-tint)]">
+              <Link href={`/blog/${latest.slug}`} aria-labelledby="latest-note-title"
+                className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2 px-5 py-5 sm:px-9 sm:py-8">
+                <div className="col-span-2 mb-1 flex flex-wrap items-start gap-x-4 gap-y-1">
+                  <p className="type-kicker text-[var(--primary)]">Latest essay</p>
+                  {latest.data.date && (
+                    <time dateTime={latest.data.date} className="text-xs leading-[1.35] text-[var(--brand-muted)]">
+                      {formatBlogDate(latest.data.date)}
+                    </time>
                   )}
-                  <span className="type-card-title mt-3 block text-foreground transition-colors group-hover:text-[var(--primary)]">{post.title ?? post.slug}</span>
-                  <span className="type-body mt-3 block max-w-3xl text-[var(--brand-muted)]">{post.description ?? 'No description provided for this post yet.'}</span>
-                </span>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--surface-divider)] text-[var(--primary)] transition group-hover:border-[var(--brand-coral)]/40 group-hover:bg-[var(--surface-tint)]">
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                </span>
+                </div>
+                <h2 id="latest-note-title" className="font-display text-[clamp(1.8rem,4vw,3rem)] leading-[1.1] font-bold text-balance group-hover:text-[var(--primary)]">
+                  {latest.data.title ?? latest.slug}
+                </h2>
+                <ArrowRight aria-hidden="true" className="mt-1 size-5 text-[var(--primary)]" />
+                {latest.data.description && <p className="type-body col-span-2 max-w-2xl text-[var(--brand-muted)]">{latest.data.description}</p>}
               </Link>
-            </li>
-          ))}
-          </ul>
+            </article>
+          )}
+
+          {archive.length > 0 && (
+            <div className="mt-9 sm:mt-12">
+              <h2 id="earlier-notes-title" className="mb-4 font-display text-2xl font-bold sm:text-3xl">Earlier notes</h2>
+              <ul id="note-archive" aria-labelledby="earlier-notes-title" className="divide-y divide-[var(--surface-divider)] border-y border-[var(--surface-divider)]">
+                {archive.map(({ slug, data }) => (
+                  <li key={slug}>
+                    <Link href={`/blog/${slug}`} aria-labelledby={`note-title-${slug}`}
+                      className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1.5 px-1 py-5 transition-colors hover:bg-[var(--surface-paper)] md:grid-cols-[7.5rem_minmax(0,1fr)_auto] md:gap-x-6">
+                      {data.date && (
+                        <time dateTime={data.date} className="row-start-1 text-sm text-[var(--brand-muted)] md:mt-1.5">
+                          {formatBlogDate(data.date)}
+                        </time>
+                      )}
+                      <div className="col-start-1 row-start-2 md:col-start-2 md:row-start-1">
+                        <h3 id={`note-title-${slug}`} className="type-card-title text-pretty group-hover:text-[var(--primary)]">{data.title ?? slug}</h3>
+                        {data.description && <p className="type-body mt-1.5 max-w-3xl text-[var(--brand-muted)]">{data.description}</p>}
+                      </div>
+                      <ArrowRight aria-hidden="true" className="col-start-2 row-start-2 mt-1.5 size-4 text-[var(--primary)] md:col-start-3 md:row-start-1" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 

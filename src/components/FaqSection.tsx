@@ -1,3 +1,4 @@
+import { Minus, Plus } from 'lucide-react'
 import Link from 'next/link'
 import { faqs } from '../content/faqs'
 import JsonLd from './JsonLd'
@@ -19,17 +20,15 @@ export default function FaqSection() {
   return (
     <>
       <JsonLd data={faqStructuredData} />
-      <div className="grid gap-2 md:gap-4">
-        {faqs.map((faq, index) => (
-          <details key={faq.question} className="group rounded-lg border border-[var(--surface-divider)] bg-white px-3 py-3 md:px-6 md:py-5 open:border-[var(--brand-coral)]/40">
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-2 md:gap-5 rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-4">
-              <span className="flex items-start gap-3 md:gap-4">
-                <span aria-hidden="true" className="mt-0.5 hidden md:inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-[var(--surface-tint)] text-sm font-bold text-[var(--primary)]">{String(index + 1).padStart(2, '0')}</span>
-                <span className="text-base font-semibold leading-6 md:text-xl md:font-normal md:leading-7 text-foreground">{faq.question}</span>
-              </span>
-              <span className="mt-1 text-2xl font-light leading-none text-[var(--brand-coral)] group-open:rotate-45" aria-hidden="true">+</span>
+      <div className="divide-y divide-[var(--surface-divider)] border-y border-[var(--surface-divider)]">
+        {faqs.map((faq) => (
+          <details key={faq.question} className="group">
+            <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 py-4 text-left text-base leading-6 font-semibold text-foreground md:py-5 md:text-lg md:leading-7">
+              <span>{faq.question}</span>
+              <Plus className="mt-0.5 size-5 shrink-0 text-[var(--primary)] group-open:hidden" aria-hidden="true" />
+              <Minus className="mt-0.5 hidden size-5 shrink-0 text-[var(--primary)] group-open:block" aria-hidden="true" />
             </summary>
-            <div className="max-w-[80ch] space-y-4 md:pl-12 pr-2 pt-5 text-base leading-7 text-[var(--brand-muted)] sm:pr-8">
+            <div className="max-w-[68ch] space-y-4 pr-5 pb-5 text-base leading-7 text-[var(--brand-muted)] md:pb-6">
               {faq.answer.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               {faq.more && <Link className="studio-link" href={faq.more.href}>{faq.more.label} →</Link>}
             </div>

@@ -137,6 +137,16 @@ About · Portfolio · Blog · Contact
 
 ## Decision history
 
+- 19 December 2026 · [D41](decisions.md#d41--combined-oai-homepage-section-19-december-2026) combines the OI and AI explanations and Engineering Engine into O+AI. Amit corrected the desktop layout so the heading and prose are in the left column and the OI and AI explanations are in the right column, directly above the diagram. On phones, the explanations follow the diagram. The original fragment links continue to land on the combined section.
+
+- 19 December 2026 · [D40](decisions.md#d40--why-xaltris-illustration-and-benefit-accents-19-december-2026) gives the collaboration illustration a stronger focal point, adds icons to the five benefit rows, and highlights production readiness with light gold. The section stays white and the benefit wording and order follow D29.
+
+- 19 December 2026 · [D39](decisions.md#d39--split-homepage-faq-with-ruled-rows-19-december-2026) places the FAQ heading beside a ruled accordion on desktop and above it on phones. Answers open under the question text. The ten questions, answers and their order remain as approved.
+
+- 19 December 2026 · [D38](decisions.md#d38--alternating-home-and-contact-section-colours-19-december-2026) alternates white and light gold after the pale gold hero. Why Xaltris, the Engineering Engine and the FAQ use white. OI + AI and Experience & selected work use light gold. The section order, copy, diagrams and actions stay as recorded above.
+
+- 19 December 2026 · [D37](decisions.md#d37--consistent-primary-action-colours-19-december-2026) applies the shared primary button colours to the hero contact link and the site footer. The hero wording, layout and destination remain as recorded above.
+
 - 19 December 2026 · [D30](decisions.md#d30--homepage-soft-gold-wash-19-december-2026) adopts Soft Gold Wash with centrally defined colours for the hero, Why Xaltris, Engine and FAQ. This changes the palette without changing the homepage copy or layout.
 
 - 19 December 2026 · [D29](decisions.md#d29--why-xaltris-presentation-19-december-2026) replaces the Why Xaltris puzzle with a collaboration illustration and ruled benefit rows. All existing copy and the client-work link stay in place.

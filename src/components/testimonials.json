@@ -63,6 +63,15 @@
       "linkedin_url": "https://in.linkedin.com/in/sudhanshuaggarwal",
       "testimonial": "Amit helped us translate our business vision for Veltrix into a working technology platform. As our requirements evolved, he brought both engineering expertise and a practical understanding of our business needs. He took ownership of the development journey and subsequently helped transition the platform to our internal engineering team.",
       "audience": "clients"
+    },
+    {
+      "id": "sasanka-panda",
+      "name": "Sasanka Panda",
+      "organisation": "Saras AI",
+      "designation": "Client",
+      "linkedin_url": "https://www.linkedin.com/in/sasankapanda/",
+      "testimonial": "I have worked with Amit in two very different settings — first at Capita, where he led engineering teams, and more recently at Saras AI, where he supported us in building our cloud labs platform. What has remained consistent is his engineering judgement, ability to navigate complexity and ownership of outcomes. He is equally comfortable shaping a technology solution and rolling up his sleeves to build it.",
+      "audience": "clients"
     }
   ]
 }

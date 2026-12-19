@@ -1,8 +1,8 @@
+import PageIntro from '@/components/PageIntro'
 import ShareLink from '@/components/ShareLink'
-import { blogSlugs } from '@/lib/blog-social-image'
-import fs from 'fs'
-import path from 'path'
-import matter from 'gray-matter'
+import { relatedBlogPosts } from '@/content/related-blog-posts'
+import { blogSlugs, formatBlogDate, readBlogPost, type BlogPostData } from '@/lib/blog'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -22,37 +22,17 @@ export function generateStaticParams() {
   return blogSlugs().map(slug => ({ slug }))
 }
 
-type PostData = {
-  title?: string
-  description?: string
-  date?: string
-  updated?: string
-  author?: string
-  layout?: string
-}
-
-function formatPostDate(date: string) {
-  const parsedDate = new Date(date)
-
-  if (Number.isNaN(parsedDate.getTime())) {
-    return date
-  }
-
-  return new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(parsedDate)
-}
-
-function BlogPostHeader({ data, title }: { data: PostData; title: string }) {
+function BlogPostHeader({ data, title }: { data: BlogPostData; title: string }) {
   const author = data.author ?? DEFAULT_AUTHOR
   const wasUpdated = Boolean(data.updated && data.updated !== data.date)
 
   return (
-    <header className="blog-essay-header">
-      <h1>{title}</h1>
+    <PageIntro variant="article" eyebrow={
+      <Link href="/blog" className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">
+        <ArrowLeft className="size-4" aria-hidden="true" /> All notes
+      </Link>
+    }>
+      <h1 id="essay-title" className="max-w-[25ch] font-display font-bold text-balance">{title}</h1>
       <p className="blog-essay-meta">
         By{' '}
         <Link
@@ -64,18 +44,18 @@ function BlogPostHeader({ data, title }: { data: PostData; title: string }) {
         {data.date && (
           <>
             <span aria-hidden="true"> · </span>
-            <time dateTime={data.date}>{formatPostDate(data.date)}</time>
+            <time dateTime={data.date}>{formatBlogDate(data.date)}</time>
           </>
         )}
         {wasUpdated && data.updated && (
           <>
             <span aria-hidden="true"> · </span>
             Updated{' '}
-            <time dateTime={data.updated}>{formatPostDate(data.updated)}</time>
+            <time dateTime={data.updated}>{formatBlogDate(data.updated)}</time>
           </>
         )}
       </p>
-    </header>
+    </PageIntro>
   )
 }
 
@@ -85,10 +65,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const filePath = path.join(process.cwd(), 'src/content/blog', `${slug}.mdx`)
-  const source = fs.readFileSync(filePath, 'utf-8')
-  const { data: rawData } = matter(source)
-  const data = rawData as PostData
+  const { data } = readBlogPost(slug)
   const title = data.title ?? slug
   const description = data.description ?? 'Read this blog post on xaltris.com'
   const author = data.author ?? DEFAULT_AUTHOR
@@ -140,13 +117,38 @@ export async function generateMetadata({
   }
 }
 
-function AuthorNote({ url, title }: { url: string; title: string }) {
+function ReadingEnd({ url, title, related }: {
+  url: string
+  title: string
+  related?: { slug: string; data: BlogPostData }
+}) {
   return (
-    <aside className="mx-auto max-w-3xl border-t border-[var(--brand-gold)] px-6 py-10 font-sans text-base text-foreground">
-      <ShareLink url={url} title={title} />
-      <p>I’m Amit Verma. I run Xaltris, an AI-native, one-person software engineering team.</p>
-      <Link href="/about" className="studio-link mr-6">My story →</Link>
-      <Link href="/#engineering-engine" className="studio-link">How I work →</Link>
+    <aside aria-labelledby="keep-reading-title" className="border-t border-[var(--surface-divider)] bg-[var(--surface-tint)] px-6 py-9 sm:py-12">
+      <div className="mx-auto max-w-[45rem]">
+        <h2 id="keep-reading-title" className="font-display text-2xl font-bold sm:text-3xl">Keep reading</h2>
+        {related && (
+          <Link href={`/blog/${related.slug}`} aria-labelledby="related-note-title"
+            className="group mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 border-y border-[var(--surface-divider)] py-4">
+            <div>
+              <h3 id="related-note-title" className="type-card-title group-hover:text-[var(--primary)]">{related.data.title ?? related.slug}</h3>
+              {related.data.description && <p className="type-body mt-1.5 text-[var(--brand-muted)]">{related.data.description}</p>}
+            </div>
+            <ArrowRight aria-hidden="true" className="mt-1 size-5 text-[var(--primary)]" />
+          </Link>
+        )}
+        <Link href="/blog" className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--primary)] underline-offset-4 hover:underline">
+          <ArrowLeft className="size-4" aria-hidden="true" /> All notes
+        </Link>
+
+        <div className="mt-4 border-t border-[var(--surface-divider)] pt-5">
+          <p className="type-body">I’m Amit Verma. I run Xaltris, an AI-native, one-person software engineering team.</p>
+          <div className="mb-2 flex flex-wrap gap-x-6">
+            <Link href="/about" className="studio-link">My story →</Link>
+            <Link href="/#engineering-engine" className="studio-link">How I work →</Link>
+          </div>
+          <ShareLink url={url} title={title} />
+        </div>
+      </div>
     </aside>
   )
 }
@@ -157,10 +159,7 @@ export default async function BlogPost({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const filePath = path.join(process.cwd(), 'src/content/blog', `${slug}.mdx`)
-  const source = fs.readFileSync(filePath, 'utf-8')
-  const { content, data: rawData } = matter(source)
-  const data = rawData as PostData
+  const { content, data } = readBlogPost(slug)
   const title = data.title ?? slug
   const articleContent = content.replace(/^\s*#\s+.*(?:\r?\n|$)+/, '')
   const description = data.description ?? 'Read this blog post on xaltris.com'
@@ -197,36 +196,25 @@ export default async function BlogPost({
     ...(modifiedDate ? { dateModified: modifiedDate } : {}),
   }
 
-  // The editorial essay treatment is the default for new posts. Older posts
-  // can retain the original presentation with `layout: "standard"`.
-  if (data.layout !== 'standard') {
-    return (
-      <>
-        <JsonLd data={articleStructuredData} />
-        <main className="fermat-post min-h-screen bg-[var(--surface-tint)] text-foreground">
-          <article className="blog-essay fermat-article">
-            <BlogPostHeader data={data} title={title} />
-            <div className="fermat-article-content">
-              <MDXRemote source={articleContent} />
-            </div>
-          </article>
-        <AuthorNote url={postUrl} title={title} />
-        </main>
-      </>
-    )
-  }
+  const isEssay = data.layout !== 'standard'
+  const relatedSlug = relatedBlogPosts[slug]
+  const related = relatedSlug && relatedSlug !== slug && blogSlugs().includes(relatedSlug)
+    ? readBlogPost(relatedSlug)
+    : undefined
 
   return (
     <>
       <JsonLd data={articleStructuredData} />
-      <main className="min-h-screen bg-[var(--surface-tint)] text-foreground transition-colors duration-300">
-        <article className="blog-essay">
+      <main className={`min-h-screen bg-white text-foreground${isEssay ? ' fermat-post' : ''}`}>
+        <article aria-labelledby="essay-title">
           <BlogPostHeader data={data} title={title} />
-          <div className="blog-essay-content">
-            <MDXRemote source={articleContent} />
+          <div id="essay-body" className={`${isEssay ? 'fermat-article' : 'blog-essay'} bg-white`}>
+            <div className={isEssay ? 'fermat-article-content' : 'blog-essay-content'}>
+              <MDXRemote source={articleContent} />
+            </div>
           </div>
         </article>
-        <AuthorNote url={postUrl} title={title} />
+        <ReadingEnd url={postUrl} title={title} related={related} />
       </main>
     </>
   )

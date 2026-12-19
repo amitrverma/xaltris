@@ -53,6 +53,19 @@ summary::-webkit-details-marker {
 header.site-header { background: var(--brand-header); }
 header.site-header nav, footer.site-footer { background: var(--brand-green); }
 
+.primary-cta {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.primary-cta:where(:hover:not(:disabled)) {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.site-footer .primary-cta { border-color: var(--surface-divider); }
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -188,34 +201,11 @@ body {
 }
 
 .blog-essay, .fermat-article {
-  overflow-wrap: anywhere;
-}
-
-.blog-essay {
   max-width: 48rem;
   margin: 0 auto;
-  padding: 2.5rem 1.5rem 7rem;
+  padding: clamp(1.5rem, 4vw, 3rem) 1.5rem clamp(2rem, 5vw, 4rem);
   color: var(--foreground);
-}
-
-.blog-essay-back {
-  display: inline-flex;
-  margin-bottom: 3rem;
-  color: var(--primary);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 180ms ease;
-}
-
-.blog-essay-back:hover {
-  color: #a74648;
-}
-
-.blog-essay-header {
-  margin-bottom: 3.5rem;
-  padding-bottom: 2.25rem;
-  border-bottom: 1px solid rgba(204, 89, 90, 0.28);
+  overflow-wrap: anywhere;
 }
 
 .blog-essay-kicker,
@@ -232,16 +222,9 @@ body {
   color: var(--primary);
 }
 
-.blog-essay-header h1 {
-  color: var(--foreground);
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(2rem, min(12vw, max(3rem, 7vw)), 5.5rem);
-  font-weight: 800;
-  line-height: 0.98;
-}
-
 .blog-essay-meta {
-  margin-top: 1.5rem;
+  margin-top: 1rem;
+  letter-spacing: 0.12em;
   color: var(--brand-muted);
 }
 
@@ -305,7 +288,7 @@ body {
   padding: 2.25rem 3.5rem;
   border-left: 4px solid var(--primary);
   border-radius: 6px;
-  background: white;
+  background: var(--surface-tint);
 }
 
 .blog-essay-content blockquote::before {
@@ -344,18 +327,6 @@ body {
 }
 
 @media (max-width: 680px) {
-  .blog-essay {
-    padding: 4rem 1.5rem 5rem;
-  }
-
-  .blog-essay-back {
-    margin-bottom: 2.25rem;
-  }
-
-  .blog-essay-header {
-    margin-bottom: 3rem;
-  }
-
   .blog-essay-content blockquote {
     margin: 2.5rem -1.5rem;
     padding: 2rem 1.5rem;
@@ -457,39 +428,12 @@ body {
   background: linear-gradient(to bottom, var(--brand-gold), transparent);
 }
 
-.fermat-article {
-  max-width: 48rem;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem 7rem;
-  color: var(--fermat-ink);
-}
-
 .fermat-article p {
   margin: 0 0 1.65em;
   color: var(--foreground);
   font-size: clamp(1.03rem, 1.7vw, 1.15rem);
   font-weight: 400;
   line-height: 1.85;
-}
-
-.fermat-article .blog-essay-kicker,
-.fermat-article .blog-essay-meta {
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.fermat-article .blog-essay-kicker {
-  margin-bottom: 1.25rem;
-  color: var(--primary);
-}
-
-.fermat-article .blog-essay-meta {
-  margin-top: 1.5rem;
-  margin-bottom: 0;
-  color: #7c8b85;
 }
 
 .fermat-article em {
@@ -571,13 +515,21 @@ body {
   color: var(--fermat-accent);
 }
 
+.fermat-article-content h3 {
+  margin: 2.25rem 0 0.5rem;
+  color: var(--fermat-accent);
+  font-size: clamp(1.125rem, 2vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .fermat-article blockquote {
   position: relative;
   margin: 3.5rem clamp(-3rem, 22.5rem - 50vw, -1.5rem);
   padding: 2.25rem 3.5rem;
   border-left: 4px solid var(--fermat-accent);
   border-radius: 6px;
-  background: white;
+  background: var(--surface-tint);
 }
 
 .fermat-article blockquote::before {
@@ -732,10 +684,6 @@ body {
     margin-bottom: 2.25rem;
   }
 
-  .fermat-article {
-    padding: 4rem 1.5rem 5rem;
-  }
-
   .fermat-article blockquote {
     margin: 2.5rem -1.5rem;
     padding: 2rem 1.5rem;
@@ -810,8 +758,6 @@ body {
   padding-block: clamp(1.25rem, 2vw, 2rem) clamp(2.5rem, 4.5vw, 5rem);
 }
 .studio-home .home-hero h1 { font-size: min(10.3cqw, 4.5rem); line-height: 1.08; }
-.studio-home #why-xaltris { background: var(--surface-wash); }
-.studio-home :is(#engineering-engine, #faq) { background: var(--surface-tint); }
 .studio-label::after {
   content: '';
   display: inline-block;
@@ -822,6 +768,13 @@ body {
   background: var(--brand-gold);
 }
 .studio-hero h1 { font-size: clamp(1.8rem, 9.7vw, 5rem); line-height: 1.02; letter-spacing: -.04em; }
+.studio-hero.article-intro { padding-block: clamp(1.25rem, 4vw, 3.25rem); }
+.article-intro .studio-wrap { max-width: 60rem; }
+.studio-hero.article-intro h1 {
+  font-size: clamp(1.9rem, 5vw, 4rem);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
 @media (48rem <= width < 64rem) {
   .studio-about .studio-hero h1 { font-size: 5.55vw; }
 }

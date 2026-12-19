@@ -94,6 +94,41 @@
   font-weight: 600;
 }
 .short { display: none; }
+
+@media print {
+  .compactPrint .engine {
+    font-size: 11px;
+    line-height: 1.23;
+  }
+
+  .compactPrint .capability,
+  .compactPrint .agents {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .compactPrint .links {
+    height: 22px;
+  }
+
+  .compactPrint .agents {
+    min-height: 0;
+  }
+
+  .compactPrint :is(.capability svg, .middle svg, .portrait) {
+    width: 25px;
+    height: 25px;
+  }
+
+  .compactPrint :is(.input, .output) {
+    font-size: 11px;
+  }
+
+  .compactPrint .engine figcaption {
+    margin-top: 8px;
+  }
+}
+
 @container (width < 440px) {
   .short { display: inline; }
   .full { display: none; }

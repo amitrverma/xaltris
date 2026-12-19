@@ -1,6 +1,7 @@
 import CorporateExperience from '@/components/CorporateExperience'
 import PageIntro from '@/components/PageIntro'
 import PortfolioProjects from '@/components/PortfolioProjects'
+import SiteCta from '@/components/SiteCta'
 import { diagrams } from '@/components/StudyDiagrams'
 import Testimonials from '@/components/Testimonials'
 import { overviews } from '@/content/study-overviews'
@@ -20,11 +21,16 @@ export default function PortfolioPage() {
   return (
     <main className="bg-white text-foreground">
       <PageIntro eyebrow="Portfolio">
-        <h1 className="font-display font-bold text-balance">Software I’ve built.</h1>
+        <div className="grid gap-6 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
+          <h1 className="font-display font-bold text-balance">Software I’ve built.</h1>
+          <p className="type-lead max-w-2xl border-t border-[var(--surface-divider)] pt-5 text-foreground lg:pt-6">
+            Selected client and independent projects, alongside enterprise software I helped deliver in earlier roles.
+          </p>
+        </div>
       </PageIntro>
 
       <section id="startup-ai-work" aria-labelledby="projects-title"
-        className="studio-section scroll-mt-20 bg-[var(--surface-wash)]">
+        className="studio-section scroll-mt-20 border-b border-[var(--surface-divider)] bg-white">
         <div className="studio-wrap">
           <h2 id="projects-title" className="studio-label">Selected work</h2>
           <PortfolioProjects items={examples} />
@@ -34,6 +40,7 @@ export default function PortfolioPage() {
       <Testimonials audience="clients" />
       <CorporateExperience />
       <Testimonials audience="colleagues" />
+      <SiteCta compact surface="white" eyebrow="" title="Let’s talk about what you need to build." copy="" />
     </main>
   )
 }

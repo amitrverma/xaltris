@@ -113,6 +113,100 @@ Amit selected Soft Gold Wash from the four homepage palette previews and asked f
 
 Amit clarified that the homepage preview was the palette reference for the entire website. Apply Soft Gold Wash across public pages through shared surface and divider tokens. Use pale gold for shared page introductions, light gold for formerly cream content surfaces, and the stronger wash for the lead benefit and selected-work sections. Use brand gold on eyebrows, links and decorative connectors. Keep the green header and footer, current page content and layouts, and the established colours of diagrams and print assets. This supersedes D30’s homepage-only scope. Verify home and representative inner pages, articles, legal pages and contact controls at phone and desktop widths.
 
+### D32 · UI consistency review follow-up, 19 December 2026
+
+Amit approved acting on the four review findings. On phones, give people who want to enquire direct WhatsApp, email and call links beside the opening, followed by the enquiry form and the profile download. Keep the desktop channels and the existing destinations and form behaviour. For readers moving between the services, use the Fractional CTO introduction as the reference for a headline, one explainer, an enquiry action and an in-page jump. Use white for the working-together section on About and the article index on Blog so each can be distinguished from its light gold neighbour. Close Portfolio after both sets of testimonials with the compact contact prompt from About. This extends the closing sequence in D16 and D27 and refines the adjacent section tones selected in D31.
+
+This is a bounded presentation change. Keep the homepage, titles and service scope, published essays, founder and project evidence, Portfolio’s headline-only introduction, legal pages, downloads and contact submission contract outside the change. At phone and desktop widths, verify that contact links are easy to find, that the two service introductions read in the same order and their detail links land on the right sections, and that the Portfolio prompt appears after the evidence. Check for hidden controls, duplicate mobile contact choices, horizontal overflow and content above the eyebrow. Use synthetic submissions for form checks.
+
+### D33 · Portfolio introduction, 19 December 2026
+
+Amit asked to put supporting content to the right of the Portfolio headline. Use a short explainer that distinguishes selected client and independent projects from enterprise software Amit helped deliver in earlier roles. Follow the Blog introduction’s arrangement, with the explainer at the right on wide screens and below the headline on phones. This supersedes the headline-only direction in D16, D20 and D32. Keep the title, project and testimonial order, attributions and contact prompt. Verify that the explainer is readable inside the shared pale gold introduction, and that the Selected work tabs follow it at both widths.
+
+### D34 · Selected work background and phone tabs, 19 December 2026
+
+Amit asked to try a white background for Portfolio’s Selected work and to replace the stacked project tabs on phones with a carousel-like selector. Use white for the section, the existing light gold inside the outcome and diagram, and a thin divider before the white testimonials. Below the tablet breakpoint, put the six tabs in one horizontally scrollable row. Let readers swipe to browse, then tap a tab to show that project immediately below the row. Keep the existing tile grid on wider screens. This supersedes the Selected work surface in D31 and the stacked phone layout in D27.
+
+The audience is prospective clients reading project examples and visitors opening shared project links. Keep the six projects, their order, copy, figures, links, disclosures and testimonials. A swipe alone should leave the current project selected. Tapping or using the keyboard should reveal the chosen project, and a shared link should open its panel with the corresponding tab visible. Check that the tab strip can scroll without widening the page and that native fragment links remain usable when JavaScript is disabled. The testimonial carousels keep their shared controls.
+
+### D35 · Alternating Portfolio section colours, 19 December 2026
+
+After approving white for Selected work, Amit asked to alternate the Portfolio section backgrounds. Keep the pale gold introduction. Follow it with white for Selected work, light gold for client testimonials, white for prior corporate experience, light gold for former-colleague testimonials, and white for the closing contact prompt. This updates D34’s reference to white testimonials and the previous Portfolio treatment under D31.
+
+The change helps visitors distinguish projects, testimonials and the corporate account as they read the page. Reuse the existing palette and compact contact prompt. Keep the project details, inset diagram surfaces, testimony, section order and interactions. Verify the surface sequence and readable foregrounds on phones and desktop. Check that the shared contact prompt continues to use its existing surface on About and the other pages.
+
+### D36 · Alternating About section colours, 19 December 2026
+
+Amit asked to apply the Portfolio colour sequence to About. Keep the pale gold founder introduction. Use white for the founder story, light gold for working together, and white for the closing contact prompt. This replaces About’s previous section colours under D32. Keep the founder story, service disclosures and links in their current order. Verify the section colours and keyboard access at phone and desktop widths.
+
+### D37 · Consistent primary action colours, 19 December 2026
+
+Amit reported inconsistent CTA colour, particularly in the footer. Use the primary red fill, white text and deeper red hover state from the service enquiry buttons for the main website’s filled actions. Apply the same colour rules to the footer and mobile quick-contact action, and use the existing gold divider as a contrasting border around the footer button on green. Match the direction icon used by the shared contact prompt. Keep the action wording, destinations, section colours and form behaviour.
+
+Compare page, footer and mobile actions on desktop and phones. Verify keyboard focus on the light and dark surfaces, hover colours, and the Contact destination. Keep standalone print assets under their existing presentation rules.
+
+### D38 · Alternating Home and Contact section colours, 19 December 2026
+
+Amit asked to apply the About and Portfolio section sequence to Home and Contact. Keep the pale gold introductions and start the content on white. On Home, use white for Why Xaltris, the Engineering Engine and the FAQ, and light gold for OI + AI and Experience & selected work. This replaces the homepage surface assignments in D30 and D31.
+
+On Contact, use white for the section after the introduction. Show the existing channel cards there on larger screens and the existing profile download there on phones, immediately after the form. Keep the phone contact options above the form and the desktop download in the introduction. Preserve text, CTA colours, diagrams, links and submission behaviour. Verify that visitors can still choose a channel and use the form at the same responsive entry points.
+
+### D39 · Split homepage FAQ with ruled rows, 19 December 2026
+
+Amit chose to combine a ruled accordion with a split layout for the homepage FAQ. Use the About service disclosures as the reference for thin dividers. Keep the shared eyebrow above both columns, put the heading on the left and the questions on the right from 1024 pixels, and stack the heading above the questions at narrower widths. Use a plus when collapsed and a minus when expanded. Align answers with the question text. Remove the number badges and individual card borders.
+
+Keep the white section from D38, the ten questions and their order, answers, related links and FAQPage data. The whole question row remains a native disclosure. Verify the two layouts, answer alignment and keyboard operation, and compare the rendered copy and structured data before and after.
+
+### D40 · Why Xaltris illustration and benefit accents, 19 December 2026
+
+Amit asked for a livelier Why Xaltris section using icons and colour contrast. Make the handshake the centre of the existing static relationship illustration, using gold around the illustration and a red centre. Give each of the five benefits a distinct icon and a light sage or gold accent. Use a light gold inset with a red rule for the closing production-readiness benefit.
+
+Keep the white section from D38. Preserve the two-column and phone reading order, all existing wording, and the link to client work. The illustration remains wordless and static. Verify the icon and label layout, copy, link and section colour at phone and desktop widths.
+
+### D41 · Combined O+AI homepage section, 19 December 2026
+
+Amit asked to merge the standalone OI + AI section into the Engineering Engine section and rename the “How I work” eyebrow to “O+AI”. Keep the Engineering Engine heading. Put the existing Original Intelligence and Artificial Intelligence explanations above the Engine layout, in that order. Move “I built the Xaltris Engineering Engine to bring the two together…” to the start of the left column beside the unchanged illustration. On phones, stack the explanations, the Engine prose and the illustration in reading order.
+
+Keep the existing site links and the `#engineering-engine`, `#examples` and `#how-i-work` entry points. Preserve the Engine’s role boundaries, diagram and copy. This supersedes D11’s separate method sections and updates D38’s alternating colours after the merge. Why Xaltris and Experience & selected work use white. O+AI and the FAQ use light gold. Verify desktop and phone order, exact copy and fragment destinations.
+
+Amit corrected the placement of the OI and AI explanations. They belong in the right column alongside the Engineering Engine heading, with the illustration directly underneath them. The heading and all three paragraphs stay together in the left column. On phones, the left-column content comes first, followed by OI, AI and the illustration. This replaces D41’s full-width explanation row above the columns.
+
+Amit then moved the OI and AI explanations below the diagram on phones. Below 768 pixels, show the heading and prose, then the diagram, then OI and AI. Tablet and desktop retain the explanations above the diagram.
+
+### D42 · Blog index and essay reading layout, 19 December 2026
+
+Amit approved the Blog redesign discussed after the site review. Keep the pale-gold Amit’s Notes introduction. Highlight the latest essay and present earlier posts as a white, ruled archive ordered by date, with each full row opening its post. Use the existing title, date and description for discovery.
+
+Use a shared compact pale-gold post introduction with All notes, the article title and byline. Put the article in a narrow white reading column, preserving the editorial treatment of essays and the content and formatting of standard posts. Use a light-gold ending with one related essay, All notes, the existing author links and sharing. Keep the sticky contact bar off individual posts. Readers can still reach Contact through the site navigation and footer.
+
+Preserve published MDX, routes, author attribution, metadata, social previews and sharing behaviour. Verify the latest and archive links, long-title reflow, both article styles, related links and the return path on phone and desktop.
+
+Amit asked for more visible subheadings in *The Great Recalibration*. Use a heavier, slightly larger red style for third-level headings in the essay reading template to distinguish them from body paragraphs. Preserve the text and heading hierarchy.
+
+### D43 · Vibe to Viable visual alignment, 19 December 2026
+
+Amit asked to bring the Vibe to Viable service page into line with the recent website refresh. For owners of AI-built apps preparing for launch, keep the shared pale-gold service intro, then alternate white launch checks, light-gold process, white outcomes, light-gold fit and white contact. Retain the existing copy, Catalyser evidence, enquiry links and launch-check anchor.
+
+Keep the order example above the three open launch-check groups from D25 and give the example its own light-gold inset. Use the Fractional CTO responsibility rows as the reference for the process, retaining numbers because these steps run in order. This replaces the individual step outlines in D22. Use open ruled rows for outcomes and keep the pair of outlined fit cards. On phones the headings precede their adjacent content and all four steps remain visible in order. Verify the section sequence, the launch-check and Contact links, and reflow at phone and desktop widths.
+
+### D44 · Shareable Xaltris profile, 19 December 2026
+
+Amit approved restoring `/profile` as a direct link for prospective clients, with the reviewed headline “I build software and help teams ship it.” The page explains the two engagement models, Amit’s role in the Engineering Engine, two examples from the portfolio and how to start a conversation. Vibe to Viable remains part of full-cycle software engineering. Keep the existing scope of support and the attribution of the Veltrix handover. Use the shared pale-gold intro, portrait and red action style, followed by white, light gold, white and light gold sections. Use ruled rows for the engagement options and titled cards for the examples.
+
+This overrides D15’s Profile redirect. Keep the page as a direct-share destination outside the main navigation and sitemap, with its own canonical URL and social preview. Replace the existing company profile download at its current URL with a two-page A4 PDF from the same page content. Page one carries the introduction, engagement options and method. Page two carries the examples and contact details. Preserve the existing About and Contact download links and the separate Fractional CTO PDF. Verify direct access, phone and desktop rendering, contact and proof links, social metadata, the PDF’s contents and its clickable public destinations.
+
+### D45 · Profile focused on client work, 19 December 2026
+
+Amit asked to align the live Profile with the updated site locally. Use Home’s direct working relationship as the lead, one short explanation of the Engineering Engine, and the three prior client engagements selected in D13. Keep each contribution and outcome attributable. Replace the service menu and broader examples in D44 with this reading order.
+
+Use the live Profile and the supplied three-column screenshot as the visual reference for the client work. Put each engagement in an open column between thin rules on desktop and stack them with horizontal rules on phones. Use the current pale-gold introduction, then white for the method, light gold for client work and white for the closing contact action. Preserve the photo, canonical URL, direct-share status, existing work and contact fragments, and the download links. Use the same concise copy for a one-page A4 PDF at the current download address. Verify the project links, the mobile stacking and the PDF’s reading order and links.
+
+### D46 · Profile hero and Engine illustration, 19 December 2026
+
+Amit supplied the Profile eyebrow “One-Person Boutique Software Studio” and headline “One-Person Software Engineering Team.” with italic emphasis on “Team.” Replace the previous method copy with the supplied “One engineer” section. Match its split heading and copy on desktop and stack the reading order on phones. Use both supplied paragraphs and retain the support-by-agreement qualification for Xaltris-built software. Keep Amit’s short founder introduction in the hero.
+
+Place the shared Xaltris Engineering Engine illustration immediately below the new section copy. Keep its capabilities, roles and links to Home intact. This updates the introduction and method portions of D45. Preserve the prior client engagements, canonical URL, contact, section fragments and downloads. Verify desktop and phone reflow, the regenerated social preview and the print PDF’s legibility and link destinations.
+
 ## Recommendations awaiting agreement
 
 - “I build the software your business needs.” is a candidate. Alternatives remain open.

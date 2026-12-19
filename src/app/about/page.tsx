@@ -105,7 +105,7 @@ export default function About() {
         </div>
       </PageIntro>
 
-      <section id="story" aria-labelledby="story-title" className="studio-section scroll-mt-20 bg-[var(--surface-tint)]">
+      <section id="story" aria-labelledby="story-title" className="studio-section scroll-mt-20 bg-white">
         <div className="studio-wrap">
           <h2 className="type-section-title" id="story-title">Why I built Xaltris.</h2>
           <ol role="list" className="mt-8 space-y-6 lg:mt-10">
@@ -159,7 +159,7 @@ export default function About() {
         </div>
       </section>
 
-      <SiteCta compact eyebrow="" title="Let’s talk about what you need to build." copy="" />
+      <SiteCta compact surface="white" eyebrow="" title="Let’s talk about what you need to build." copy="" />
     </main>
   )
 }

@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { footerPages } from "../lib/navigation";
 
@@ -20,8 +21,9 @@ export default function Footer() {
             ))}
             <Link href="/for-good" className="inline-flex min-h-11 items-center hover:underline">For Good</Link>
           </nav>
-          <Link href="/contact" className="inline-flex min-h-11 items-center justify-self-start rounded-md bg-[var(--primary)] px-5 font-semibold text-white hover:bg-[var(--primary-hover)]">
+          <Link href="/contact" className="primary-cta inline-flex min-h-11 items-center gap-2 justify-self-start rounded-md border px-5 font-semibold transition-colors">
             Contact Amit
+            <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
           </Link>
         </div>
 

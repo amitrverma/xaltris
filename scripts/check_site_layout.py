@@ -15,14 +15,27 @@ AUDIT = r"""() => {
   const label = '.studio-label, .type-kicker, .eyebrow'
   const paper = 'rgb(255, 252, 244)'
   const tint = 'rgb(251, 245, 230)'
-  const allowed = ['rgb(255, 255, 255)', paper, tint, 'rgb(247, 238, 214)', 'rgba(0, 0, 0, 0)']
+  const white = 'rgb(255, 255, 255)'
+  const allowed = [white, paper, tint, 'rgb(247, 238, 214)', 'rgba(0, 0, 0, 0)']
   const green = ['rgb(63, 103, 89)', 'rgb(99, 132, 117)']
   const issues = []
+  const isCssVisible = element => element?.checkVisibility({visibilityProperty: true, opacityProperty: true})
   for (const [selector, color] of [['header.site-header', green[1]], ['footer.site-footer', green[0]]]) {
     const element = document.querySelector(selector)
     if (!element || getComputedStyle(element).backgroundColor !== color)
       issues.push('site chrome colour: ' + selector)
   }
+  for (const action of document.querySelectorAll('.primary-cta')) {
+    if (!isCssVisible(action)) continue
+    const style = getComputedStyle(action)
+    if (style.color !== white || (!action.matches(':hover') && style.backgroundColor !== 'rgb(165, 63, 67)'))
+      issues.push('primary actions must use the shared red fill and white text')
+  }
+  const footerAction = document.querySelector('footer.site-footer a.primary-cta[href="/contact"]')
+  const footerActionStyle = footerAction && getComputedStyle(footerAction)
+  if (!isCssVisible(footerAction) || footerActionStyle.borderTopWidth !== '1px' ||
+      footerActionStyle.borderTopColor !== 'rgb(223, 207, 153)')
+    issues.push('footer contact action must use the primary style with a gold border')
   const isPanel = (node, surface) => {
     if (!node) return false
     const style = getComputedStyle(node)
@@ -55,8 +68,42 @@ AUDIT = r"""() => {
   }
   if (location.pathname === '/' && !main.querySelector('#experience a[href="/fractional-cto"]'))
     issues.push('the Home fractional CTO invitation must open the service page')
-  if (location.pathname === '/fractional-cto' && !main.querySelector('a[href="/contact"]'))
-    issues.push('the fractional CTO service must lead to Contact')
+  const detailTargets = { '/fractional-cto': '#responsibility', '/vibe-to-viable': '#hardening' }
+  const detailTarget = detailTargets[location.pathname]
+  if (detailTarget) {
+    const hero = main.querySelector('.studio-hero')
+    const heading = hero?.querySelector('h1')
+    const title = heading?.getBoundingClientRect()
+    const leads = hero?.querySelectorAll('p:not(.studio-label)')
+    const lead = leads?.[0]?.getBoundingClientRect()
+    const links = [...(hero?.querySelectorAll('a') ?? [])]
+    const wide = matchMedia('(min-width: 64rem)').matches
+    if (!isCssVisible(heading) || leads?.length !== 1 || !isCssVisible(leads[0]) || !leads[0].textContent.trim() ||
+        links.map(link => link.getAttribute('href')).join() !== '/contact,' + detailTarget ||
+        links.some(link => !isCssVisible(link) || link.getBoundingClientRect().top < lead.bottom - 1) ||
+        !main.querySelector(detailTarget) ||
+        (wide ? lead.left < title.right - 1 : title.bottom > lead.top))
+      issues.push('service hero must pair a headline and one explainer with enquiry and detail links')
+  }
+  if (location.pathname === '/contact') {
+    const phone = matchMedia('(width < 48rem)').matches
+    const enquiry = main.querySelector('form')
+    const form = enquiry?.getBoundingClientRect()
+    const channels = [...main.querySelectorAll('a[href^="https://wa.me/"], a[href^="mailto:"], a[href^="tel:"]')]
+      .filter(isCssVisible)
+    const profile = [...main.querySelectorAll('a[download]')].filter(isCssVisible)
+    const intro = main.firstElementChild
+    const followUp = main.lastElementChild
+    if (!intro?.matches('.studio-hero') || getComputedStyle(intro).backgroundColor !== paper ||
+        !followUp?.matches('section') || !isCssVisible(followUp) || getComputedStyle(followUp).backgroundColor !== white ||
+        profile[0]?.closest('section') !== (phone ? followUp : intro) ||
+        (!phone && channels.some(link => !followUp.contains(link))))
+      issues.push('contact must follow its pale gold intro with a white profile or channels section')
+    if (!isCssVisible(enquiry) || channels.length !== 3 || profile.length !== 1 ||
+        (phone && (channels.some(link => link.getBoundingClientRect().bottom > form.top) ||
+          profile[0].getBoundingClientRect().top < form.bottom)))
+      issues.push('contact channels must appear once and precede the form and profile on phones')
+  }
   if (location.pathname === '/fractional-cto') {
     const rows = [...main.querySelectorAll('#responsibility ul > li')]
     const labels = rows.map(row => row.querySelector(':scope > p'))
@@ -75,6 +122,10 @@ AUDIT = r"""() => {
   }
   if (location.pathname === '/about') {
     const support = main.querySelector('section[aria-labelledby="support-title"]')
+    if (!support?.previousElementSibling || !support.nextElementSibling || getComputedStyle(support).backgroundColor !== tint ||
+        getComputedStyle(support.previousElementSibling).backgroundColor !== white ||
+        getComputedStyle(support.nextElementSibling).backgroundColor !== white)
+      issues.push('About must alternate white, light gold and white after the introduction')
     const links = [...(support?.querySelectorAll('details a') ?? [])].map(link => link.pathname)
     if (links.join() !== '/fractional-cto,/vibe-to-viable')
       issues.push('About must link to both services in the support disclosures')
@@ -90,9 +141,80 @@ AUDIT = r"""() => {
     if (main.querySelector('[aria-labelledby="colleagues-heading"], [aria-labelledby="clients-heading"]'))
       issues.push('About must show the support routes in place of testimonials')
   }
+  if (location.pathname === '/blog') {
+    const listing = main.querySelector('section:has(a[href^="/blog/"])')
+    if (!listing?.nextElementSibling || getComputedStyle(listing).backgroundColor !== white ||
+        getComputedStyle(listing.nextElementSibling).backgroundColor !== tint)
+      issues.push('Blog must distinguish the article index from the closing prompt')
+    const lead = listing?.querySelector('#latest-note')
+    const archive = listing?.querySelector('#note-archive')
+    const rows = [...(archive?.querySelectorAll('li') ?? [])]
+    const links = [...(listing?.querySelectorAll('a[href^="/blog/"]') ?? [])]
+    const dates = links.map(link => link.querySelector('time')?.dateTime).filter(Boolean)
+    if (!lead || getComputedStyle(lead).backgroundColor !== tint ||
+        links[0] !== lead.querySelector('a') || !archive || !rows.length ||
+        new Set(links.map(link => link.pathname)).size !== links.length ||
+        dates.some((date, index) => index && date > dates[index - 1]) ||
+        rows.some((row, index) => {
+          const style = getComputedStyle(row)
+          return style.borderInlineStartWidth !== '0px' || style.borderTopLeftRadius !== '0px' ||
+            (index < rows.length - 1 && style.borderBottomWidth !== '1px')
+        }))
+      issues.push('Blog must lead with the latest essay and show earlier posts once in ruled rows')
+  }
+  if (location.pathname.startsWith('/blog/')) {
+    const masthead = main.querySelector('article > .article-intro')
+    const body = main.querySelector('#essay-body')
+    const end = main.querySelector('aside[aria-labelledby="keep-reading-title"]')
+    const related = [...(end?.querySelectorAll('a[href^="/blog/"]') ?? [])]
+    if (!masthead?.querySelector('a[href="/blog"]') || !masthead.querySelector('h1') ||
+        !masthead.querySelector('.blog-essay-meta') || getComputedStyle(masthead).backgroundColor !== paper ||
+        !body || getComputedStyle(body).backgroundColor !== white || !end ||
+        getComputedStyle(end).backgroundColor !== tint || !end.querySelector('a[href="/blog"]') ||
+        related.length !== 1 || related[0].pathname === location.pathname ||
+        document.querySelector('#quick-contact'))
+      issues.push('posts must provide a pale gold header, white reading area and a related essay at the end')
+  }
+  if (location.pathname === '/profile') {
+    const introHeading = main.querySelector('h1')
+    const method = main.querySelector('#ways-to-work')
+    const diagram = method?.querySelector('figure')
+    const roles = ['Project knowledge', 'Original Intelligence', 'AI agents', 'Engineering OS', 'Engineering Kit']
+    if (introHeading?.textContent.trim() !== 'One-Person Software Engineering Team.' ||
+        introHeading.querySelector('em')?.textContent !== 'Team.' ||
+        !isCssVisible(diagram) || [...diagram.querySelectorAll('h3')].map(h => h.textContent).join() !== roles.join())
+      issues.push('Profile must show the boutique headline and the complete Engineering Engine illustration')
+    const sections = [...main.querySelectorAll(':scope > section')]
+    const surfaces = sections.map(section => getComputedStyle(section).backgroundColor)
+    if (surfaces.join('|') !== [paper, white, tint, white].join('|'))
+      issues.push('Profile must open with pale gold and alternate white and light gold')
+    for (const section of [sections[0], sections.at(-1)]) {
+      const selectors = ['a.primary-cta[href="/contact"]', 'a[href="/profile-assets/xaltris-profile.pdf"][download]']
+      if (selectors.some(selector => !section?.querySelector(selector)?.checkVisibility({visibilityProperty: true})))
+        issues.push('Profile intro and close must each offer a visible contact link and PDF download')
+    }
+    const projects = [...main.querySelectorAll('#work li')]
+    const destinations = ['/portfolio#veltrix', '/portfolio#sarasai', '/portfolio#stocai']
+    if (!main.querySelector('a[href="/#engineering-engine"]') ||
+        projects.map(project => project.querySelector('a')?.getAttribute('href')).join() !== destinations.join())
+      issues.push('Profile must link to the Engine and the three prior client engagements')
+    const wide = matchMedia('(min-width: 64rem)').matches
+    const bounds = projects.map(project => project.getBoundingClientRect())
+    if (projects.slice(1).some((project, index) => {
+      const style = getComputedStyle(project)
+      const previous = bounds[index]
+      const current = bounds[index + 1]
+      return wide
+        ? style.borderInlineStartWidth !== '1px' || Math.abs(current.top - previous.top) > 1 || current.left < previous.right - 1
+        : style.borderTopWidth !== '1px' || Math.abs(current.left - previous.left) > 1 || current.top < previous.bottom - 1
+    })) issues.push('Profile client engagements must use three ruled columns on desktop and stack on phones')
+  }
   if (location.pathname === '/vibe-to-viable') {
     if (!main.querySelector('a[href="/contact"]') || !main.querySelector('a[href="/portfolio#catalyser"]'))
       issues.push('Vibe to Viable must lead to Contact and the Catalyser example')
+    const surfaces = [...main.querySelectorAll(':scope > section')].map(section => getComputedStyle(section).backgroundColor)
+    if (surfaces.join('|') !== [paper, white, tint, white, tint, white].join('|'))
+      issues.push('Vibe to Viable must alternate white and light gold after the pale gold intro')
     const headings = [...main.querySelectorAll('#hardening h3')]
     const groups = headings.map(heading => heading.parentElement)
     const questions = ['Can customers use it safely?', 'Will it hold up when things go wrong?', 'Can we keep it running as it grows?']
@@ -137,16 +259,49 @@ AUDIT = r"""() => {
   if (location.pathname === '/portfolio') {
     if (main.querySelectorAll('[aria-roledescription="carousel"]').length !== 2)
       issues.push('expected client and colleague carousels')
-    const order = [...main.children].map(section => section.id || section.getAttribute('aria-labelledby'))
+    const sections = [...main.children]
+    const order = sections.map(section => section.id || section.getAttribute('aria-labelledby'))
     const expected = ['startup-ai-work', 'clients-heading', 'featured-foundation', 'colleagues-heading']
-    if (order.slice(1).join() !== expected.join())
+    if (order.slice(1, -1).join() !== expected.join())
       issues.push('portfolio reading order')
+    if (sections.map(section => getComputedStyle(section).backgroundColor).join('|') !==
+        [paper, white, tint, white, tint, white].join('|'))
+      issues.push('portfolio sections must alternate white and light gold after the introduction')
+    const closing = main.lastElementChild
+    if (!isCssVisible(closing?.querySelector('h2')) || !isCssVisible(closing?.querySelector('a[href="/contact"]')))
+      issues.push('portfolio must close with a visible contact prompt after the testimonials')
 
-    if (main.firstElementChild.querySelector('p:not(.studio-label), nav'))
-      issues.push('portfolio heading should stand on its own')
+    const intro = main.firstElementChild
+    const heading = intro.querySelector('h1')
+    const leads = intro.querySelectorAll('p:not(.studio-label)')
+    const title = heading?.getBoundingClientRect()
+    const lead = leads[0]?.getBoundingClientRect()
+    const wide = matchMedia('(min-width: 64rem)').matches
+    if (!isCssVisible(heading) || leads.length !== 1 || !isCssVisible(leads[0]) ||
+        !leads[0].textContent.trim() || intro.querySelector('nav') ||
+        (wide ? lead.left < title.right - 1 : lead.top < title.bottom - 1))
+      issues.push('portfolio intro must place one explainer beside the heading on desktop and below it on phones')
 
+    const work = main.querySelector('#startup-ai-work')
+    const tablist = work?.querySelector('[role="tablist"]')
     const panels = [...main.querySelectorAll('#portfolio-panels > article')]
-    const tabs = [...main.querySelectorAll('#startup-ai-work [role="tab"]')]
+    const tabs = [...(tablist?.querySelectorAll('[role="tab"]') ?? [])]
+    const phone = matchMedia('(width < 48rem)').matches
+    const workStyle = work && getComputedStyle(work)
+    if (!workStyle || workStyle.backgroundColor !== white ||
+        workStyle.borderBottomWidth !== '1px' || workStyle.borderBottomColor !== 'rgb(223, 207, 153)')
+      issues.push('selected work must use white with a divider before testimonials')
+    if (phone && tablist) {
+      const row = tablist.getBoundingClientRect()
+      const first = tabs[0]?.getBoundingClientRect()
+      const panel = panels.find(panel => !panel.hidden)?.getBoundingClientRect()
+      if (!first || getComputedStyle(tablist).overflowX !== 'auto' || tablist.scrollWidth <= tablist.clientWidth ||
+          tabs.some(tab => Math.abs(tab.getBoundingClientRect().top - first.top) > 1) ||
+          !panel?.width || panel.top < row.bottom || panel.top - row.bottom > 24)
+        issues.push('phone projects must scroll in one row directly above the selected panel')
+    }
+    if (!phone && tablist && (getComputedStyle(tablist).display !== 'grid' || tablist.scrollWidth > tablist.clientWidth + 1))
+      issues.push('wider layouts must keep the project tab grid')
     if (panels.map(panel => panel.id).join() !== 'veltrix,sarasai,stocai,catalyser,panoptic,virtuoso' || tabs.length !== panels.length ||
         tabs.filter(tab => tab.getAttribute('aria-selected') === 'true').length !== 1 ||
         tabs.some((tab, index) => tab.getAttribute('aria-controls') !== panels[index].id ||
@@ -224,7 +379,6 @@ def check():
     })
     redirects.update({
         '/case-studies/ferox': '/portfolio', '/case-studies/neurocient': '/portfolio',
-        '/profile': '/about',
     })
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -240,7 +394,7 @@ def check():
         expected.update('/blog/' + file.stem for file in essays.glob('*.mdx'))
         if paths != expected:
             raise ValueError(f'Unexpected routes in the local sitemap: {paths}')
-        paths.update(['/privacy', '/terms'])
+        paths.update(['/privacy', '/profile', '/terms'])
         for path, destination in redirects.items():
             response = page.request.get(ROOT + path, max_redirects=0)
             if response.status != 308 or response.headers.get('location') != destination:
@@ -266,7 +420,18 @@ def check():
                 if issues:
                     failures.append((path, width, issues))
         page.set_viewport_size({'width': 1440, 'height': 900})
+        page.goto(ROOT + '/profile')
+        page.locator('main .studio-hero a[download]').evaluate("link => link.style.visibility = 'hidden'")
+        if 'Profile intro and close must each offer a visible contact link and PDF download' not in page.evaluate(AUDIT):
+            failures.append(('/profile', 'profile audit missed a hidden intro download'))
+        page.locator('#work ul').evaluate("list => list.style.display = 'block'")
+        if 'Profile client engagements must use three ruled columns on desktop and stack on phones' not in page.evaluate(AUDIT):
+            failures.append(('/profile', 'profile audit missed client engagements incorrectly stacked on desktop'))
         page.goto(ROOT + '/vibe-to-viable')
+        page.locator('#hardening').evaluate("section => section.style.backgroundColor = 'var(--surface-tint)'")
+        if 'Vibe to Viable must alternate white and light gold after the pale gold intro' not in page.evaluate(AUDIT):
+            failures.append(('/vibe-to-viable', 'section colour audit missed consecutive light-gold sections'))
+        page.locator('#hardening').evaluate("section => section.style.removeProperty('background-color')")
         page.locator('#hardening dl').first.evaluate('''list => {
           list.querySelector('dd').hidden = true
           list.parentElement.parentElement.style.display = 'block'
@@ -274,6 +439,29 @@ def check():
         if not {'Vibe to Viable must show the six checks under their three launch questions',
                 'Vibe to Viable launch questions must have divided columns on desktop and stack on smaller screens'} <= set(page.evaluate(AUDIT)):
             failures.append(('/vibe-to-viable', 'launch check audit missed hidden copy or stacked desktop groups'))
+        page.locator('.studio-hero a[href="#hardening"]').evaluate('''link => {
+          link.style.transition = 'none'
+          link.style.visibility = 'hidden'
+        }''')
+        if 'service hero must pair a headline and one explainer with enquiry and detail links' not in page.evaluate(AUDIT):
+            failures.append(('/vibe-to-viable', 'service intro audit missed a hidden detail link'))
+
+        page.set_viewport_size({'width': 375, 'height': 667})
+        page.goto(ROOT + '/contact')
+        page.get_by_role('button', name='Send message').wait_for()
+        if not page.get_by_role('button', name='Send message').evaluate(
+                'button => button.getBoundingClientRect().bottom <= innerHeight'):
+            failures.append(('/contact', 'Send message is below the first screen on a 375 × 667 phone'))
+        page.get_by_role('navigation', name='Contact options').evaluate(
+            "nav => document.querySelector('form').after(nav)")
+        if 'contact channels must appear once and precede the form and profile on phones' not in page.evaluate(AUDIT):
+            failures.append(('/contact', 'contact audit missed mobile channels below the form'))
+        page.locator('main > section:last-child').evaluate('''section => {
+          section.style.transition = 'none'
+          section.style.backgroundColor = '#fbf5e6'
+        }''')
+        if 'contact must follow its pale gold intro with a white profile or channels section' not in page.evaluate(AUDIT):
+            failures.append(('/contact', 'contact audit missed the tinted follow-up section'))
 
         page.emulate_media(reduced_motion='reduce')
         for width in (375, 1440):
@@ -302,6 +490,11 @@ def check():
                 '''node => node.getBoundingClientRect().top >=
                    document.querySelector('header').getBoundingClientRect().bottom'''):
                 failures.append((path, width, 'fragment hid the project tabs behind the header'))
+            page.wait_for_function('''() => {
+              const list = document.querySelector('#startup-ai-work [role="tablist"]').getBoundingClientRect()
+              const active = document.querySelector('#startup-ai-work [aria-selected="true"]').getBoundingClientRect()
+              return active.left >= list.left - 1 && active.right <= list.right + 1
+            }''')
             page.evaluate("location.hash = 'stocai'")
             current = page.get_by_role('tab', name='Better Corporate Life', selected=True)
             current.press('End')
@@ -314,23 +507,50 @@ def check():
             if not page.get_by_role('tabpanel').get_by_text('PostgreSQL', exact=True).is_visible():
                 failures.append((path, width, 'keyboard did not open engineering and technology'))
 
+        page.set_viewport_size({'width': 375, 'height': 900})
+        page.goto(ROOT + '/portfolio')
+        tablist = page.get_by_role('tablist', name='Selected work')
+        tablist.evaluate('''node => {
+          node.style.flexWrap = 'wrap'
+          node.closest('section').style.backgroundColor = '#f7eed6'
+        }''')
+        if not {'phone projects must scroll in one row directly above the selected panel',
+                'selected work must use white with a divider before testimonials'} <= set(page.evaluate(AUDIT)):
+            failures.append(('/portfolio', 'selected work audit missed stacked phone tabs or the previous gold surface'))
+
+        page.set_viewport_size({'width': 1440, 'height': 900})
         page.goto(ROOT + '/portfolio')
         page.evaluate('''() => {
           const frame = document.querySelector('[aria-labelledby="clients-heading"][aria-roledescription="carousel"]')
+          frame.closest('section').style.backgroundColor = '#fff'
+          const footerAction = document.querySelector('footer .primary-cta')
+          footerAction.style.transition = 'none'
+          footerAction.style.backgroundColor = '#fff'
+          footerAction.style.borderColor = 'transparent'
           const count = document.createElement('p')
           count.textContent = '1 of 6'
           frame.querySelector('#clients-testimonials figure').prepend(count)
           frame.querySelector('button').style.top = '0'
           document.querySelector('#veltrix .project-outcome').className = 'project-outcome'
           document.querySelector('#enterprise-lifecycle article details').remove()
+          const closingLink = document.querySelector('main > section:last-child a')
+          closingLink.style.transition = 'none'
+          closingLink.style.opacity = '0'
         }''')
         broken = page.evaluate(AUDIT)
+        if not {'primary actions must use the shared red fill and white text',
+                'footer contact action must use the primary style with a gold border'} <= set(broken):
+            failures.append(('/portfolio', 'primary action audit missed the footer with a white fill or transparent border'))
+        if 'portfolio sections must alternate white and light gold after the introduction' not in broken:
+            failures.append(('/portfolio', 'colour audit missed adjacent white sections'))
         if not {'carousel controls must flank the card at its vertical centre',
                 'carousel must omit a visible position counter'} <= set(broken):
             failures.append(('/portfolio', 'carousel audit did not reject the top arrows and visible counter'))
         if not {'missing distinct project outcome for veltrix',
                 'corporate experience must show four operations products and four application disclosures'} <= set(broken):
             failures.append(('/portfolio', 'evidence audit missed the unstyled outcome or missing disclosure'))
+        if 'portfolio must close with a visible contact prompt after the testimonials' not in broken:
+            failures.append(('/portfolio', 'portfolio audit missed a hidden closing contact link'))
 
         page.goto(ROOT + '/vibe-to-viable')
         page.locator('.studio-content-card').first.evaluate("card => card.style.backgroundColor = '#ddd'")

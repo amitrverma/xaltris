@@ -33,10 +33,10 @@ export const home = {
       description: 'From day one, I build in what your software needs to go live and stay reliable, including security, monitoring and recovery.',
     },
   ],
-  approach: {
-    eyebrow: 'OI + AI',
-    title: 'How one engineer can do the work of a team.',
-    columns: [
+  engine: {
+    eyebrow: 'O+AI',
+    title: 'The Xaltris Engineering Engine.',
+    intelligences: [
       {
         initials: 'OI',
         name: 'Original Intelligence',
@@ -49,10 +49,6 @@ export const home = {
       },
     ],
     transition: 'I built the Xaltris Engineering Engine to bring the two together. It gives the agents the business context and engineering standards I use in my own work.',
-  },
-  engine: {
-    eyebrow: 'How I work',
-    title: 'The Xaltris Engineering Engine.',
     intro: 'We agree on what your software needs to do, the constraints it must meet and how we’ll know it works. Those decisions stay with your project.',
     verification: 'I use those criteria to check what the agents and I build. I review the code and test results before deciding what’s ready to release.',
     capabilities: [

@@ -1,13 +1,14 @@
 import { pages } from '@/lib/pages'
 import ContentCard from '@/components/ContentCard'
 import SiteCta from '@/components/SiteCta'
-import PageIntro from '@/components/PageIntro'
+import ServiceIntro from '@/components/ServiceIntro'
 import Link from "next/link";
 import {
-  ArrowRight,
   CheckCircle2,
   Gauge,
+  Minus,
   ShieldCheck,
+  ShoppingCart,
 } from "lucide-react";
 import { createPageMetadata } from "../../lib/site-metadata";
 
@@ -66,28 +67,24 @@ export const metadata = createPageMetadata(pages.vibe_to_viable);
 export default function VibeToViablePage() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-white text-foreground">
-      <PageIntro eyebrow="Vibe to Viable">
-        <div className="max-w-5xl">
-          <h1 className="font-display font-bold max-w-[13ch] text-foreground">
-            Your AI-built app works.
-            <span className="mt-3 block text-[clamp(1.28rem,5.75vw,4.5rem)] leading-[1.02] text-[var(--primary)] min-[380px]:text-[clamp(1.45rem,6.4vw,4.5rem)] sm:text-[0.68em]">Now make it dependable.</span>
-          </h1>
-          <p className="type-lead mt-8 max-w-2xl text-foreground">You built the first version with AI. I use the same checks I apply to my own releases to find where your app could fail, fix the biggest risks and test the changes before customers arrive.</p>
-          <p className="type-body-lg mt-5 max-w-2xl border-l border-[var(--surface-divider)] pl-5 text-foreground">We keep what works. I’ll explain what needs to change now and what can wait.</p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-md border border-[var(--primary)] bg-[var(--primary)] px-7 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]">
-              Tell me about your app<ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-            </Link>
-            <a href="#hardening" className="inline-flex items-center justify-center rounded-md border border-[var(--surface-divider)] bg-white px-7 py-3.5 text-base font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--surface-divider)] hover:bg-[var(--surface-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]">See what I check</a>
-          </div>
-        </div>
-      </PageIntro>
+      <ServiceIntro
+        eyebrow="Vibe to Viable"
+        title="Your AI-built app works."
+        titleAccent="Now make it dependable."
+        description="If you built the first version with AI, I’ll run the same checks I use for my own releases. We keep what works. I explain what can wait, fix the biggest risks and test the changes before customers arrive."
+        contactLabel="Tell me about your app"
+        detailHref="#hardening"
+        detailLabel="See what I check"
+      />
 
-      <section id="hardening" aria-labelledby="hardening-title" className="bg-[var(--surface-tint)] studio-section">
+      <section id="hardening" aria-labelledby="hardening-title" className="bg-white studio-section">
         <div className="studio-wrap">
           <p className="type-kicker text-[var(--primary)]">What I check</p>
           <h2 id="hardening-title" className="type-section-title mt-5">What happens outside the demo?</h2>
-          <p className="type-body-lg mt-6 max-w-[68ch]">A demo shows that a customer can place an order. It may leave you wondering whether they can see another customer’s order or accidentally pay twice.</p>
+          <div className="mt-6 flex max-w-3xl items-start gap-3 rounded-lg border border-[var(--surface-divider)] bg-[var(--surface-tint)] p-4 sm:gap-4 sm:px-6 sm:py-5">
+            <ShoppingCart className="mt-0.5 size-5 shrink-0 text-[var(--primary)] sm:size-6" aria-hidden="true" />
+            <p className="type-body">A demo shows that a customer can place an order. It may leave you wondering whether they can see another customer’s order or accidentally pay twice.</p>
+          </div>
 
           <div className="mt-8 lg:mt-12 lg:grid lg:grid-cols-3 lg:gap-y-5">
             {launchChecks.map(({ question, checks }) => (
@@ -107,20 +104,22 @@ export default function VibeToViablePage() {
         </div>
       </section>
 
-      <section className="bg-white studio-section">
+      <section className="bg-[var(--surface-tint)] studio-section">
         <div className="studio-wrap">
-          <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+          <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
             <div>
               <p className="type-kicker text-[var(--primary)]">How I work</p>
               <h2 className="type-section-title mt-5 max-w-xl text-foreground">From a working demo to a tested app.</h2>
               <p className="type-body-lg mt-6 max-w-lg text-foreground">We start with the tasks that matter most to your users. You’ll see each fix in the app and know how to check it yourself.</p>
             </div>
-            <ol className="grid gap-5 sm:grid-cols-2">
+            <ol role="list" className="divide-y divide-[var(--surface-divider)] border-y border-[var(--surface-divider)]">
               {stages.map(({ label, title, copy }) => (
-                <li key={label} className="rounded-lg border border-[var(--surface-divider)] bg-white p-6">
-                  <p className="type-meta text-[var(--primary)]">{label}</p>
-                  <h3 className="type-card-title mt-4 text-foreground">{title}</h3>
-                  <p className="type-body mt-3 text-foreground">{copy}</p>
+                <li key={label} className="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-3 py-4 sm:grid-cols-[2.5rem_minmax(0,1fr)] sm:gap-4 sm:py-5">
+                  <p className="type-meta flex size-8 items-center justify-center rounded-full border border-[var(--surface-divider)] bg-white text-[var(--primary)]">{label}</p>
+                  <div>
+                    <h3 className="type-card-title text-foreground">{title}</h3>
+                    <p className="type-body mt-2 text-foreground">{copy}</p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -128,7 +127,7 @@ export default function VibeToViablePage() {
         </div>
       </section>
 
-      <section className="bg-[var(--surface-tint)] studio-section">
+      <section className="bg-white studio-section">
         <div className="studio-wrap grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <div>
             <p className="type-kicker text-[var(--primary)]">What changes</p>
@@ -136,10 +135,10 @@ export default function VibeToViablePage() {
             <p className="type-body-lg mt-5">For Catalyser, I took an AI-built ledger prototype and added individual sign-ins, studio workspaces and private storage for project documents.</p>
             <Link href="/portfolio#catalyser" className="studio-link">See the Catalyser example →</Link>
           </div>
-          <ul className="rounded-xl border border-[var(--surface-divider)] bg-white px-6 py-2 sm:px-8 sm:py-3">
+          <ul role="list" className="divide-y divide-[var(--surface-divider)] border-y border-[var(--surface-divider)]">
             {outcomes.map((outcome) => (
-              <li key={outcome} className="flex gap-3 border-t border-[var(--surface-divider)] py-4 first:border-t-0">
-                <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[var(--brand-coral)]" aria-hidden="true" />
+              <li key={outcome} className="flex gap-3 py-4 sm:py-5">
+                <CheckCircle2 className="mt-1 size-5 shrink-0 text-[var(--primary)]" aria-hidden="true" />
                 <span className="type-body-lg text-foreground">{outcome}</span>
               </li>
             ))}
@@ -147,7 +146,7 @@ export default function VibeToViablePage() {
         </div>
       </section>
 
-      <section className="bg-white studio-section">
+      <section className="bg-[var(--surface-tint)] studio-section">
         <div className="studio-wrap">
           <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
             <div>
@@ -167,6 +166,7 @@ export default function VibeToViablePage() {
         title="What needs to work on launch day?"
         copy="Tell me what the app does, who will use it and what worries you most about launch."
         action="Tell me about your app"
+        surface="white"
       />
     </main>
   );
@@ -176,7 +176,7 @@ function FitList({ title, items, muted = false }: { title: string; items: string
   return (
     <ContentCard>
       <div className="flex items-center gap-3">
-        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[var(--primary)]">
+        <span aria-hidden="true" className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--surface-divider)] bg-white ${muted ? "text-[var(--brand-muted)]" : "text-[var(--primary)]"}`}>
           {muted ? <Gauge className="h-6 w-6" strokeWidth={1.9} /> : <ShieldCheck className="h-6 w-6" strokeWidth={1.9} />}
         </span>
         <h3 className="type-card-title text-foreground">{title}</h3>
@@ -184,7 +184,11 @@ function FitList({ title, items, muted = false }: { title: string; items: string
       <ul className="mt-6 space-y-4">
         {items.map((item) => (
           <li key={item} className="flex gap-3 text-foreground">
-            <CheckCircle2 className={`mt-1 h-5 w-5 shrink-0 ${muted ? "text-[var(--brand-muted)]" : "text-[var(--primary)]"}`} strokeWidth={2} aria-hidden="true" />
+            {muted ? (
+              <Minus className="mt-1 size-5 shrink-0 text-[var(--brand-muted)]" strokeWidth={2} aria-hidden="true" />
+            ) : (
+              <CheckCircle2 className="mt-1 size-5 shrink-0 text-[var(--primary)]" strokeWidth={2} aria-hidden="true" />
+            )}
             <span className="type-body">{item}</span>
           </li>
         ))}

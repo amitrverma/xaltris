@@ -15,7 +15,7 @@ export default function Testimonials({ audience }: { audience: Audience }) {
   const slidesId = audience + '-testimonials'
 
   return (
-    <section className="studio-section bg-white text-foreground" aria-labelledby={audience + '-heading'}>
+    <section className="studio-section bg-[var(--surface-tint)] text-foreground" aria-labelledby={audience + '-heading'}>
       <div className="studio-wrap studio-split">
         <div>
           <p className="studio-label">{audience === 'clients' ? 'From Xaltris clients' : 'From former colleagues'}</p>

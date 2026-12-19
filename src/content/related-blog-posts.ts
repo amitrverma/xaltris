@@ -1,0 +1,15 @@
+export const relatedBlogPosts: Partial<Record<string, string>> = {
+  'a-magnificent-accident': 'science-advances-one-funeral-at-a-time',
+  'biography-not-blueprint': 'science-advances-one-funeral-at-a-time',
+  'fractional-cto': 'full-cycle-engineer',
+  'full-cycle-engineer': 'writing-code-is-20-percent',
+  'hello-xaltris': 'full-cycle-engineer',
+  'llms-veteran-engineers-enterprise-grade': 'the-great-recalibration',
+  'not-a-tech-organization': 'technology-first-mindset',
+  'science-advances-one-funeral-at-a-time': 'the-margin-note-that-changed-everything',
+  'technology-first-mindset': 'not-a-tech-organization',
+  'the-great-recalibration': 'full-cycle-engineer',
+  'the-leisure-that-never-came': 'the-great-recalibration',
+  'the-margin-note-that-changed-everything': 'science-advances-one-funeral-at-a-time',
+  'writing-code-is-20-percent': 'full-cycle-engineer',
+}

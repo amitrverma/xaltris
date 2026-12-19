@@ -17,7 +17,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ file: stri
   const { file } = await params
   const page = cards.find(item => cardKey(item.path) + '.png' === file)
   if (page) return renderSiteSocialImage({
-    portrait: page.path === '/',
+    portrait: page.path === '/' || page.path === '/profile',
     title: page.socialTitle ?? page.title,
     description: page.socialDescription ?? page.description,
     label: page.label ?? 'Xaltris',

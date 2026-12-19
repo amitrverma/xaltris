@@ -6,6 +6,7 @@
   .studio-hero, .studio-section { padding-block: 2rem; }
   .studio-label, .type-kicker { font-size: .72rem; letter-spacing: .14em; }
   .studio-label { margin-bottom: .8rem; }
+  .project-tabs > a:focus-visible { outline-offset: -4px; }
   .studio-split { gap: 1rem; }
   :is(.studio-section, .studio-home, .studio-about) .type-section-title { font-size: clamp(1.8rem, 7.6vw, 2.2rem); }
   .studio-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; }
@@ -29,6 +30,6 @@
     outline-offset: 3px;
   }
   .studio-portrait figcaption { display: grid; gap: .125rem; margin-top: 0; }
-  .contact-page textarea { height: 7.5rem; }
+  .contact-page textarea { height: 6rem; }
   body > footer a { min-height: 44px; display: inline-flex; align-items: center; }
 }

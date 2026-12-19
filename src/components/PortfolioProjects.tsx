@@ -54,6 +54,26 @@ export default function PortfolioProjects({ items }: { items: PortfolioProject[]
     }
   }, [items])
 
+  useEffect(() => {
+    const strip = tabs.current
+    const selected = strip?.querySelector('[aria-selected="true"]')
+    if (!strip || !selected) return
+
+    const revealSelectedTab = () => {
+      if (strip.scrollWidth <= strip.clientWidth) return
+      const viewport = strip.getBoundingClientRect()
+      const tab = selected.getBoundingClientRect()
+      if (tab.left < viewport.left + 1 || tab.right > viewport.right - 1) {
+        strip.scrollBy({ left: tab.left - viewport.left - 2, behavior: 'instant' })
+      }
+    }
+
+    revealSelectedTab()
+    const observer = new ResizeObserver(revealSelectedTab)
+    observer.observe(strip)
+    return () => observer.disconnect()
+  }, [activeId])
+
   function select(index: number) {
     const id = items[index].id
     setActiveId(id)
@@ -74,7 +94,7 @@ export default function PortfolioProjects({ items }: { items: PortfolioProject[]
     }
     event.preventDefault()
     select(next)
-    document.getElementById(`project-tab-${items[next].id}`)?.focus()
+    document.getElementById(`project-tab-${items[next].id}`)?.focus({ preventScroll: true })
   }
 
   const ready = activeId !== null
@@ -82,7 +102,7 @@ export default function PortfolioProjects({ items }: { items: PortfolioProject[]
   return (
     <>
       <div ref={tabs} role={ready ? 'tablist' : undefined} aria-labelledby={ready ? 'projects-title' : undefined}
-        className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
+        className="project-tabs mb-3 flex gap-2 overflow-x-auto overscroll-x-contain p-0.5 md:mb-5 md:grid md:grid-cols-3 md:overflow-visible md:p-0 xl:grid-cols-6">
         {items.map(({ id, title, category }, index) => (
           <a key={id} id={`project-tab-${id}`} href={`#${id}`} role={ready ? 'tab' : undefined}
             aria-selected={ready ? activeId === id : undefined} aria-controls={ready ? id : undefined}
@@ -93,7 +113,7 @@ export default function PortfolioProjects({ items }: { items: PortfolioProject[]
               select(index)
             }}
             onKeyDown={ready ? event => onTabKey(event, index) : undefined}
-            className="relative flex min-h-20 min-w-0 flex-col justify-center rounded-md border border-[var(--surface-divider)] bg-white px-3 py-2.5 text-left aria-selected:border-[var(--primary)] aria-selected:ring-1 aria-selected:ring-[var(--primary)] motion-safe:transition-colors hover:bg-[var(--surface-tint)]">
+            className="relative flex min-h-20 min-w-0 flex-col justify-center rounded-md border border-[var(--surface-divider)] bg-white px-3 py-2.5 text-left aria-selected:border-[var(--primary)] aria-selected:ring-1 aria-selected:ring-[var(--primary)] motion-safe:transition-colors hover:bg-[var(--surface-tint)] max-md:w-[min(12rem,65%)] max-md:shrink-0">
             <span className="pr-3 text-sm font-bold leading-snug">{title}</span>
             <span className="mt-1 text-xs leading-snug text-[var(--brand-muted)]">{category}</span>
             {activeId === id && <ArrowDownRight size={15} aria-hidden="true" className="absolute right-2 top-2 text-[var(--primary)]" />}

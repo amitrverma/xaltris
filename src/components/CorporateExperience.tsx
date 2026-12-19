@@ -66,7 +66,7 @@ function ProductIllustration({ phase }: { phase: string }) {
 export default function CorporateExperience() {
   return (
     <section id="featured-foundation" aria-labelledby="corporate-title"
-      className="studio-section scroll-mt-20 bg-[var(--surface-tint)]">
+      className="studio-section scroll-mt-20 bg-white">
       <div className="studio-wrap space-y-10 lg:space-y-14">
         <div>
           <p className="studio-label">Prior corporate experience</p>

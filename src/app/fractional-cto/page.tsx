@@ -1,7 +1,6 @@
 import { pages } from '@/lib/pages'
-import PageIntro from '@/components/PageIntro'
+import ServiceIntro from '@/components/ServiceIntro'
 import {
-  ArrowDown,
   ArrowRight,
   CheckCircle2,
   Network,
@@ -60,38 +59,15 @@ export const metadata = createPageMetadata(pages.fractional_cto);
 export default function FractionalCtoPage() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-[var(--surface-tint)] text-foreground">
-      <PageIntro eyebrow="Fractional CTO">
-        <div className="grid gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-20">
-          <div>
-            <h1 className="font-display font-bold max-w-5xl text-foreground">
-              Build and scale
-              <span className="block text-[var(--primary)]">your engineering team.</span>
-            </h1>
-          </div>
-
-          <div className="border-t border-[var(--surface-divider)] pt-6 lg:mb-2">
-            <p className="type-lead max-w-2xl text-foreground">
-              I join your team part-time as a hands-on CTO. I write code alongside your developers, review designs and help resolve the technical decisions holding up a release. As a former Head of Engineering, I also help your engineers take on more responsibility.
-            </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-[var(--primary)] bg-[var(--primary)] px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
-              >
-                Tell me about your team
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <a
-                href="#responsibility"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-[var(--surface-divider)] bg-white px-7 py-3.5 font-semibold text-foreground transition hover:-translate-y-0.5 hover:bg-[var(--surface-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
-              >
-                See what I take on
-                <ArrowDown className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </PageIntro>
+      <ServiceIntro
+        eyebrow="Fractional CTO"
+        title="Build and scale"
+        titleAccent="your engineering team."
+        description="I join your team part-time as a hands-on CTO. I write code alongside your developers, review designs and help resolve the technical decisions holding up a release. As a former Head of Engineering, I also help your engineers take on more responsibility."
+        contactLabel="Tell me about your team"
+        detailHref="#responsibility"
+        detailLabel="See what I take on"
+      />
 
       <section className="bg-[var(--surface-tint)] studio-section">
         <div className="studio-wrap grid gap-10 lg:grid-cols-[0.62fr_1.38fr] lg:gap-16">

@@ -55,6 +55,13 @@ export const pages = {
     label: 'Portfolio',
     socialTitle: 'Software I’ve built.',
   },
+  profile: {
+    title: 'Amit Verma · Software Engineering Profile',
+    description: 'Meet Amit Verma, see how he works with clients at Xaltris, and explore three prior software engineering engagements.',
+    path: '/profile',
+    label: 'Amit Verma · Xaltris',
+    socialTitle: 'One-Person Software Engineering Team.',
+  },
   privacy: {
     title: "Privacy Policy",
     description: "Privacy policy for Xaltris Technologies.",

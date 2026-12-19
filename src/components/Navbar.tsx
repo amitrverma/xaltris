@@ -128,7 +128,7 @@ export default function Navbar() {
           </nav>
         )}
       </header>
-      {pathname !== "/contact" && !isOpen && <MobileContact key={pathname} />}
+      {pathname !== "/contact" && !pathname.startsWith("/blog/") && !isOpen && <MobileContact key={pathname} />}
     </>
   );
 }

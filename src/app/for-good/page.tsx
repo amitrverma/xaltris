@@ -41,7 +41,7 @@ export default function ForGoodPage() {
 
             <a
               href="mailto:hello@xaltris.com?subject=Nomination%20for%20The%20Good%20Code%20Project"
-              className="mt-8 inline-flex items-center justify-center rounded-md border border-[var(--primary)] bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-20px_rgba(165,63,67,0.8)] transition hover:-translate-y-0.5 hover:bg-[var(--primary-hover)]"
+              className="primary-cta mt-8 inline-flex items-center justify-center rounded-md border px-6 py-3 text-sm font-semibold shadow-[0_14px_30px_-20px_rgba(165,63,67,0.8)] transition hover:-translate-y-0.5"
             >
               <span className="sm:hidden">Nominate a project</span>
               <span className="hidden sm:inline">
@@ -103,7 +103,7 @@ export default function ForGoodPage() {
           </p>
           <a
             href="mailto:hello@xaltris.com?subject=Nomination%20for%20The%20Good%20Code%20Project"
-            className="mt-8 inline-flex items-center justify-center rounded-md border border-[var(--primary)] bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_-20px_rgba(165,63,67,0.8)] transition hover:-translate-y-0.5 hover:bg-[var(--primary-hover)]"
+            className="primary-cta mt-8 inline-flex items-center justify-center rounded-md border px-6 py-3 text-sm font-semibold shadow-[0_14px_30px_-20px_rgba(165,63,67,0.8)] transition hover:-translate-y-0.5"
           >
             <span className="sm:hidden">Nominate a project</span>
             <span className="hidden sm:inline">

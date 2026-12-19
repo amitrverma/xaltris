@@ -32,7 +32,7 @@ export default function MobileContact() {
       <a href={whatsAppHref} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-md border border-[var(--brand-green)]">
         <MessageCircle size={18} aria-hidden="true" /> WhatsApp
       </a>
-      <Link href="/contact" className="flex min-h-11 items-center justify-center gap-2 rounded-md bg-[var(--primary)] text-white">
+      <Link href="/contact" className="primary-cta flex min-h-11 items-center justify-center gap-2 rounded-md transition-colors">
         Talk to Amit <ArrowRight size={17} aria-hidden="true" />
       </Link>
     </nav>
