@@ -239,11 +239,8 @@ export default function HomePage() {
                 <Fragment key={line}>{index > 0 && <> <br /></>}{line}</Fragment>
               ))}
             </h1>
-            <p className="mt-5 text-balance font-display text-[clamp(1.125rem,2.4vw,1.625rem)] leading-snug font-bold text-[var(--brand-gold)] md:mt-6">
-              <em>
-                {home.hero.tagline.first.text} {home.hero.tagline.first.emphasis},{' '}
-                {home.hero.tagline.second.text} {home.hero.tagline.second.emphasis}
-              </em>
+            <p className="mt-5 text-balance text-base font-normal leading-relaxed md:mt-6">
+              {home.hero.tagline}
             </p>
             <div data-contact-intro className="mt-5 flex flex-wrap items-center justify-center gap-5 text-sm md:mt-7 xl:gap-6 xl:text-[0.9375rem]">
               <Link className="primary-cta rounded-md px-4 py-3 font-semibold transition-colors xl:px-6" href="/contact">Let’s talk<span className="hidden md:inline"> about your software</span> →</Link>

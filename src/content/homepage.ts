@@ -3,10 +3,7 @@ export const home = {
   hero: {
     eyebrow: 'Xaltris Technologies',
     lines: ['AI-Native,', 'One-Person Software', 'Engineering Team.'],
-    tagline: {
-      first: { text: 'Powered by', emphasis: 'AI' },
-      second: { text: 'Shaped by', emphasis: 'OI' },
-    },
+    tagline: 'I design, build and launch software for your business — independently.',
   },
   newSoftware: {
     eyebrow: 'What do I do?',

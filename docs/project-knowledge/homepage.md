@@ -137,6 +137,9 @@ About · Portfolio · Blog · Contact
 
 ## Decision history
 
+- 21 December 2026 · Amit replaced the homepage hero tagline “Powered by AI, Shaped by OI” with “I design, build and launch software for your business — independently.”
+  - Use regular body type and a single line where the sentence fits. Allow wrapping on narrow screens.
+
 - 21 December 2026 · Amit asked the OI disclosure to match the light-gold surface of the surrounding Engine section. Let that surface show through in both disclosure states.
 
 - 21 December 2026 · Amit moved “What is OI, by the way?” into “Powered by AI. Shaped by OI.” as a disclosure closed by default. Reuse the First Time Right interaction and retain the OI fragment, introduction, order-cancellation example and conclusion. The OI disclosure follows the Engine diagram. Continue the white and light-gold alternation across the remaining homepage chapters.
