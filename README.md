@@ -26,7 +26,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 Add approved quotes and LinkedIn attribution to `src/components/testimonials.json`. Set `audience` to `clients` for the homepage or `colleagues` for About. Readers can browse one quote at a time using the previous and next buttons.
 
-The company profile PDF is rendered from the standalone `/profile` page. Start the local site and run `python scripts/render_profiles.py --port 3000` with Playwright and its Chromium browser installed. Check the single A4 page and its links in `public/profile-assets/xaltris-profile.pdf`. The older case study URL redirects to that file.
+The company profile PDF remains available at `public/profile-assets/xaltris-profile.pdf`. The older case study URL redirects to that file. The standalone `/profile` page now redirects to `/about`. To reproduce the current PDF, use the renderer and page source from revision `46cc2b3` in a separate checkout.
 
 The separate Fractional CTO PDF still uses the print layout in `scripts/company-profile.html`. Regenerate it with `python scripts/render_profiles.py --fractional-cto`.
 

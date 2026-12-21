@@ -31,7 +31,7 @@ Use the established white and gold surfaces to mark a change in subject or task.
 
 On Portfolio and About, alternate white and light gold after the pale gold introduction. On Portfolio, both testimonial sections use light gold. Selected work, prior corporate experience and the closing contact prompt use white. On About, the founder story and closing contact prompt use white, and the working-together section uses light gold. Keep existing evidence and diagram surfaces inside those sections. See [D35](decisions.md#d35--alternating-portfolio-section-colours-19-december-2026) and [D36](decisions.md#d36--alternating-about-section-colours-19-december-2026).
 
-Home and Contact follow the same sequence under [D38](decisions.md#d38--alternating-home-and-contact-section-colours-19-december-2026). Home starts with white Why Xaltris after the introduction. Contact uses a white section for the desktop channel cards and the phone profile download.
+Home and Contact follow the same sequence under [D38](decisions.md#d38--alternating-home-and-contact-section-colours-19-december-2026). Home starts with white for “What do I do?” after the hero and alternates through the closing contact prompt. See the [homepage decision history](homepage.md#decision-history). Contact uses a white section for the desktop channel cards and the phone profile download.
 
 Use flat, divided rows for the homepage FAQ, drawing on About’s service disclosures. Keep the eyebrow above the heading and the questions, with the heading to the left at desktop widths. Align expanded answers with their question text. See [D39](decisions.md#d39--split-homepage-faq-with-ruled-rows-19-december-2026).
 

@@ -7,20 +7,19 @@ import SiteCta from '@/components/SiteCta'
 import { pages } from '@/lib/pages'
 import { AMIT_PERSON_ID, createPageMetadata, ORGANIZATION_ID, SITE_URL } from '@/lib/site-metadata'
 
-const companyProfileHref = '/profile-assets/xaltris-profile.pdf'
-
 const credentials = [
-  ['20+ years', 'Building software and leading teams'],
-  ['Former Head of Engineering', 'Enterprise software delivery'],
+  ['24 years', 'Building software and leading teams'],
+  ['Former Head of Engineering', 'Enterprise product engineering'],
   ['NIT Warangal · IIM Calcutta', 'Engineering and business education'],
 ]
 
 const chapters = [
   {
-    label: 'Before Xaltris',
-    title: ['I built software.', 'Then I built teams.'],
+    label: 'The corporate years',
+    title: ['Learning to see the bigger picture.'],
     paragraphs: [
-      'My corporate career took me from business process management at Cordys and iNautix / BNY Mellon to building 16 enterprise software solutions at Capita. As Head of Engineering, I built and led teams that delivered, maintained and evolved those systems as business needs changed.',
+      'My corporate journey took me from business process management at Cordys and iNautix / BNY Mellon to enterprise product engineering at Capita.',
+      'As my responsibilities grew, so did my understanding of what it takes to build successful software. It was as much about understanding business operations, commercial priorities and people as it was about technology.',
     ],
     link: { href: '/portfolio#featured-foundation', label: 'See the systems we built' },
   },
@@ -28,29 +27,35 @@ const chapters = [
     label: 'Back to the craft',
     title: ['I missed building software.'],
     paragraphs: [
-      'As my teams grew, I spent more of my time leading engineers and less of it writing software myself. I missed working directly with the people who would use it. I wanted to understand their problems, build something they could try and go back to the code when their feedback showed me what I’d missed.',
+      'Leading engineering teams was rewarding, but as the teams grew, I found myself spending less time building software.',
+      'What I missed was the journey from understanding a business problem to creating something that solves it. The conversations, the experimentation, the engineering and the satisfaction of seeing people use what we had built.',
     ],
   },
   {
     label: 'The turning point',
-    title: ['AI changed what one engineer could do.'],
+    title: ['AI changed what one person could do.'],
     paragraphs: [
-      'AI made it possible for me to lead the work and still be the engineer building the product. I could use agents to explore approaches, implement changes and help test them.',
-      'An agent can misunderstand a business rule and write a perfectly good test for the wrong behaviour. I founded Xaltris as an AI-native, one-person software engineering team and built the Engineering Engine to guide the agents’ work and give me evidence to decide what ships.',
+      'AI presented an interesting opportunity. Could I bring together everything I had learnt over the years and independently undertake work that would traditionally require an entire engineering team?',
+      'Xaltris is the result of exploring that question. It has allowed me to bring my experience as an engineer, a business professional and an engineering leader directly into the software I build today.',
     ],
-    link: { href: '/#engineering-engine', label: 'Explore the Engineering Engine' },
+    link: { href: '/#engineering-engine', label: 'Explore the Xaltris Engineering Engine' },
   },
 ]
 
 const support = [
   {
+    page: { path: '/#new-software', label: 'Software development' },
+    question: 'Need software designed, built and deployed?',
+    copy: 'For software I build, we can also agree on ongoing support or a documented handover to your team.',
+  },
+  {
     page: pages.fractional_cto,
-    question: 'Already have a development team?',
+    question: 'Already have an engineering team?',
     copy: 'I work alongside your developers part-time. I write code and help resolve the technical decisions holding up delivery.',
   },
   {
     page: pages.vibe_to_viable,
-    question: 'Have an AI-built prototype?',
+    question: 'Have an AI-built prototype that needs to become production software?',
     copy: 'I check where the app could fail outside the demo, fix the biggest risks and test the changes before people rely on it.',
   },
 ]
@@ -77,9 +82,12 @@ export default function About() {
         <div className="grid items-center gap-6 md:grid-cols-[1.6fr_0.8fr] md:gap-10 lg:gap-16">
           <div>
             <h1 className="font-display font-bold">
-              An engineer, <span className="block">first and foremost.</span>
+              I&apos;ve built software. <span className="block">I&apos;ve built teams.</span>
             </h1>
-            <p className="type-lead mt-5 max-w-[55ch]">I’ve spent more than two decades building software, leading engineering teams and understanding how businesses work. Today, I bring that experience directly to the software I build.</p>
+            <div className="type-lead mt-5 max-w-[55ch] space-y-4">
+              <p>Along the way, I learnt as much about businesses and people as I did about technology.</p>
+              <p>Xaltris is my way of bringing that experience together and getting back to what I enjoy most — building things.</p>
+            </div>
             <a className="studio-link" href="#story">
               The story behind Xaltris <ArrowDown className="ml-1 inline-block size-4" aria-hidden="true" />
             </a>
@@ -99,9 +107,8 @@ export default function About() {
             </div>
           ))}
         </dl>
-        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold underline underline-offset-4">
+        <div className="mt-5 text-sm font-semibold underline underline-offset-4">
           <a href={personStructuredData.sameAs[0]}>LinkedIn <ArrowUpRight className="inline-block size-3.5" aria-hidden="true" /></a>
-          <a href={companyProfileHref} download>Company profile (PDF) <ArrowDown className="inline-block size-3.5" aria-hidden="true" /></a>
         </div>
       </PageIntro>
 
@@ -133,10 +140,10 @@ export default function About() {
       <section id="working" aria-labelledby="support-title" className="studio-section scroll-mt-20 border-t border-[var(--surface-divider)] bg-[var(--surface-tint)]">
         <div className="studio-wrap grid items-start gap-7 lg:grid-cols-2 lg:gap-12">
           <div>
-            <h2 id="support-title" className="type-section-title">You work with the engineer who builds it.</h2>
+            <h2 id="support-title" className="type-section-title">Working with me.</h2>
             <div className="type-body mt-5 max-w-[58ch] space-y-4">
-              <p>When you work with Xaltris, you work with me directly. I get to know your business, make the engineering decisions, write the software and take responsibility for getting it into production.</p>
-              <p>For software I build, we can also agree on ongoing support or a documented handover to your team.</p>
+              <p>Xaltris is the business I have built around the work I enjoy doing. When you engage Xaltris, you work directly with me.</p>
+              <p>Whether you need software built from the ground up, have an existing application that needs evolving or already have an engineering team, we can work together in a way that suits your business.</p>
             </div>
           </div>
           <div className="border-t border-[var(--surface-divider)]">

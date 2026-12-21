@@ -67,8 +67,6 @@ AUDIT = r"""() => {
         (link.pathname !== '/' || link.hash !== '#engineering-engine'))
       issues.push('wrong How I work destination')
   }
-  if (location.pathname === '/' && !main.querySelector('#experience a[href="/fractional-cto"]'))
-    issues.push('the Home fractional CTO invitation must open the service page')
   const detailTargets = { '/fractional-cto': '#responsibility', '/vibe-to-viable': '#hardening' }
   const detailTarget = detailTargets[location.pathname]
   if (detailTarget) {
@@ -92,18 +90,16 @@ AUDIT = r"""() => {
     const form = enquiry?.getBoundingClientRect()
     const channels = [...main.querySelectorAll('a[href^="https://wa.me/"], a[href^="mailto:"], a[href^="tel:"]')]
       .filter(isCssVisible)
-    const profile = [...main.querySelectorAll('a[download]')].filter(isCssVisible)
     const intro = main.firstElementChild
     const followUp = main.lastElementChild
     if (!intro?.matches('.studio-hero') || getComputedStyle(intro).backgroundColor !== paper ||
-        !followUp?.matches('section') || !isCssVisible(followUp) || getComputedStyle(followUp).backgroundColor !== white ||
-        profile[0]?.closest('section') !== (phone ? followUp : intro) ||
-        (!phone && channels.some(link => !followUp.contains(link))))
-      issues.push('contact must follow its pale gold intro with a white profile or channels section')
-    if (!isCssVisible(enquiry) || channels.length !== 3 || profile.length !== 1 ||
-        (phone && (channels.some(link => link.getBoundingClientRect().bottom > form.top) ||
-          profile[0].getBoundingClientRect().top < form.bottom)))
-      issues.push('contact channels must appear once and precede the form and profile on phones')
+        !followUp?.matches('section') || (phone ? isCssVisible(followUp) :
+          !isCssVisible(followUp) || getComputedStyle(followUp).backgroundColor !== white ||
+          channels.some(link => !followUp.contains(link))))
+      issues.push('contact must show its white channels section only at tablet and desktop widths')
+    if (!isCssVisible(enquiry) || channels.length !== 3 ||
+        (phone && channels.some(link => link.getBoundingClientRect().bottom > form.top)))
+      issues.push('contact channels must appear once and precede the form on phones')
   }
   if (location.pathname === '/fractional-cto') {
     const rows = [...main.querySelectorAll('#responsibility ul > li')]
@@ -127,21 +123,22 @@ AUDIT = r"""() => {
         getComputedStyle(support.previousElementSibling).backgroundColor !== white ||
         getComputedStyle(support.nextElementSibling).backgroundColor !== white)
       issues.push('About must alternate white, light gold and white after the introduction')
-    const links = [...(support?.querySelectorAll('details a') ?? [])].map(link => link.pathname)
-    if (links.join() !== '/fractional-cto,/vibe-to-viable')
-      issues.push('About must link to both services in the support disclosures')
+    const links = [...(support?.querySelectorAll('details a') ?? [])].map(link => link.pathname + link.hash)
+    if (links.join() !== '/#new-software,/fractional-cto,/vibe-to-viable')
+      issues.push('About must link to Software development, Fractional CTO and Vibe to Viable in the support disclosures')
     if (!main.querySelector('#amit-verma a[href="#story"]') ||
         main.querySelectorAll('#story ol > li h3').length !== 3 ||
         !main.querySelector('#story a[href="/portfolio#featured-foundation"]') ||
         !main.querySelector('#story a[href="/#engineering-engine"]'))
       issues.push('About must show the three-chapter story and its evidence links')
-    if (!main.querySelector('#amit-verma a[href="/profile-assets/xaltris-profile.pdf"][download]') ||
-        !main.querySelector('#amit-verma a[href="https://www.linkedin.com/in/amitrverma/"]') ||
+    if (!main.querySelector('#amit-verma a[href="https://www.linkedin.com/in/amitrverma/"]') ||
         !main.querySelector('a[href="/contact"]'))
-      issues.push('About must link to the profile, LinkedIn and Contact')
+      issues.push('About must link to LinkedIn and Contact')
     if (main.querySelector('[aria-labelledby="colleagues-heading"], [aria-labelledby="clients-heading"]'))
       issues.push('About must show the support routes in place of testimonials')
   }
+  if (['/about', '/contact'].includes(location.pathname) && main.querySelector('a[href="/profile-assets/xaltris-profile.pdf"]'))
+    issues.push('the company profile PDF must be omitted from About and Contact')
   if (location.pathname === '/blog') {
     const listing = main.querySelector('section:has(a[href^="/blog/"])')
     if (!listing?.nextElementSibling || getComputedStyle(listing).backgroundColor !== white ||
@@ -175,40 +172,6 @@ AUDIT = r"""() => {
         related.length !== 1 || related[0].pathname === location.pathname ||
         document.querySelector('#quick-contact'))
       issues.push('posts must provide a pale gold header, white reading area and a related essay at the end')
-  }
-  if (location.pathname === '/profile') {
-    const introHeading = main.querySelector('h1')
-    const method = main.querySelector('#ways-to-work')
-    const diagram = method?.querySelector('figure')
-    const roles = ['Project knowledge', 'Original Intelligence', 'AI agents', 'Engineering OS', 'Engineering Kit']
-    if (introHeading?.textContent.trim() !== 'One-Person Software Engineering Team.' ||
-        introHeading.querySelector('em')?.textContent !== 'Team.' ||
-        !isCssVisible(diagram) || [...diagram.querySelectorAll('h3')].map(h => h.textContent).join() !== roles.join())
-      issues.push('Profile must show the boutique headline and the complete Engineering Engine illustration')
-    const sections = [...main.querySelectorAll(':scope > section')]
-    const surfaces = sections.map(section => getComputedStyle(section).backgroundColor)
-    if (surfaces.join('|') !== [paper, white, tint, white].join('|'))
-      issues.push('Profile must open with pale gold and alternate white and light gold')
-    for (const section of [sections[0], sections.at(-1)]) {
-      const selectors = ['a.primary-cta[href="/contact"]', 'a[href="/profile-assets/xaltris-profile.pdf"][download]']
-      if (selectors.some(selector => !section?.querySelector(selector)?.checkVisibility({visibilityProperty: true})))
-        issues.push('Profile intro and close must each offer a visible contact link and PDF download')
-    }
-    const projects = [...main.querySelectorAll('#work li')]
-    const destinations = ['/portfolio#veltrix', '/portfolio#sarasai', '/portfolio#stocai']
-    if (!main.querySelector('a[href="/#engineering-engine"]') ||
-        projects.map(project => project.querySelector('a')?.getAttribute('href')).join() !== destinations.join())
-      issues.push('Profile must link to the Engine and the three prior client engagements')
-    const wide = matchMedia('(min-width: 64rem)').matches
-    const bounds = projects.map(project => project.getBoundingClientRect())
-    if (projects.slice(1).some((project, index) => {
-      const style = getComputedStyle(project)
-      const previous = bounds[index]
-      const current = bounds[index + 1]
-      return wide
-        ? style.borderInlineStartWidth !== '1px' || Math.abs(current.top - previous.top) > 1 || current.left < previous.right - 1
-        : style.borderTopWidth !== '1px' || Math.abs(current.left - previous.left) > 1 || current.top < previous.bottom - 1
-    })) issues.push('Profile client engagements must use three ruled columns on desktop and stack on phones')
   }
   if (location.pathname === '/vibe-to-viable') {
     if (!main.querySelector('a[href="/contact"]') || !main.querySelector('a[href="/portfolio#catalyser"]'))
@@ -381,6 +344,8 @@ def check():
     redirects.update({
         '/case-studies/ferox': '/portfolio', '/case-studies/neurocient': '/portfolio',
     })
+    redirects.update({'/profile': '/about', '/profile/': '/about'})
+    redirects['/case-studies/xaltris-technologies.pdf'] = '/profile-assets/xaltris-profile.pdf'
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page()
@@ -395,11 +360,18 @@ def check():
         expected.update('/blog/' + file.stem for file in essays.glob('*.mdx'))
         if paths != expected:
             raise ValueError(f'Unexpected routes in the local sitemap: {paths}')
-        paths.update(['/privacy', '/profile', '/terms'])
+        paths.update(['/privacy', '/terms'])
         for path, destination in redirects.items():
             response = page.request.get(ROOT + path, max_redirects=0)
             if response.status != 308 or response.headers.get('location') != destination:
                 failures.append((path, 'expected a permanent redirect to ' + destination))
+        if page.request.get(ROOT + '/cards/profile.png', max_redirects=0).status != 404:
+            failures.append(('/cards/profile.png', 'retired Profile preview must be unavailable'))
+        for filename in ('xaltris-profile.pdf', 'xaltris-fractional-cto-service.pdf'):
+            path = '/profile-assets/' + filename
+            response = page.request.get(ROOT + path)
+            if response.status != 200 or not response.body().startswith(b'%PDF-'):
+                failures.append((path, 'expected the existing PDF download'))
         for slug in report_slugs:
             path = '/case-studies/' + slug + '-case-study%2Epdf'
             response = page.request.get(ROOT + path, max_redirects=0)
@@ -421,13 +393,6 @@ def check():
                 if issues:
                     failures.append((path, width, issues))
         page.set_viewport_size({'width': 1440, 'height': 900})
-        page.goto(ROOT + '/profile')
-        page.locator('main .studio-hero a[download]').evaluate("link => link.style.visibility = 'hidden'")
-        if 'Profile intro and close must each offer a visible contact link and PDF download' not in page.evaluate(AUDIT):
-            failures.append(('/profile', 'profile audit missed a hidden intro download'))
-        page.locator('#work ul').evaluate("list => list.style.display = 'block'")
-        if 'Profile client engagements must use three ruled columns on desktop and stack on phones' not in page.evaluate(AUDIT):
-            failures.append(('/profile', 'profile audit missed client engagements incorrectly stacked on desktop'))
         page.goto(ROOT + '/vibe-to-viable')
         page.locator('#hardening').evaluate("section => section.style.backgroundColor = 'var(--surface-tint)'")
         if 'Vibe to Viable must alternate white and light gold after the pale gold intro' not in page.evaluate(AUDIT):
@@ -455,13 +420,14 @@ def check():
             failures.append(('/contact', 'Send message is below the first screen on a 375 × 667 phone'))
         page.get_by_role('navigation', name='Contact options').evaluate(
             "nav => document.querySelector('form').after(nav)")
-        if 'contact channels must appear once and precede the form and profile on phones' not in page.evaluate(AUDIT):
+        if 'contact channels must appear once and precede the form on phones' not in page.evaluate(AUDIT):
             failures.append(('/contact', 'contact audit missed mobile channels below the form'))
+        page.set_viewport_size({'width': 1440, 'height': 900})
         page.locator('main > section:last-child').evaluate('''section => {
           section.style.transition = 'none'
           section.style.backgroundColor = '#fbf5e6'
         }''')
-        if 'contact must follow its pale gold intro with a white profile or channels section' not in page.evaluate(AUDIT):
+        if 'contact must show its white channels section only at tablet and desktop widths' not in page.evaluate(AUDIT):
             failures.append(('/contact', 'contact audit missed the tinted follow-up section'))
 
         page.emulate_media(reduced_motion='reduce')

@@ -53,6 +53,12 @@ summary::-webkit-details-marker {
 header.site-header { background: var(--brand-header); }
 header.site-header nav, footer.site-footer { background: var(--brand-green); }
 
+/* Map the wordmark's header-green matte to black so screen blending reveals the footer green. */
+.footer-wordmark {
+  filter: grayscale(1) brightness(.67) contrast(3);
+  mix-blend-mode: screen;
+}
+
 .primary-cta {
   background-color: var(--primary);
   border-color: var(--primary);

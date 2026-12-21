@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { footerPages } from "../lib/navigation";
 
@@ -8,7 +9,9 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl">
         <div className="grid items-center gap-5 border-b border-white/12 pb-6 md:grid-cols-[1fr_auto_auto] md:gap-8 md:pb-10">
           <div>
-            <p className="font-display text-3xl font-extrabold leading-tight">Xaltris</p>
+            <Link href="/" aria-label="Xaltris home" className="inline-flex align-top">
+              <Image src="/logo.png" alt="" width={176} height={80} unoptimized className="footer-wordmark h-11 w-auto" />
+            </Link>
             <p className="mt-4 max-w-sm leading-7 text-white/78">
               An AI-native, one-person software engineering team.
             </p>

@@ -15,7 +15,7 @@ export const pages = {
     description: "Why Amit Verma went from Head of Engineering to founding Xaltris, an AI-native, one-person software engineering team.",
     path: "/about",
     label: "About Amit",
-    socialTitle: "An engineer, first and foremost.",
+    socialTitle: "I've built software. I've built teams.",
   },
   blog: {
     title: 'Amit Verma’s blog on technology, work and science',
@@ -54,13 +54,6 @@ export const pages = {
     path: '/portfolio',
     label: 'Portfolio',
     socialTitle: 'Software I’ve built.',
-  },
-  profile: {
-    title: 'Amit Verma · Software Engineering Profile',
-    description: 'Work directly with Amit Verma to design and build software around how your business works.',
-    path: '/profile',
-    label: 'Amit Verma · Xaltris',
-    socialTitle: 'One-Person Software Engineering Team.',
   },
   privacy: {
     title: "Privacy Policy",

@@ -1,54 +1,32 @@
-import { BadgeCheck, Building2, Compass, Handshake, MessagesSquare, ShieldCheck, Sparkle, UserRound, Zap } from 'lucide-react'
+import { Compass, MessagesSquare, ShieldCheck, Zap } from 'lucide-react'
+import Link from 'next/link'
 import { home } from '../content/homepage'
 
-const benefitIcons = [BadgeCheck, MessagesSquare, Zap, Compass, ShieldCheck]
+const benefitIcons = [ShieldCheck, Compass, MessagesSquare, Zap]
 
 export default function DeliveryBenefits() {
+  const { title, intro, items, link } = home.benefits
+
   return (
-    <div className="min-w-0">
-      <div aria-hidden="true" className="mb-5 rounded-xl border border-[var(--surface-divider)] bg-linear-to-br from-[var(--surface-paper)] to-[var(--surface-wash)] px-4 py-4 sm:px-6">
-        <div className="mx-auto flex max-w-md items-center">
-          <span className="grid size-12 shrink-0 place-items-center rounded-full border border-[var(--surface-divider)] bg-white text-foreground">
-            <Building2 className="size-6" strokeWidth={1.7} />
-          </span>
-          <span className="flex-1 border-t border-dashed border-[var(--brand-gold)]" />
-          <div className="relative grid size-[4.75rem] shrink-0 place-items-center rounded-full border border-dashed border-[var(--brand-gold)]">
-            <span className="grid size-14 place-items-center rounded-full bg-[var(--primary)] text-white">
-              <Handshake className="size-7" strokeWidth={1.7} />
-            </span>
-            <Sparkle className="absolute -top-0.5 right-1 size-3 fill-[var(--brand-gold)] text-[var(--brand-gold)]" />
-            <Sparkle className="absolute bottom-1 left-0.5 size-2.5 fill-[var(--brand-gold)] text-[var(--brand-gold)]" />
-          </div>
-          <span className="flex-1 border-t border-dashed border-[var(--brand-gold)]" />
-          <span className="grid size-12 shrink-0 place-items-center rounded-full border border-[var(--surface-divider)] bg-white text-foreground">
-            <UserRound className="size-6" strokeWidth={1.7} />
-          </span>
-        </div>
-      </div>
-      <ul role="list" className="grid gap-x-6 sm:grid-cols-2">
-        {home.benefits.map(({ title, description }, index) => {
+    <div className="mt-8 border-t border-[var(--surface-divider)] pt-6 md:mt-10 md:pt-8">
+      <h3 className="type-section-title">{title}</h3>
+      <p className="type-body mt-3 max-w-[75ch]">{intro}</p>
+      <ul role="list" className="mt-5 grid gap-x-5 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map(({ title, description }, index) => {
           const Icon = benefitIcons[index]
-          const isLast = index === home.benefits.length - 1
-          const rowStyle = isLast
-            ? 'mt-2 border-l-2 border-[var(--primary)] bg-[var(--surface-tint)] px-3.5 sm:col-span-2'
-            : 'border-t border-[var(--surface-divider)]'
-          const iconStyle = index % 2 === 0
-            ? 'bg-[var(--surface-wash)] text-[var(--primary)]'
-            : 'bg-[var(--brand-sage)] text-foreground'
 
           return (
-            <li key={title} className={`py-3.5 ${rowStyle}`}>
-              <h3 className="flex items-center gap-2.5 text-base font-bold leading-snug">
-                <span className={`grid size-8 shrink-0 place-items-center rounded-md ${iconStyle}`}>
-                  <Icon aria-hidden="true" className="size-[1.125rem]" strokeWidth={1.8} />
-                </span>
-                {title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed sm:text-[0.9375rem]">{description}</p>
+            <li key={title} className="min-w-0 border-b border-[var(--surface-divider)] py-4 lg:border-b-0 lg:border-l lg:py-1 lg:pl-5 lg:first:border-l-0 lg:first:pl-0">
+              <span className="mb-3 grid size-10 place-items-center rounded-lg border border-[var(--surface-divider)] bg-[var(--surface-paper)] text-foreground">
+                <Icon aria-hidden="true" className="size-5" strokeWidth={1.7} />
+              </span>
+              <h4 className="font-bold leading-snug lg:min-h-11">{title}</h4>
+              <p className="type-body mt-2 max-w-[64ch]">{description}</p>
             </li>
           )
         })}
       </ul>
+      <Link className="studio-link" href={link.href}>{link.label}<span aria-hidden="true"> →</span></Link>
     </div>
   )
 }

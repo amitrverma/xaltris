@@ -3,24 +3,15 @@
 import { limits, parseEnquiry } from '../../lib/enquiry'
 import PageIntro from '@/components/PageIntro'
 import { useState } from 'react'
-import { Download, Mail, MessageCircle, Phone, Send } from 'lucide-react'
+import { Mail, MessageCircle, Phone, Send } from 'lucide-react'
 import { contactPhoneE164, contactPhoneDisplay, whatsAppHref } from '../../lib/contact'
 
 const contactEmail = 'hello@xaltris.com'
-const companyProfileHref = '/profile-assets/xaltris-profile.pdf'
 const contactChannels = [
   { label: 'WhatsApp', detail: 'Fastest for a quick first conversation.', value: 'Start a chat', href: whatsAppHref, Icon: MessageCircle, external: true },
   { label: 'Email', detail: 'Best for a detailed brief, context, or documents.', value: contactEmail, href: `mailto:${contactEmail}?subject=Project%20conversation%20with%20Xaltris`, Icon: Mail },
   { label: 'Call', detail: 'Useful when the problem is easier to talk through.', value: contactPhoneDisplay, href: `tel:${contactPhoneE164}`, Icon: Phone },
 ]
-
-function ProfileDownload() {
-  return (
-    <a href={companyProfileHref} download className="inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-[var(--brand-gold)] underline-offset-4 hover:decoration-current md:mt-7">
-      <Download className="size-4 shrink-0" aria-hidden="true" />Download company profile
-    </a>
-  )
-}
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
@@ -73,7 +64,6 @@ export default function ContactPage() {
                 </a>
               ))}
             </nav>
-            <div className="hidden md:block"><ProfileDownload /></div>
           </div>
           <form data-ph-no-capture="" aria-label="Send me a message" onSubmit={handleSubmit} className="rounded-xl bg-white p-4 text-foreground border border-[var(--surface-divider)] sm:p-8 lg:flex lg:flex-col lg:p-5">
             <h2 className="mb-3 font-display text-2xl font-bold md:hidden">Send me a message</h2>
@@ -95,12 +85,11 @@ export default function ContactPage() {
         </div>
       </PageIntro>
 
-      <section className="studio-section bg-white">
+      <section className="studio-section hidden bg-white md:block">
         <div className="studio-wrap">
-          <div className="md:hidden"><ProfileDownload /></div>
-          <h2 className="type-kicker hidden text-[var(--primary)] md:block">Choose a channel</h2>
+          <h2 className="type-kicker text-[var(--primary)]">Choose a channel</h2>
 
-          <div className="mt-6 hidden grid-cols-3 gap-5 md:grid">
+          <div className="mt-6 grid grid-cols-3 gap-5">
             {contactChannels.map(({ label, detail, value, href, Icon, external }) => (
               <a key={label} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} className="group flex min-h-[16rem] flex-col justify-between gap-3 rounded-xl border border-[var(--surface-divider)] bg-white p-6 shadow-[0_18px_45px_-38px_rgba(22,47,42,0.55)] transition-all hover:-translate-y-1 hover:border-[var(--brand-coral)]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-coral)]/50">
                 <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-[var(--surface-tint)] text-[#315348]"><Icon className="h-6 w-6" strokeWidth={1.9} aria-hidden="true" /></span>

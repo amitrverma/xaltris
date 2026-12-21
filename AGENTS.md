@@ -4,6 +4,8 @@ Check Git status and the actual revision. Respect work in progress. Use [the pro
 
 Respect the [Engineering Engine boundaries](docs/project-knowledge/engineering-engine.md). Preserve the full Engineering OS practice set. Extend it only where a general engineering practice warrants it. The Kit guides repeatable execution and evaluation. Keep business rules, decisions, project-specific checks and results with the project, even when shared tooling runs those checks.
 
+For small, reversible changes, use the shortest workflow that verifies the requested result and satisfies explicit project requirements. For a local copy or style tweak, inspect the affected area, make the edit, check the result, run any explicitly required checks, and stop. Reserve Engineering OS and Kit workflows, independent review and broader checks for material changes or cases where the project or user explicitly requires them.
+
 ## Before a material change
 
 - Before composing or changing a UI section, apply the [section rules](docs/project-knowledge/design-system.md#section-rules--18-december-2026) to every column and breakpoint. Keep website-wide visual rules in that record and page-specific content decisions in the relevant page record.

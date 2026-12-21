@@ -207,6 +207,12 @@ Amit supplied the Profile eyebrow “One-Person Boutique Software Studio” and 
 
 Place the shared Xaltris Engineering Engine illustration immediately below the new section copy. Keep its capabilities, roles and links to Home intact. This updates the introduction and method portions of D45. Preserve the prior client engagements, canonical URL, contact, section fragments and downloads. Verify desktop and phone reflow, the regenerated social preview and the print PDF’s legibility and link destinations.
 
+### D47 · Retire the standalone Profile, 21 December 2026
+
+Amit asked to retire `/profile`. Restore the permanent redirect to `/about` from D15 so previously shared links still reach the founder introduction. This replaces the standalone page and its dedicated social preview from D44–D46. The company profile and Fractional CTO PDFs keep their existing download addresses and contents. Verify the redirect, sitemap and preview inventory, and both PDFs. Deployment and PDF changes are outside this request.
+
+Amit then removed the company profile download options from About and Contact. Previously shared PDF URLs remain available. Contact retains its compact channel links on phones and the channel cards on wider screens.
+
 ## Recommendations awaiting agreement
 
 - “I build the software your business needs.” is a candidate. Alternatives remain open.

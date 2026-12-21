@@ -31,9 +31,9 @@ function Connections({ lower = false }) {
   )
 }
 
-export default function EngineeringEngine({ compactPrint = false }: { compactPrint?: boolean }) {
+export default function EngineeringEngine() {
   return (
-    <div className={compactPrint ? `${styles.section} ${styles.compactPrint}` : styles.section}>
+    <div className={styles.section}>
       <figure className={styles.engine}>
         <div className={styles.upper}>
           <div className={styles.pair}>

@@ -77,7 +77,7 @@ for path in sorted(paths | {"/terms", "/privacy"}):
         assert len(questions) == 10
         assert questions[0]["name"] == "How can one person realistically handle everything?"
         assert "by separate agreement for software I build" in questions[8]["acceptedAnswer"]["text"]
-        for href in ["/portfolio#veltrix", "/portfolio#stocai", "/fractional-cto", "/for-good", "#engineering-engine"]:
+        for href in ["/portfolio#startup-ai-work", "/portfolio", "/about#working", "/for-good", "#engineering-engine"]:
             assert ('href="' + href + '"').encode() in body, href
     if path == "/portfolio":
         assert b"built and maintain" in body
