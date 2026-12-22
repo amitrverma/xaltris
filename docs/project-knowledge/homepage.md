@@ -250,3 +250,11 @@ About · Portfolio · Blog · Contact
 - 18 December 2026 · D12 restores the original ten questions and long explanations from f549ae3. The live source is [faqs.ts](../../src/content/faqs.ts). Keep the current scope for inherited work, AI use and hands-on technical leadership. Keep historical slides outside the accordion.
 
 - 18 December 2026 · Keep the ten original questions and their reasoning. Amit requested answers about half the length of the restored version. Preserve the support boundary and hands-on CTO role in the shorter copy.
+
+- 22 December 2026 - The [AI & OI explainer](ai-oi.md) supersedes the two inline disclosures. Keep #original-intelligence after the Engine and #first-time-right between productivity and the wider benefits as links to /ai-oi and /ai-oi#ftr respectively.
+
+- 22 December 2026 - Amit approved one mention of 24 years per page. Keep it in How do I do it?, the Original Intelligence heading and the About statistic. The hands-on benefit now describes direct involvement.
+
+- 22 December 2026 - The [experience and judgement guidance](brand-and-voice.md#experience-expertise-and-judgement--22-december-2026) extends that rule to approximate durations. It supersedes the “two decades” wording in the Engineering OS diagram and FAQ. Describe what Amit decides and checks. Keep the reading order and existing illustrations.
+
+- 22 December 2026 - Amit replaced the two explainer invitations with conversational questions. Keep "What is OI, by the way?" and "What do I mean by First Time Right?" in their existing positions with the same destinations.

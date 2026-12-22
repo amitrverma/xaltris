@@ -3,7 +3,7 @@ export const faqs: { question: string; answer: string[]; more?: { href: string; 
   {
     question: "How can one person realistically handle everything?",
     answer: [
-      "I use the Xaltris Engineering Engine to put two decades of engineering experience into practice. I translate your business requirements into a system design, identify where it could fail and define how we’ll know it works.",
+      "I use the Xaltris Engineering Engine to bring my engineering practices, tools and knowledge of your business together. I translate your business requirements into a system design, identify where it could fail and define how we’ll know it works.",
       "I then direct AI agents to work in parallel. While I write code, one agent can test a critical workflow and another can check how a change affects the rest of the system. I review the code and test results and decide what’s ready to ship.",
     ],
   },
@@ -44,7 +44,7 @@ export const faqs: { question: string; answer: string[]; more?: { href: string; 
     answer: [
       "No. I build and deploy software for everyday use, from customer-facing products to internal systems. Even when the first release is small, I plan for production from the first engineering decision.",
       "That means deciding who can access which data, how we’ll detect failures, how we’ll recover and where the system may come under strain as usage grows. I build those safeguards into the architecture, tests and deployment process. Before launch, I test how the software behaves when something goes wrong.",
-      "AI agents help me implement changes, test them, investigate failures and document the system. Managed services and automation reduce routine operational work. My experience running production systems guides what I check before release and what we monitor afterwards.",
+      "AI agents help me implement changes, test them, investigate failures and document the system. Managed services and automation reduce routine operational work. I use what I’ve learnt from running production systems to determine what to check before release and what to monitor afterwards.",
       "For software I build, we can agree on ongoing support or I can help your team take over.",
     ],
     more: { href: '/portfolio#catalyser', label: 'See the Catalyser example' },

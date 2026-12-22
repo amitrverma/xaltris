@@ -213,6 +213,10 @@ Amit asked to retire `/profile`. Restore the permanent redirect to `/about` from
 
 Amit then removed the company profile download options from About and Contact. Previously shared PDF URLs remain available. Contact retains its compact channel links on phones and the channel cards on wider screens.
 
+### D48 · Experience and judgement, 22 December 2026
+
+Amit approved the [experience and judgement guidance](brand-and-voice.md#experience-expertise-and-judgement--22-december-2026). Retain the three explicit tenure references across Home, AI & OI and About. Explain engineering decisions and practices in the shared diagram and FAQ. This supersedes D47’s instruction to preserve the company PDF contents only for the Original Intelligence and Engineering OS captions. Keep the retired route, download locations, project evidence and Fractional CTO PDF unchanged.
+
 ## Recommendations awaiting agreement
 
 - “I build the software your business needs.” is a candidate. Alternatives remain open.

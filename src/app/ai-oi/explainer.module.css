@@ -1,0 +1,9 @@
+.page section { scroll-margin-top: 5rem; }
+.page { overflow-wrap: anywhere; color: var(--foreground); }
+.node {
+  padding: clamp(.75rem, 2vw, 1.5rem);
+  background: var(--surface-tint);
+  border: 1px solid var(--surface-divider);
+  border-radius: .75rem;
+}
+.page figcaption.node { background: var(--surface-wash); }

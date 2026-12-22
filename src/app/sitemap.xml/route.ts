@@ -7,7 +7,7 @@ import matter from 'gray-matter'
 export const dynamic = 'force-static'
 
 export function GET() {
-  const routes = [pages.home, pages.portfolio, pages.about, pages.blog, pages.contact, pages.fractional_cto, pages.vibe_to_viable, pages.for_good]
+  const routes = [pages.home, pages.portfolio, pages.about, pages.blog, pages.ai_oi, pages.contact, pages.fractional_cto, pages.vibe_to_viable, pages.for_good]
   const directory = path.join(process.cwd(), 'src/content/blog')
   const essays = readdirSync(directory).filter(file => file.endsWith('.mdx')).map(file => {
     const { data } = matter(readFileSync(path.join(directory, file), 'utf-8'))

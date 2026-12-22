@@ -1,7 +1,6 @@
 import { ArrowRight, ArrowUp, ClipboardCheck, PencilRuler, RotateCcw, Search, TrendingUp, Wrench } from 'lucide-react'
-import { home } from '../content/homepage'
+import { comparison } from '../content/ai-oi'
 
-const { comparison } = home.firstTimeRight
 const start = 'border-[var(--surface-divider)] bg-[var(--surface-paper)] text-foreground'
 const reworkNodes = [
   { Icon: PencilRuler, style: start },

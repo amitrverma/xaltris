@@ -356,7 +356,7 @@ def check():
         paths = {urlsplit(loc.text).path or '/' for loc in
                  ElementTree.fromstring(sitemap.body()).findall('.//{*}loc')}
         essays = Path(__file__).resolve().parents[1] / 'src/content/blog'
-        expected = {'/', '/portfolio', '/about', '/blog', '/contact', '/fractional-cto', '/vibe-to-viable', '/for-good'}
+        expected = {'/', '/portfolio', '/about', '/blog', '/ai-oi', '/contact', '/fractional-cto', '/vibe-to-viable', '/for-good'}
         expected.update('/blog/' + file.stem for file in essays.glob('*.mdx'))
         if paths != expected:
             raise ValueError(f'Unexpected routes in the local sitemap: {paths}')

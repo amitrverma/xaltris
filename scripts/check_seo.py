@@ -64,7 +64,7 @@ urls = [node.text for node in ET.fromstring(fetch("/sitemap.xml")[0]).findall(".
 paths = {urlsplit(url).path or "/" for url in urls}
 assert len(paths) == len(urls) and all(url.startswith(SITE + "/") for url in urls)
 essays = Path(__file__).resolve().parents[1] / "src/content/blog"
-expected = {"/", "/portfolio", "/about", "/blog", "/contact", "/fractional-cto", "/vibe-to-viable", "/for-good"}
+expected = {"/", "/portfolio", "/about", "/blog", "/ai-oi", "/contact", "/fractional-cto", "/vibe-to-viable", "/for-good"}
 expected.update("/blog/" + file.stem for file in essays.glob("*.mdx"))
 assert paths == expected, paths ^ expected
 seen = set()

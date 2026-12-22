@@ -17,6 +17,14 @@ export const pages = {
     label: "About Amit",
     socialTitle: "I've built software. I've built teams.",
   },
+  ai_oi: {
+    title: 'Powered by AI. Shaped by OI. | Xaltris Technologies',
+    absoluteTitle: true,
+    socialTitle: 'Powered by AI. Shaped by OI.',
+    description: 'How Xaltris combines cross-functional engineering judgement, AI coding agents and an evolving engineering system to build software.',
+    label: 'AI & OI',
+    path: '/ai-oi',
+  },
   blog: {
     title: 'Amit Verma’s blog on technology, work and science',
     description: 'Essays from Amit Verma on technology, work, organizations, science, history, and the human patterns that connect them.',

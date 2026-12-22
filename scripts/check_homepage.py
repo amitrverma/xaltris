@@ -40,24 +40,16 @@ AUDIT = r"""() => {
     if (!lead || (wide ? lead.right > supporting.left + 1 || Math.abs(lead.top - supporting.top) > 1 :
       lead.bottom > supporting.top + 1)) errors.push('why-xaltris-layout')
   }
-  const firstTimeRight = main.querySelector('details#first-time-right')
-  const summary = firstTimeRight?.querySelector('summary')
+  const firstTimeRight = main.querySelector('a#first-time-right')
   const productivity = whyHeadings.find(heading => heading.textContent.trim() === 'Three sources of engineering productivity')
   const benefits = whyHeadings.find(heading => heading.textContent.trim() === 'Beyond engineering productivity')
-  if (!visible(summary) || summary.textContent.trim() !== 'First Time Right!' ||
+  if (!visible(firstTimeRight) ||
       !why?.contains(firstTimeRight) ||
       !(productivity?.compareDocumentPosition(firstTimeRight) & Node.DOCUMENT_POSITION_FOLLOWING) ||
       !(benefits?.compareDocumentPosition(firstTimeRight) & Node.DOCUMENT_POSITION_PRECEDING))
     errors.push('first-time-right-placement')
-  if (firstTimeRight?.open) errors.push('first-time-right-default')
-  if (firstTimeRight && getComputedStyle(firstTimeRight).backgroundColor !== 'rgb(255, 255, 255)')
-    errors.push('background:first-time-right')
-  const comparison = firstTimeRight?.querySelector('figure')
-  if (!comparison?.querySelector('svg')) errors.push('diagram:first-time-right')
-  const paths = [...(comparison?.querySelectorAll('ol') ?? [])].map(list =>
-    [...list.querySelectorAll('li')].map(step => step.textContent.trim()).join('|'))
-  if (paths.join(';') !== 'Design and build|Discover an avoidable omission|Revisit design and code;Design and build|Learn through testing and use|Refine and extend software')
-    errors.push('iteration-paths')
+  if (firstTimeRight && (firstTimeRight.getAttribute('href') !== '/ai-oi#ftr' || !firstTimeRight.textContent.trim()))
+    errors.push('first-time-right-link')
   if (!visible(why?.querySelector('a[href="/portfolio#startup-ai-work"]'))) errors.push('client-work-link')
   if (document.documentElement.scrollWidth > innerWidth) errors.push('overflow')
   const hero = main.querySelector('h1')
@@ -104,14 +96,10 @@ AUDIT = r"""() => {
       errors.push('engine-fragments')
 
     const figure = engine.querySelector('figure')
-    const oi = engine.querySelector('details#original-intelligence')
-    const oiSummary = oi?.querySelector('summary')
-    if (!visible(oiSummary) || oiSummary.textContent.trim() !== 'What is OI, by the way?' ||
-        !(figure?.compareDocumentPosition(oi) & Node.DOCUMENT_POSITION_FOLLOWING))
+    const oi = engine.querySelector('a#original-intelligence')
+    if (!visible(oi) || !(figure?.compareDocumentPosition(oi) & Node.DOCUMENT_POSITION_FOLLOWING))
       errors.push('oi-placement')
-    if (oi?.open) errors.push('oi-default')
-    if (oi && !['rgba(0, 0, 0, 0)', getComputedStyle(engine).backgroundColor].includes(getComputedStyle(oi).backgroundColor))
-      errors.push('background:original-intelligence')
+    else if (oi.getAttribute('href') !== '/ai-oi' || !oi.textContent.trim()) errors.push('oi-link')
     if ([...engine.querySelectorAll('h3')].some(heading => visible(heading) && !figure?.contains(heading) && !oi?.contains(heading)))
       errors.push('engine-explanations')
     const bridge = [...engine.querySelectorAll('p')].find(p => p.textContent.trim() ===
@@ -184,10 +172,7 @@ def challenge(page):
               </div>
               <div><figure><svg><circle r="10"/></svg></figure></div>
             </div>
-            <details id="original-intelligence">
-              <summary>What is OI, by the way?</summary>
-              <h3>Cross-functional engineering thinking</h3>
-            </details>
+            <a id="original-intelligence" href="/ai-oi">What is OI, by the way?</a>
           </section>
         </div></div>
         <section id="why-xaltris"><p class="studio-label">Why Xaltris</p>
@@ -195,15 +180,7 @@ def challenge(page):
             <div><h2 style="margin:0">What does it mean to you?</h2></div>
             <div><h3>Three sources of engineering productivity</h3></div>
           </div>
-          <details id="first-time-right" style="background:white">
-              <summary>First Time Right!</summary>
-              <figure>
-                <figcaption>Not all iteration is the same.</figcaption>
-                <svg><circle r="10"/></svg>
-                <ol><li>Design and build</li><li>Discover an avoidable omission</li><li>Revisit design and code</li></ol>
-                <ol><li>Design and build</li><li>Learn through testing and use</li><li>Refine and extend software</li></ol>
-              </figure>
-          </details>
+          <a id="first-time-right" href="/ai-oi#ftr">What do I mean by First Time Right?</a>
           <h3>Beyond engineering productivity</h3><a href="/portfolio#startup-ai-work">See client work</a>
         </section>
         <section id="experience" style="background:#fbf5e6"><p class="studio-label">Where have I done it?</p><h2>Business needs turned into working software.</h2>
@@ -232,15 +209,12 @@ def challenge(page):
         'section-order': "document.querySelector('#how-i-work').before(why)",
         'method-order, engine-fragments': "main.querySelector('#how-i-work').after(main.querySelector('#examples'))",
         'oi-placement': "engine.after(engine.querySelector('#original-intelligence'))",
-        'oi-default': "engine.querySelector('#original-intelligence').open = true",
-        'background:original-intelligence': "engine.querySelector('#original-intelligence').style.background = 'white'",
+        'oi-link': "engine.querySelector('#original-intelligence').href = '/ai-oi#ftr'",
         'why-xaltris-order, first-time-right-placement': "why.querySelector('h3').before(why.querySelector(':scope > h3'))",
         'why-xaltris-layout': "why.querySelector('h2').parentElement.parentElement.style.gridTemplateColumns = '1fr'",
         'first-time-right-placement': "firstTimeRight.previousElementSibling.before(firstTimeRight)",
-        'first-time-right-default': "firstTimeRight.open = true",
-        'background:first-time-right': "firstTimeRight.style.background = '#fbf5e6'",
-        'iteration-paths': "firstTimeRight.querySelector('ol li:last-child').remove()",
-        'client-work-link': "why.querySelector('a').href = '/portfolio'",
+        'first-time-right-link': "firstTimeRight.href = '/ai-oi'",
+        'client-work-link': """why.querySelector('a[href="/portfolio#startup-ai-work"]').href = '/portfolio'""",
         'new-software-link': "document.querySelector('#new-software a').href = '/about'",
         'background:new-software': "document.querySelector('#new-software').style.background = '#fbf5e6'",
         'background:engineering-engine': "engine.style.backgroundColor = '#eef4f8'",
@@ -250,7 +224,6 @@ def challenge(page):
         'above-eyebrow:why-xaltris': "why.querySelector('h3').style.transform = 'translateY(-500px)'",
         'above-eyebrow:engineering-engine': "engine.querySelector('h2 + div > p').style.transform = 'translateY(-200px)'",
         'eyebrow:why-xaltris': "why.querySelector('.studio-label').remove()",
-        'diagram:first-time-right': "firstTimeRight.querySelector('figure svg').remove()",
         'oi-regression': '''engine.querySelector('figure').append("I decide what’s worth building.")''',
         'engine-label': "engine.querySelector('.studio-label').textContent = 'How I work'",
         'engine-fragments': "main.querySelector('#examples').removeAttribute('id')",
@@ -264,7 +237,7 @@ def challenge(page):
         'contact-invitation': "document.querySelector('#lets-talk a').href = '/about'",
         'faq-layout': "document.querySelector('#faq h2').parentElement.style.gridTemplateColumns = '1fr'",
         'faq-dividers': "document.querySelector('#faq details').style.border = '1px solid #dfcf99'",
-        'motion:why-xaltris': "firstTimeRight.querySelector('summary').animate([{opacity:1},{opacity:.5}], 10000)",
+        'motion:why-xaltris': "firstTimeRight.animate([{opacity:1},{opacity:.5}], 10000)",
     }
     for expected, change in cases.items():
         actual = page.evaluate("""() => {

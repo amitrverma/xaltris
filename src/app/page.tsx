@@ -3,10 +3,9 @@ import FaqSection from '../components/FaqSection'
 import EngineeringEngine from '../components/EngineeringEngine'
 import DeliveryBenefits from '../components/DeliveryBenefits'
 import ContentCard from '../components/ContentCard'
-import FirstTimeRightFlow from '../components/FirstTimeRightFlow'
 import SiteCta from '../components/SiteCta'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, BriefcaseBusiness, CircleCheck, ClipboardCheck, ClipboardList, Database, LayoutGrid, MessagesSquare, MousePointer2, Plug, Plus, Receipt, Server, ShieldCheck, Workflow, Zap } from 'lucide-react'
+import { ArrowDown, ArrowRight, CircleCheck, MessagesSquare, Zap } from 'lucide-react'
 import { Fragment, type ReactNode } from 'react'
 import { home } from '../content/homepage'
 import { createPageMetadata } from '../lib/site-metadata'
@@ -44,22 +43,13 @@ function HomeSection({ id, copy, sideContent, belowContent, surface = 'white', c
   )
 }
 
-function HomeDisclosure({ id, title, surface = 'section', children }: {
-  id: string
-  title: string
-  surface?: 'section' | 'white'
-  children: ReactNode
-}) {
-  const background = surface === 'white' ? ' bg-white' : ''
-
+function ExplainerLink({ id }: { id: keyof typeof home.explainer }) {
+  const { label, fragment } = home.explainer[id]
   return (
-    <details id={id} className={`group scroll-mt-24 border-y border-[var(--surface-divider)] px-4 sm:px-6${background}`}>
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-4">
-        <span className="type-card-title">{title}</span>
-        <Plus aria-hidden="true" className="size-7 shrink-0 rounded-full border border-[var(--surface-divider)] p-1 text-[var(--primary)] group-open:rotate-45" />
-      </summary>
-      <div className="pb-6 pt-2 md:pb-8">{children}</div>
-    </details>
+    <Link id={id} href={pages.ai_oi.path + fragment} className="inline-flex min-h-11 scroll-mt-24 items-center gap-2 font-semibold text-[var(--primary)] underline-offset-4 hover:underline">
+      {label}
+      <ArrowRight aria-hidden="true" className="size-5 shrink-0" />
+    </Link>
   )
 }
 
@@ -79,89 +69,13 @@ function EngineSection() {
             <p className="type-card-title mt-4 text-center text-[var(--primary)]">{engine.label}</p>
           </div>
         }
-        belowContent={<OriginalIntelligence />}
+        belowContent={<ExplainerLink id="original-intelligence" />}
       >
         <div className="type-body-lg max-w-[60ch] space-y-4 text-pretty">
           {engine.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </HomeSection>
     </div>
-  )
-}
-
-const perspectiveIcons = {
-  Business: BriefcaseBusiness,
-  Product: LayoutGrid,
-  UX: MousePointer2,
-  Architecture: Workflow,
-  Data: Database,
-  Integration: Plug,
-  Security: ShieldCheck,
-  Quality: ClipboardCheck,
-  Operations: Server,
-  Commercial: Receipt,
-}
-
-function OriginalIntelligence() {
-  const { originalIntelligence: copy } = home
-  const { example, takeaway } = copy
-  return (
-    <HomeDisclosure id="original-intelligence" title={copy.title}>
-      <div className={homeColumns}>
-        <div className="type-body-lg max-w-[60ch] space-y-4 text-pretty">
-          <p>{copy.intro}</p>
-          <p>{copy.definition}</p>
-        </div>
-        <div className="min-w-0 space-y-6">
-          <ContentCard>
-            <h3 className="type-card-title">{example.title}</h3>
-            <div className="mt-3 flex items-start gap-3 rounded-lg border border-[var(--surface-divider)] bg-[var(--surface-tint)] p-3 sm:mt-4 sm:p-4">
-              <ClipboardList aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-[var(--primary)]" strokeWidth={1.7} />
-              <div>
-                <p className="type-small">{example.label}</p>
-                <h4 className="mt-1 text-lg font-bold leading-snug">{example.requirement}</h4>
-              </div>
-            </div>
-            <p className="type-body mt-4 sm:mt-5">{example.description}</p>
-            <dl className="mt-4 grid gap-x-6 min-[30rem]:grid-cols-2 sm:mt-5">
-              {example.perspectives.map(([discipline, question]) => {
-                const Icon = perspectiveIcons[discipline]
-                return (
-                  <div key={discipline} className="border-t border-[var(--surface-divider)] py-2 sm:py-3">
-                    <dt className="flex items-center gap-2 font-semibold">
-                      <Icon aria-hidden="true" className="size-4 shrink-0 text-[var(--primary)]" strokeWidth={1.7} />
-                      {discipline}
-                    </dt>
-                    <dd className="type-body mt-1">{question}</dd>
-                  </div>
-                )
-              })}
-            </dl>
-          </ContentCard>
-          <div className="max-w-[64ch]">
-            <h3 className="type-card-title">{takeaway.title}</h3>
-            <p className="type-body mt-2 font-semibold">{takeaway.lead}</p>
-            {takeaway.paragraphs.map(paragraph => <p key={paragraph} className="type-body mt-2">{paragraph}</p>)}
-          </div>
-        </div>
-      </div>
-    </HomeDisclosure>
-  )
-}
-
-function FirstTimeRightDisclosure() {
-  const { firstTimeRight } = home
-
-  return (
-    <HomeDisclosure id="first-time-right" title={firstTimeRight.title} surface="white">
-      <div className={homeColumns}>
-        <div className="type-body-lg max-w-[60ch] space-y-4 text-pretty">
-          {firstTimeRight.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-        </div>
-        <FirstTimeRightFlow />
-      </div>
-      <p className="type-body-lg mt-5 max-w-[75ch] text-pretty md:mt-6"><strong>{firstTimeRight.conclusion}</strong></p>
-    </HomeDisclosure>
   )
 }
 
@@ -203,7 +117,7 @@ function WhyXaltris() {
       </ContentCard>
     } belowContent={
       <>
-        <FirstTimeRightDisclosure />
+        <ExplainerLink id="first-time-right" />
         <DeliveryBenefits />
       </>
     }>

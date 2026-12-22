@@ -3,7 +3,7 @@ export const home = {
   hero: {
     eyebrow: 'Xaltris Technologies',
     lines: ['AI-Native,', 'One-Person Software', 'Engineering Team.'],
-    tagline: 'I design, build and launch software for your business — independently.',
+    tagline: 'I design, build and launch software for your business.',
   },
   newSoftware: {
     eyebrow: 'What do I do?',
@@ -48,7 +48,7 @@ export const home = {
       },
       {
         title: 'Senior expertise, hands-on',
-        description: 'You get the benefit of 24 years of experience building, leading and running software systems, applied directly to the design, development and operation of your software.',
+        description: 'You work directly with me on the decisions that shape your software. I carry those decisions through design, development and day-to-day operation.',
       },
       {
         title: 'Build software without building a team',
@@ -64,69 +64,20 @@ export const home = {
     paragraphs: [
       'What makes it possible for me to operate as a one-person engineering team is the combination of 24 years of experience building, leading and running software systems and the engineering capacity that AI now gives me.',
       'I have built the Xaltris Engineering Engine to bring the two together. It combines my engineering practices, tools and methods of verification with the knowledge and context of your business.',
-      'AI extends what I can execute independently. My engineering experience and understanding of your business guide what gets built, how it is built and when it is ready for release.',
+      'AI extends what I can execute independently. I decide what gets built, how it is built and when it is ready for release, guided by your business requirements and engineering considerations.',
     ],
     capabilities: [
       ['Project knowledge', 'Your business rules, requirements, constraints and acceptance criteria'],
       ['AI agents', 'Analyse, design, implement, test, deploy and investigate issues'],
-      ['Engineering OS', 'Two decades of engineering practices, codified as standards agents follow'],
+      ['Engineering OS', 'Engineering practices and standards that guide AI execution.'],
       ['Engineering Kit', 'Evaluation methods, test harnesses and guardrails, versioned and runnable'],
     ],
-    judgment: 'My experience and knowledge of your business guide the work.',
+    judgment: 'My judgement and understanding of your business guide the work.',
     feedback: 'Continuous testing, review and learning inform my engineering decisions throughout development.',
   },
-  originalIntelligence: {
-    title: 'What is OI, by the way?',
-    intro: 'Building software involves far more than writing code. It requires multiple perspectives — business, product, user experience, architecture, security, quality and operations. This is why we traditionally bring together cross-functional engineering teams.',
-    definition: 'Over the last 24 years, I have worked across these disciplines, both building software myself and leading teams that build it. The ability to bring these perspectives together, understand their interplay and make informed engineering decisions is what I call OI, or the Original Intelligence.',
-    example: {
-      title: 'OI in action',
-      label: 'A seemingly simple business requirement',
-      requirement: 'Allow customers to cancel their orders.',
-      description: 'While the business intent is clear, translating it into working software requires answering several questions. Each discipline looks at the same requirement from a different perspective.',
-      perspectives: [
-        ['Business', 'When can an order be cancelled?'],
-        ['Product', 'Should partial cancellations be supported?'],
-        ['UX', 'How do we prevent accidental cancellations?'],
-        ['Architecture', 'What if fulfilment has already started?'],
-        ['Data', 'How do we preserve transaction history?'],
-        ['Integration', 'How are payments and refunds handled?'],
-        ['Security', 'Who is authorised to cancel?'],
-        ['Quality', 'What about simultaneous cancellation requests?'],
-        ['Operations', 'How do we recover from failed refunds?'],
-        ['Commercial', 'Who absorbs the payment gateway charges?'],
-      ],
-    },
-    takeaway: {
-      title: 'Cross-functional engineering thinking',
-      lead: 'Multiple interconnected perspectives. One informed solution.',
-      paragraphs: [
-        'The answers to these questions are not independent of each other. A decision made from one perspective often has implications across several others.',
-        'OI is not merely the ability to perform multiple roles. It is the ability to think across their boundaries.',
-      ],
-    },
-  },
-  firstTimeRight: {
-    title: 'First Time Right!',
-    paragraphs: [
-      'The real cost of getting software wrong is rarely limited to fixing the code. It can mean revisiting business decisions, redesigning parts of the application, delaying a release or disrupting an existing business operation.',
-      'By considering the broader implications of a requirement before building it, I aim to reduce the likelihood of these situations.',
-      "First Time Right doesn't mean getting everything perfect on the first attempt. There will always be iteration as we learn more about your business and how people use the software.",
-    ],
-    comparison: {
-      title: 'Not all iteration is the same.',
-      rework: {
-        title: 'Avoidable rework',
-        steps: ['Design and build', 'Discover an avoidable omission', 'Revisit design and code'],
-        outcome: 'Time spent revisiting earlier work',
-      },
-      iteration: {
-        title: 'Productive iteration',
-        steps: ['Design and build', 'Learn through testing and use', 'Refine and extend software'],
-        outcome: 'Time spent moving the software forward',
-      },
-    },
-    conclusion: 'First Time Right means spending more of your time and investment on moving the software forward, rather than revisiting decisions that could have been better informed in the first place.',
+  explainer: {
+    'original-intelligence': { label: 'What is OI, by the way?', fragment: '' },
+    'first-time-right': { label: 'What do I mean by First Time Right?', fragment: '#ftr' },
   },
   experience: {
     eyebrow: 'Where have I done it?',

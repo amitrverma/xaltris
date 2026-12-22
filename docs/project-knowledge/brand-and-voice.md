@@ -1,5 +1,13 @@
 # Brand and voice
 
+## Experience, expertise and judgement · 22 December 2026
+
+Amit approved this approach for business and technical readers. Establish experience once, demonstrate expertise through the work and explain how judgement affects a decision. The current tenure reference is 24 years. Use it once each in the homepage Engine introduction, the AI & OI heading and the About statistic. Count written numbers and approximate durations such as “two decades” when checking repetition. Review the figure with Amit before changing it across those surfaces.
+
+Use experience for professional background, expertise for a specific capability and judgement for decisions about design, risk and release. Describe the Engineering OS through its practices and standards. Use project knowledge for the client’s business rules and constraints. Prefer a project, test or concrete decision when it can demonstrate the point. Keep relevant credentials such as former Head of Engineering and “Senior expertise, hands-on”.
+
+Read the whole journey, including shared diagrams, collapsed FAQ answers, structured data and downloadable profiles. A reader should see how engineering judgement guides release checks without encountering another tenure claim. Preserve historical articles, attributed testimonials, client evidence and references to user or customer experience. This decision changes copy only. Keep navigation, layouts, engagement terms and the separate Fractional CTO download unchanged.
+
 ## Logo assets
 
 21 December 2026 · Amit supplied an updated white Xaltris wordmark on the existing header green (`#638475`). Use the supplied artwork for the navigation and social cards, trimming the square source’s vertical margins to retain the existing wide proportions. Keep the standalone X for browser and app icons, using the X from the supplied lettering. Retain the public asset URLs and verify the logo on phone and desktop, the generated social cards and the icon sizes.

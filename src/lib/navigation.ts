@@ -6,6 +6,7 @@ export const mainPages = [
   about,
   portfolio,
   blog,
+  { name: "AI & OI", href: "/ai-oi" },
   { name: "Contact", href: "/contact" },
 ] as const;
 
