@@ -28,7 +28,7 @@ export default function TermsPage() {
             Questions about these terms can be sent to{" "}
             <a
               href="mailto:hello@xaltris.com"
-              className="font-semibold text-[var(--primary)] underline underline-offset-2 transition-colors hover:text-[var(--primary-hover)]"
+              className="text-link"
             >
               hello@xaltris.com
             </a>

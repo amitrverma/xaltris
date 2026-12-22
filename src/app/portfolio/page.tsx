@@ -29,10 +29,18 @@ export default function PortfolioPage() {
         </div>
       </PageIntro>
 
-      <section id="startup-ai-work" aria-labelledby="projects-title"
+      <section id="startup-ai-work" aria-labelledby="selected-work-heading"
         className="studio-section scroll-mt-20 border-b border-[var(--surface-divider)] bg-white">
         <div className="studio-wrap">
-          <h2 id="projects-title" className="studio-label">Selected work</h2>
+          <p id="projects-title" className="studio-label">Selected work</p>
+          <div className="mb-8 grid gap-5 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
+            <h2 id="selected-work-heading" className="type-section-title text-balance">
+              Different businesses. Different problems.
+            </h2>
+            <p className="type-body-lg max-w-[62ch] text-pretty">
+              From early-stage products to operational platforms, each engagement has involved understanding a different business, its challenges and translating those into working software.
+            </p>
+          </div>
           <PortfolioProjects items={examples} />
         </div>
       </section>

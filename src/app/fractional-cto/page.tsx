@@ -1,7 +1,6 @@
 import { pages } from '@/lib/pages'
 import ServiceIntro from '@/components/ServiceIntro'
 import {
-  ArrowRight,
   CheckCircle2,
   Network,
 } from "lucide-react";
@@ -147,9 +146,8 @@ export default function FractionalCtoPage() {
             <p className="type-body-lg mt-6 max-w-lg text-foreground">
               If your team needs ongoing technical direction and you’re not ready for a full-time chief technology officer, I can work alongside your engineers on a part-time basis.
             </p>
-            <Link href="/portfolio#featured-foundation" className="mt-6 inline-flex items-center gap-2 font-semibold text-foreground underline decoration-[var(--brand-gold)] underline-offset-4 hover:decoration-current">
+            <Link href="/portfolio#featured-foundation" className="mt-6 inline-flex items-center text-link">
               Read about my earlier work
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 

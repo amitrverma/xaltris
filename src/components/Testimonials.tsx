@@ -32,7 +32,7 @@ export default function Testimonials({ audience }: { audience: Audience }) {
                 <figure key={id} className={`col-start-1 row-start-1 ${index === i ? '' : 'invisible'}`}>
                   <blockquote className="text-base leading-relaxed font-normal md:text-lg">“{testimonial}”</blockquote>
                   <figcaption className="mt-5 text-sm leading-relaxed">
-                    <a className="inline-flex items-center gap-2 font-bold text-[var(--primary)] hover:underline focus-visible:underline"
+                    <a className="inline-flex items-center gap-2 text-link"
                       href={linkedin_url} target="_blank" rel="noopener noreferrer">
                       {name}<span className="sr-only"> on LinkedIn (opens in a new tab)</span>
                       <Linkedin size={19} aria-hidden="true" className="rounded-sm bg-[#0a66c2] p-0.5 text-white" fill="currentColor" strokeWidth={0} />

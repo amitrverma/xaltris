@@ -76,7 +76,7 @@ export default function Navbar() {
                   key={name}
                   href={href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`rounded-full px-3.5 py-2 transition-all duration-200 ${
+                  className={`rounded-full px-2 py-2 whitespace-nowrap lg:px-3.5 transition-all duration-200 ${
                     isActive
                       ? "bg-white text-foreground shadow-[0_10px_26px_-18px_rgba(0,0,0,0.55)]"
                       : "text-white hover:underline hover:underline-offset-4"

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, MessageCircle } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 import { whatsAppHref } from '../lib/contact'
 
 export default function MobileContact() {
@@ -32,8 +32,8 @@ export default function MobileContact() {
       <a href={whatsAppHref} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-md border border-[var(--brand-green)]">
         <MessageCircle size={18} aria-hidden="true" /> WhatsApp
       </a>
-      <Link href="/contact" className="primary-cta flex min-h-11 items-center justify-center gap-2 rounded-md transition-colors">
-        Talk to Amit <ArrowRight size={17} aria-hidden="true" />
+      <Link href="/contact" className="primary-cta flex min-h-11 items-center justify-center rounded-md transition-colors">
+        Talk to Amit
       </Link>
     </nav>
   )

@@ -1,4 +1,4 @@
-import { ArrowDown, BrainCircuit, CodeXml } from 'lucide-react'
+import { BrainCircuit, CodeXml } from 'lucide-react'
 import EngineeringEngine from '@/components/EngineeringEngine'
 import FirstTimeRightFlow from '@/components/FirstTimeRightFlow'
 import PageIntro from '@/components/PageIntro'
@@ -42,7 +42,7 @@ export default function AiOi() {
               <p>Today, AI gives me the engineering capacity to undertake much of that work independently. What makes this possible is the combination of that capacity with my experience building software, leading engineering teams and running software systems.</p>
               <p>I call this Powered by AI, Shaped by OI.</p>
             </div>
-            <a href="#oi" className="studio-link">Explore how it works <ArrowDown className="inline size-4" /></a>
+            <a href="#oi" className="studio-link">Explore how it works</a>
           </div>
           <figure className="text-center">
             <div className="grid grid-cols-2 gap-3">

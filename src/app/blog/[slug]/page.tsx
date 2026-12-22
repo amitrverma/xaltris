@@ -1,8 +1,9 @@
+import { workWithMe } from '@/lib/navigation'
 import PageIntro from '@/components/PageIntro'
 import ShareLink from '@/components/ShareLink'
 import { relatedBlogPosts } from '@/content/related-blog-posts'
 import { blogSlugs, formatBlogDate, readBlogPost, type BlogPostData } from '@/lib/blog'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -28,8 +29,8 @@ function BlogPostHeader({ data, title }: { data: BlogPostData; title: string }) 
 
   return (
     <PageIntro variant="article" eyebrow={
-      <Link href="/blog" className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">
-        <ArrowLeft className="size-4" aria-hidden="true" /> All notes
+      <Link href="/blog" className="inline-flex min-h-11 items-center text-link">
+        All notes
       </Link>
     }>
       <h1 id="essay-title" className="max-w-[25ch] font-display font-bold text-balance">{title}</h1>
@@ -37,7 +38,7 @@ function BlogPostHeader({ data, title }: { data: BlogPostData; title: string }) 
         By{' '}
         <Link
           href="/about"
-          className="text-[var(--primary)] underline decoration-1 underline-offset-4 transition-colors hover:text-[var(--primary-hover)]"
+          className="text-link"
         >
           {author}
         </Link>
@@ -136,15 +137,15 @@ function ReadingEnd({ url, title, related }: {
             <ArrowRight aria-hidden="true" className="mt-1 size-5 text-[var(--primary)]" />
           </Link>
         )}
-        <Link href="/blog" className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--primary)] underline-offset-4 hover:underline">
-          <ArrowLeft className="size-4" aria-hidden="true" /> All notes
+        <Link href="/blog" className="mt-2 inline-flex min-h-11 items-center text-link">
+          All notes
         </Link>
 
         <div className="mt-4 border-t border-[var(--surface-divider)] pt-5">
           <p className="type-body">I’m Amit Verma. I run Xaltris, an AI-native, one-person software engineering team.</p>
           <div className="mb-2 flex flex-wrap gap-x-6">
-            <Link href="/about" className="studio-link">My story →</Link>
-            <Link href="/#engineering-engine" className="studio-link">How I work →</Link>
+            <Link href="/about" className="studio-link">My story</Link>
+            <Link href={workWithMe.href} className="studio-link">Work with me</Link>
           </div>
           <ShareLink url={url} title={title} />
         </div>

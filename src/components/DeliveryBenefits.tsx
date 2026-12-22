@@ -26,7 +26,7 @@ export default function DeliveryBenefits() {
           )
         })}
       </ul>
-      <Link className="studio-link" href={link.href}>{link.label}<span aria-hidden="true"> →</span></Link>
+      <Link className="studio-link" href={link.href}>{link.label}</Link>
     </div>
   )
 }

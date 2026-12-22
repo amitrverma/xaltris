@@ -21,8 +21,10 @@ export const home = {
     paragraphs: [
       'When you invest in software, the cost of engineering is only part of the equation.',
       'There is the cost of coordinating people, managing delivery and correcting avoidable omissions. There is also the cost of waiting — another month of manual operations, a delayed product launch or a business opportunity left unexplored.',
-      'The opportunity with a one-person engineering team is to reduce these overheads, allowing more of your time, money and attention to go towards building your software and growing your business.',
     ],
+    approach: 'A one-person engineering team changes these economics. With business, product and engineering considerations coming together from the outset, less effort goes into coordination, fewer decisions are lost in translation and fewer things need to be built twice. This is the essence of my',
+    approachEnding: 'approach to software delivery.',
+    outcome: 'More of your time, money and attention goes towards building your software and growing your business.',
     productivity: {
       title: 'Three sources of engineering productivity',
       intro: 'Engineering productivity is not just about how quickly software can be built. It is also about how much effort goes into coordinating the work and how much of that work needs to be revisited.',
@@ -77,7 +79,7 @@ export const home = {
   },
   explainer: {
     'original-intelligence': { label: 'What is OI, by the way?', fragment: '' },
-    'first-time-right': { label: 'What do I mean by First Time Right?', fragment: '#ftr' },
+    'first-time-right': { label: 'First Time Right', fragment: '#ftr' },
   },
   experience: {
     eyebrow: 'Where have I done it?',

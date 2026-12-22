@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { footerPages } from "../lib/navigation";
@@ -18,25 +17,24 @@ export default function Footer() {
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5">
             {footerPages.map(({ name, href }) => (
-              <Link key={href} href={href} className="inline-flex min-h-11 items-center hover:underline">
+              <Link key={href} href={href} className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4">
                 {name}
               </Link>
             ))}
-            <Link href="/for-good" className="inline-flex min-h-11 items-center hover:underline">For Good</Link>
+            <Link href="/for-good" className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4">For Good</Link>
           </nav>
-          <Link href="/contact" className="primary-cta inline-flex min-h-11 items-center gap-2 justify-self-start rounded-md border px-5 font-semibold transition-colors">
+          <Link href="/contact" className="primary-cta inline-flex min-h-11 items-center justify-self-start rounded-md border px-5 font-semibold transition-colors">
             Contact Amit
-            <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
           </Link>
         </div>
 
         <div className="flex flex-col gap-4 pt-7 text-white sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} Xaltris Technologies.</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <Link href="/privacy" className="hover:text-white">Privacy</Link>
-            <Link href="/terms" className="hover:text-white">Terms</Link>
-            <a href="mailto:hello@xaltris.com" className="hover:text-white">Email</a>
-            <a href="https://www.linkedin.com/in/amitrverma/" target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a>
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4">Privacy</Link>
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4">Terms</Link>
+            <a href="mailto:hello@xaltris.com" className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4">Email</a>
+            <a href="https://www.linkedin.com/in/amitrverma/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4">LinkedIn</a>
           </div>
         </div>
       </div>

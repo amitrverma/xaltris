@@ -30,7 +30,7 @@ export default function FaqSection() {
             </summary>
             <div className="max-w-[68ch] space-y-4 pr-5 pb-5 text-base leading-7 text-[var(--brand-muted)] md:pb-6">
               {faq.answer.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              {faq.more && <Link className="studio-link" href={faq.more.href}>{faq.more.label} →</Link>}
+              {faq.more && <Link className="studio-link" href={faq.more.href}>{faq.more.label}</Link>}
             </div>
           </details>
         ))}

@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowDownRight, ArrowUpRight, CheckCircle2, Plus, RotateCcw } from 'lucide-react'
+import { ArrowDownRight, CheckCircle2, Plus, RotateCcw } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import type { Project } from '@/lib/products'
 
@@ -140,8 +140,8 @@ export default function PortfolioProjects({ items }: { items: PortfolioProject[]
                 </div>
                 {project.websiteHref && (
                   <a href={project.websiteHref} target="_blank" rel="noopener noreferrer"
-                    className="mt-3 inline-flex min-h-11 items-center gap-1 font-semibold underline underline-offset-4">
-                    Visit website<span className="sr-only"> for {project.title}</span><ArrowUpRight size={16} aria-hidden="true" />
+                    className="mt-3 inline-flex min-h-11 items-center text-link">
+                    Visit website<span className="sr-only"> for {project.title}</span>
                   </a>
                 )}
               </div>

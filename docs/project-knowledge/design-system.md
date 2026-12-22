@@ -23,6 +23,12 @@ Illustrate relationships. The Why Xaltris relationship illustration and the Engi
 
 Review desktop and mobile independently. Measure whether the first screen identifies the work and the engineer, how soon a visitor can recognise their need, and whether competing headlines or duplicated actions obscure the next step.
 
+## Text links
+
+On light surfaces, use `text-link` for inline links and actions with their own layout. Use `studio-link` for a standalone link that needs the standard top margin. Both use semibold primary red text and a 2px gold underline that turns red on hover or keyboard focus. Article links inherit this treatment. Keep text links free of decorative arrows. Keep links identifiable before hover, including on touchscreens.
+
+Keep header and footer navigation white with an underline on hover. Preserve the separate styles for buttons, tabs, linked cards and sharing controls.
+
 ## Service introductions and section transitions
 
 Use [ServiceIntro](../../src/components/ServiceIntro.tsx) for the two service pages. Put the headline first, followed by one explanation of who the service helps and what the work involves. Keep the explanation beside the headline on wide screens and below it on phones. Follow it with the enquiry link and a secondary link to the relevant detail. Keep the shared eyebrow above both columns.

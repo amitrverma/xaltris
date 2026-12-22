@@ -200,12 +200,6 @@ body {
   margin: 1.5rem 0;
 }
 
-.prose a {
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .blog-essay, .fermat-article {
   max-width: 48rem;
   margin: 0 auto;
@@ -315,14 +309,6 @@ body {
   font-size: clamp(1.35rem, 2.5vw, 1.7rem);
   font-style: italic;
   line-height: 1.55;
-}
-
-.blog-essay-content a {
-  color: var(--primary);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
 }
 
 .blog-essay-content hr {
@@ -444,14 +430,6 @@ body {
 
 .fermat-article em {
   color: inherit;
-}
-
-.fermat-article a {
-  color: var(--fermat-accent);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
 }
 
 .fermat-lead-paragraph::first-letter {
@@ -749,8 +727,17 @@ body {
 .studio-about .type-section-title { font-size: clamp(2.1rem, 3.5vw, 3.15rem); }
 .studio-about .studio-hero { scroll-margin-top: 5rem; }
 .studio-label { margin-bottom: 1.25rem; font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--primary); }
-.studio-link { display: inline-block; margin-top: 1rem; font-weight: 600; color: var(--primary); text-decoration: underline; text-underline-offset: .3em; text-decoration-color: var(--brand-gold); text-decoration-thickness: 2px; }
-.studio-link:hover { text-decoration-color: currentColor; }
+.studio-link { display: inline-block; margin-top: 1rem; }
+
+:is(.studio-link, .text-link, .prose a, .blog-essay-content a, .fermat-article a) {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline 2px var(--brand-gold);
+  text-underline-offset: .3em;
+  &:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+  }
+}
 .studio-split { display: grid; gap: 2rem; }
 .studio-hero {
   position: relative;

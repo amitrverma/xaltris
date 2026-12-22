@@ -2,7 +2,7 @@ import type { StudyId } from './case-studies'
 
 export type Project = {
   id: StudyId
-  kind: 'Independent product' | 'Vibe to Viable' | 'MVP' | 'Client engagement' | 'Enterprise experience'
+  kind: 'Independent product' | 'Vibe to Viable' | 'MVP' | 'Client engagement' | 'New product development' | 'Enterprise experience'
   category: string
   title: string
   context: string
@@ -16,9 +16,9 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "veltrix",
-    kind: "Client engagement",
+    kind: "New product development",
     category: "Recruitment",
-    title: "Veltrix Global Connect",
+    title: "Veltrix Connect",
     context: "How can two companies share a candidate without losing control of the hiring record?",
     summary: "Employers and agencies used email and spreadsheets to manage hiring. I built a marketplace where verified partners can agree on a role, share candidates privately and track payments.",
     outcome: "Each partner can see what’s waiting for them and check the history of a hiring decision.",
@@ -28,7 +28,7 @@ export const projects: Project[] = [
   },
   {
     id: "sarasai",
-    kind: "Client engagement",
+    kind: "New product development",
     category: "Cloud training",
     title: "SarasAI Cloud Labs",
     context: "Who checks an AI-generated lab before it uses cloud resources?",
@@ -40,7 +40,7 @@ export const projects: Project[] = [
   },
   {
     id: "stocai",
-    kind: "Client engagement",
+    kind: "New product development",
     category: "Career development",
     title: "Better Corporate Life",
     context: "How can coaching pick up where the last session ended?",

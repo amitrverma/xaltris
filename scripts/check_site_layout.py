@@ -62,11 +62,17 @@ AUDIT = r"""() => {
   if (eyebrow && Math.abs(eyebrow.getBoundingClientRect().left -
       main.querySelector('#why-xaltris .studio-label').getBoundingClientRect().left) > 1)
     issues.push('homepage eyebrow margin')
-  for (const link of main.querySelectorAll('a')) {
-    if (/^How I work\b/i.test(link.textContent.trim()) &&
-        (link.pathname !== '/' || link.hash !== '#engineering-engine'))
-      issues.push('wrong How I work destination')
-  }
+  const workLink = (scope, name) => [...document.querySelectorAll(scope + ' a[href="/about#working"]')]
+    .some(link => link.textContent.trim() === name)
+  if (!workLink('header.site-header nav', 'Work With Me'))
+    issues.push('missing Work With Me navigation link to About')
+  if ((location.pathname === '/' && !workLink('.home-hero', 'Work with me')) ||
+      (location.pathname.startsWith('/blog/') && !workLink('main aside', 'Work with me')))
+    issues.push('missing Work with me invitation to About')
+  if (location.pathname === '/about' && main.querySelector('#working h2')?.textContent.trim() !== 'Working with me.')
+    issues.push('missing Working with me destination')
+  if ([...document.querySelectorAll('.primary-cta')].some(a => a.textContent.includes('→') || a.querySelector('.lucide-arrow-right')))
+    issues.push('side arrow on a primary action')
   const detailTargets = { '/fractional-cto': '#responsibility', '/vibe-to-viable': '#hardening' }
   const detailTarget = detailTargets[location.pathname]
   if (detailTarget) {

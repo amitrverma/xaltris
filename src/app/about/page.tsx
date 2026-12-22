@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
@@ -89,7 +89,7 @@ export default function About() {
               <p>Xaltris is my way of bringing that experience together and getting back to what I enjoy most — building things.</p>
             </div>
             <a className="studio-link" href="#story">
-              The story behind Xaltris <ArrowDown className="ml-1 inline-block size-4" aria-hidden="true" />
+              The story behind Xaltris
             </a>
           </div>
           <figure className="order-first w-36 md:order-last md:mx-auto md:w-full md:max-w-[15.5rem]">
@@ -107,8 +107,8 @@ export default function About() {
             </div>
           ))}
         </dl>
-        <div className="mt-5 text-sm font-semibold underline underline-offset-4">
-          <a href={personStructuredData.sameAs[0]}>LinkedIn <ArrowUpRight className="inline-block size-3.5" aria-hidden="true" /></a>
+        <div className="mt-5 text-sm">
+          <a className="text-link" href={personStructuredData.sameAs[0]}>LinkedIn</a>
         </div>
       </PageIntro>
 
@@ -128,7 +128,7 @@ export default function About() {
                   </div>
                   <div className="type-body max-w-[65ch] space-y-3">
                     {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-                    {link && <Link className="studio-link" href={link.href}>{link.label} <ArrowUpRight className="inline-block size-4" aria-hidden="true" /></Link>}
+                    {link && <Link className="studio-link" href={link.href}>{link.label}</Link>}
                   </div>
                 </div>
               </li>
@@ -158,7 +158,7 @@ export default function About() {
                 </summary>
                 <div className="type-body max-w-[58ch] pb-5">
                   <p>{copy}</p>
-                  <Link href={page.path} className="studio-link">Explore {page.label} <ArrowUpRight className="inline-block size-4" aria-hidden="true" /></Link>
+                  <Link href={page.path} className="studio-link">Explore {page.label}</Link>
                 </div>
               </details>
             ))}

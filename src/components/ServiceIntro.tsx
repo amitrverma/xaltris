@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import Link from 'next/link'
 
 import PageIntro from './PageIntro'
@@ -34,10 +34,9 @@ export default function ServiceIntro({
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/contact"
-              className="primary-cta inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-5 py-3 font-semibold transition-colors"
+              className="primary-cta inline-flex min-h-11 items-center justify-center rounded-md border px-5 py-3 font-semibold transition-colors"
             >
               {contactLabel}
-              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </Link>
             <a
               href={detailHref}

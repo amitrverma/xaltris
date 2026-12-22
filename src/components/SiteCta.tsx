@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 type SiteCtaProps = {
@@ -32,9 +31,8 @@ export default function SiteCta({
             <h2 id={id ? `${id}-title` : undefined} className={compact ? "font-display text-2xl font-bold sm:text-3xl" : "type-section-title max-w-3xl text-foreground"}>{title}</h2>
             {copy && <p className="type-body-lg mt-5 max-w-3xl text-foreground">{copy}</p>}
           </div>
-          <Link href="/contact" className="primary-cta inline-flex items-center justify-center gap-2 rounded-md border px-7 py-3.5 font-semibold transition hover:-translate-y-0.5">
+          <Link href="/contact" className="primary-cta inline-flex items-center justify-center rounded-md border px-7 py-3.5 font-semibold transition hover:-translate-y-0.5">
             {action}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

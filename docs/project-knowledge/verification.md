@@ -26,7 +26,7 @@ On the working tree based on `a82288f`, the site layout check passed on 23 pages
 
 ## Site layout
 
-The site check verifies that “How I work” targets the homepage Engineering Engine. It checks the six Portfolio tabs and summaries, exercises direct links and keyboard navigation, and checks control placement on the two testimonial carousels. It rejects visible position counters and includes a temporary carousel variant with top-aligned arrows and a counter to prove both defects are detected. When changing a profile download, verify its actual PDF links and rendered pages separately.
+The site check verifies that Work With Me in the header and Work with me on Home and articles target /about#working. It checks the six Portfolio tabs and summaries, exercises direct links and keyboard navigation, and checks control placement on the two testimonial carousels. It rejects visible position counters and includes a temporary carousel variant with top-aligned arrows and a counter to prove both defects are detected. When changing a profile download, verify its actual PDF links and rendered pages separately.
 
 Run `py -3.13 -B scripts/check_site_layout.py --port 3000` against the existing local preview. The audit defaults to port 3176 when no port is supplied. It visits the sitemap routes plus Privacy and Terms in Chromium at 320, 375, 768, 1024 and 1440 pixels. It checks the primary heading colour and flags green content backgrounds, unapproved painted section surfaces, horizontal overflow and content above the first visible eyebrow. It does not inspect text contrast over photos, pseudo-elements, or every interactive state. Review those separately. The homepage challenge includes a green section as a negative control.
 

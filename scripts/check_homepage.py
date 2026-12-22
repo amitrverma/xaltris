@@ -36,19 +36,21 @@ AUDIT = r"""() => {
   else {
     const wide = matchMedia('(min-width: 64rem)').matches
     const lead = why.querySelector('h2')?.parentElement.getBoundingClientRect()
-    const supporting = whyHeadings[0].parentElement.getBoundingClientRect()
+    const illustration = whyHeadings[0].parentElement
+    const outcome = illustration.previousElementSibling
+    if (!outcome?.matches('p') || !outcome.textContent.trim() ||
+        outcome.getBoundingClientRect().bottom > illustration.getBoundingClientRect().top + 1)
+      errors.push('why-xaltris-outcome')
+    const supporting = illustration.parentElement.getBoundingClientRect()
     if (!lead || (wide ? lead.right > supporting.left + 1 || Math.abs(lead.top - supporting.top) > 1 :
       lead.bottom > supporting.top + 1)) errors.push('why-xaltris-layout')
   }
   const firstTimeRight = main.querySelector('a#first-time-right')
-  const productivity = whyHeadings.find(heading => heading.textContent.trim() === 'Three sources of engineering productivity')
-  const benefits = whyHeadings.find(heading => heading.textContent.trim() === 'Beyond engineering productivity')
-  if (!visible(firstTimeRight) ||
-      !why?.contains(firstTimeRight) ||
-      !(productivity?.compareDocumentPosition(firstTimeRight) & Node.DOCUMENT_POSITION_FOLLOWING) ||
-      !(benefits?.compareDocumentPosition(firstTimeRight) & Node.DOCUMENT_POSITION_PRECEDING))
+  const leadParagraphs = why?.querySelector('h2')?.parentElement.querySelectorAll('p')
+  if (!visible(firstTimeRight) || leadParagraphs?.length !== 3 ||
+      !leadParagraphs[2].contains(firstTimeRight))
     errors.push('first-time-right-placement')
-  if (firstTimeRight && (firstTimeRight.getAttribute('href') !== '/ai-oi#ftr' || !firstTimeRight.textContent.trim()))
+  if (firstTimeRight && (firstTimeRight.getAttribute('href') !== '/ai-oi#ftr' || firstTimeRight.textContent.trim() !== 'First Time Right'))
     errors.push('first-time-right-link')
   if (!visible(why?.querySelector('a[href="/portfolio#startup-ai-work"]'))) errors.push('client-work-link')
   if (document.documentElement.scrollWidth > innerWidth) errors.push('overflow')
@@ -177,10 +179,12 @@ def challenge(page):
         </div></div>
         <section id="why-xaltris"><p class="studio-label">Why Xaltris</p>
           <div style="display:grid;grid-template-columns:2fr 3fr;gap:2rem;align-items:start">
-            <div><h2 style="margin:0">What does it mean to you?</h2></div>
-            <div><h3>Three sources of engineering productivity</h3></div>
+            <div><h2 style="margin:0">What does it mean to you?</h2>
+              <p>Engineering costs</p><p>Coordination costs</p>
+              <p>My <a id="first-time-right" href="/ai-oi#ftr">First Time Right</a> approach.</p>
+            </div>
+            <div><p>Business outcome</p><article><h3>Three sources of engineering productivity</h3></article></div>
           </div>
-          <a id="first-time-right" href="/ai-oi#ftr">What do I mean by First Time Right?</a>
           <h3>Beyond engineering productivity</h3><a href="/portfolio#startup-ai-work">See client work</a>
         </section>
         <section id="experience" style="background:#fbf5e6"><p class="studio-label">Where have I done it?</p><h2>Business needs turned into working software.</h2>
@@ -210,9 +214,10 @@ def challenge(page):
         'method-order, engine-fragments': "main.querySelector('#how-i-work').after(main.querySelector('#examples'))",
         'oi-placement': "engine.after(engine.querySelector('#original-intelligence'))",
         'oi-link': "engine.querySelector('#original-intelligence').href = '/ai-oi#ftr'",
-        'why-xaltris-order, first-time-right-placement': "why.querySelector('h3').before(why.querySelector(':scope > h3'))",
+        'why-xaltris-order': "why.querySelector('h3').before(why.querySelector(':scope > h3'))",
+        'why-xaltris-outcome': "why.querySelector('article').previousElementSibling.remove()",
         'why-xaltris-layout': "why.querySelector('h2').parentElement.parentElement.style.gridTemplateColumns = '1fr'",
-        'first-time-right-placement': "firstTimeRight.previousElementSibling.before(firstTimeRight)",
+        'first-time-right-placement': "why.append(firstTimeRight)",
         'first-time-right-link': "firstTimeRight.href = '/ai-oi'",
         'client-work-link': """why.querySelector('a[href="/portfolio#startup-ai-work"]').href = '/portfolio'""",
         'new-software-link': "document.querySelector('#new-software a').href = '/about'",

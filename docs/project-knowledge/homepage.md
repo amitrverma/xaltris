@@ -258,3 +258,11 @@ About · Portfolio · Blog · Contact
 - 22 December 2026 - The [experience and judgement guidance](brand-and-voice.md#experience-expertise-and-judgement--22-december-2026) extends that rule to approximate durations. It supersedes the “two decades” wording in the Engineering OS diagram and FAQ. Describe what Amit decides and checks. Keep the reading order and existing illustrations.
 
 - 22 December 2026 - Amit replaced the two explainer invitations with conversational questions. Keep "What is OI, by the way?" and "What do I mean by First Time Right?" in their existing positions with the same destinations.
+
+- 22 December 2026 - Amit replaced the hero’s “How I work” link to the Engine with “Work with me” linking to the Working with me section at `/about#working`. Use the same destination in the article invitation and the new “Work With Me” menu item. Remove right arrows from CTAs. Keep the Engine section and its existing direct links.
+
+- 22 December 2026 - Amit asked for a transition between the productivity explanation and the First Time Right question. The homepage now uses the illustrative cancellation rule from src/content/ai-oi.ts to explain avoidable rework. The question and its destination remain unchanged.
+
+- 22 December 2026 - Amit supplied four paragraphs for What does it mean to you? These supersede the cancellation example and standalone question above. Link First Time Right within the third paragraph to /ai-oi#ftr and follow it with the business outcome. Keep the productivity illustration and benefits.
+
+- 22 December 2026 - Amit clarified that the closing sentence beginning with Ultimately stays. Move it from the left column to the top of the right column above the productivity illustration. On phones it follows the First Time Right paragraph and precedes the illustration.

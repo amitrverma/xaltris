@@ -1,3 +1,4 @@
+import { workWithMe } from '@/lib/navigation'
 import { pages } from '@/lib/pages'
 import FaqSection from '../components/FaqSection'
 import EngineeringEngine from '../components/EngineeringEngine'
@@ -46,9 +47,8 @@ function HomeSection({ id, copy, sideContent, belowContent, surface = 'white', c
 function ExplainerLink({ id }: { id: keyof typeof home.explainer }) {
   const { label, fragment } = home.explainer[id]
   return (
-    <Link id={id} href={pages.ai_oi.path + fragment} className="inline-flex min-h-11 scroll-mt-24 items-center gap-2 font-semibold text-[var(--primary)] underline-offset-4 hover:underline">
+    <Link id={id} href={pages.ai_oi.path + fragment} className={id === 'first-time-right' ? 'text-link scroll-mt-24' : 'inline-flex min-h-11 scroll-mt-24 items-center text-link'}>
       {label}
-      <ArrowRight aria-hidden="true" className="size-5 shrink-0" />
     </Link>
   )
 }
@@ -81,48 +81,54 @@ function EngineSection() {
 
 const productivityIcons = [Zap, MessagesSquare, CircleCheck]
 
+function ProductivityIllustration() {
+  const { productivity } = home.relationship
+
+  return (
+    <ContentCard>
+      <h3 className="type-card-title">{productivity.title}</h3>
+      <p className="type-body mt-3 max-w-[64ch] text-pretty">{productivity.intro}</p>
+      <div className="@container mt-5">
+        <ul role="list" className="grid gap-3 @[25rem]:grid-cols-3">
+          {productivity.sources.map(([source, detail], index) => {
+            const Icon = productivityIcons[index]
+
+            return (
+              <li key={source} className="min-w-0 rounded-lg border border-[var(--surface-divider)] bg-[var(--surface-paper)] p-3.5 @[25rem]:px-2.5 xl:px-3.5">
+                <Icon aria-hidden="true" className="mb-3 size-6 text-[var(--primary)]" strokeWidth={1.7} />
+                <h4 className="font-bold leading-snug">{source}</h4>
+                <p className="mt-2 text-sm leading-relaxed wrap-break-word">{detail}</p>
+              </li>
+            )
+          })}
+        </ul>
+        <div aria-hidden="true" className="relative grid h-9 justify-items-center text-foreground @[25rem]:h-13">
+          <div className="absolute inset-x-[calc((100%_-_1.5rem)/6)] top-0 hidden h-7 rounded-b-xl border-x border-b border-current @[25rem]:block" />
+          <span className="h-full border-l border-current" />
+          <ArrowDown className="absolute -bottom-0.5 size-5" strokeWidth={1.7} />
+        </div>
+        <p className="flex items-center justify-center gap-3 rounded-lg bg-[var(--brand-ink)] px-4 py-4 text-center font-semibold leading-relaxed text-white sm:px-5">
+          <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-[var(--brand-gold)]" strokeWidth={1.7} />
+          <span>{productivity.conclusion}</span>
+        </p>
+      </div>
+    </ContentCard>
+  )
+}
+
 function WhyXaltris() {
   const { relationship } = home
-  const { productivity } = relationship
 
   return (
     <HomeSection id="why-xaltris" copy={relationship} sideContent={
-      <ContentCard>
-        <h3 className="type-card-title">{productivity.title}</h3>
-        <p className="type-body mt-3 max-w-[64ch] text-pretty">{productivity.intro}</p>
-        <div className="@container mt-5">
-          <ul role="list" className="grid gap-3 @[25rem]:grid-cols-3">
-            {productivity.sources.map(([source, detail], index) => {
-              const Icon = productivityIcons[index]
-
-              return (
-                <li key={source} className="min-w-0 rounded-lg border border-[var(--surface-divider)] bg-[var(--surface-paper)] p-3.5 @[25rem]:px-2.5 xl:px-3.5">
-                  <Icon aria-hidden="true" className="mb-3 size-6 text-[var(--primary)]" strokeWidth={1.7} />
-                  <h4 className="font-bold leading-snug">{source}</h4>
-                  <p className="mt-2 text-sm leading-relaxed wrap-break-word">{detail}</p>
-                </li>
-              )
-            })}
-          </ul>
-          <div aria-hidden="true" className="relative grid h-9 justify-items-center text-foreground @[25rem]:h-13">
-            <div className="absolute inset-x-[calc((100%_-_1.5rem)/6)] top-0 hidden h-7 rounded-b-xl border-x border-b border-current @[25rem]:block" />
-            <span className="h-full border-l border-current" />
-            <ArrowDown className="absolute -bottom-0.5 size-5" strokeWidth={1.7} />
-          </div>
-          <p className="flex items-center justify-center gap-3 rounded-lg bg-[var(--brand-ink)] px-4 py-4 text-center font-semibold leading-relaxed text-white sm:px-5">
-            <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-[var(--brand-gold)]" strokeWidth={1.7} />
-            <span>{productivity.conclusion}</span>
-          </p>
-        </div>
-      </ContentCard>
-    } belowContent={
-      <>
-        <ExplainerLink id="first-time-right" />
-        <DeliveryBenefits />
-      </>
-    }>
+      <div className="space-y-6">
+        <p className="type-body-lg text-pretty">{relationship.outcome}</p>
+        <ProductivityIllustration />
+      </div>
+    } belowContent={<DeliveryBenefits />}>
       <div className="type-body-lg max-w-[60ch] space-y-4 text-pretty">
         {relationship.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        <p>{relationship.approach} <ExplainerLink id="first-time-right" /> {relationship.approachEnding}</p>
       </div>
     </HomeSection>
   )
@@ -135,7 +141,7 @@ function Experience() {
       <div className="type-body-lg max-w-[75ch] space-y-4 text-pretty">
         {experience.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </div>
-      <Link href="/portfolio" className="studio-link">Explore my work<span className="ml-1" aria-hidden="true">↗</span></Link>
+      <Link href="/portfolio" className="studio-link">Explore my work</Link>
     </HomeSection>
   )
 }
@@ -157,8 +163,8 @@ export default function HomePage() {
               {home.hero.tagline}
             </p>
             <div data-contact-intro className="mt-5 flex flex-wrap items-center justify-center gap-5 text-sm md:mt-7 xl:gap-6 xl:text-[0.9375rem]">
-              <Link className="primary-cta rounded-md px-4 py-3 font-semibold transition-colors xl:px-6" href="/contact">Let’s talk<span className="hidden md:inline"> about your software</span> →</Link>
-              <a className="inline-flex min-h-11 items-center font-semibold text-foreground underline decoration-[var(--brand-gold)] decoration-2 underline-offset-8 hover:decoration-current" href="#engineering-engine">How I work</a>
+              <Link className="primary-cta rounded-md px-4 py-3 font-semibold transition-colors xl:px-6" href="/contact">Let’s talk<span className="hidden md:inline"> about your software</span></Link>
+              <Link className="inline-flex min-h-11 items-center text-link" href={workWithMe.href}>Work with me</Link>
             </div>
           </div>
         </div>

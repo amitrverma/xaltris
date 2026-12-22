@@ -108,7 +108,7 @@ export default function VibeToViablePage() {
         <div className="studio-wrap">
           <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
             <div>
-              <p className="type-kicker text-[var(--primary)]">How I work</p>
+              <p className="type-kicker text-[var(--primary)]">Work with me</p>
               <h2 className="type-section-title mt-5 max-w-xl text-foreground">From a working demo to a tested app.</h2>
               <p className="type-body-lg mt-6 max-w-lg text-foreground">We start with the tasks that matter most to your users. You’ll see each fix in the app and know how to check it yourself.</p>
             </div>
@@ -133,7 +133,7 @@ export default function VibeToViablePage() {
             <p className="type-kicker text-[var(--primary)]">What changes</p>
             <h2 className="type-section-title mt-5 max-w-xl text-balance">Ready for real users and the next release.</h2>
             <p className="type-body-lg mt-5">For Catalyser, I took an AI-built ledger prototype and added individual sign-ins, studio workspaces and private storage for project documents.</p>
-            <Link href="/portfolio#catalyser" className="studio-link">See the Catalyser example →</Link>
+            <Link href="/portfolio#catalyser" className="studio-link">See the Catalyser example</Link>
           </div>
           <ul role="list" className="divide-y divide-[var(--surface-divider)] border-y border-[var(--surface-divider)]">
             {outcomes.map((outcome) => (
