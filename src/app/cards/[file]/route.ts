@@ -1,6 +1,6 @@
 import { pages } from '@/lib/pages'
 import { blogSlugs, renderBlogSocialImage } from '@/lib/blog-social-image'
-import { cardKey, type PageMetadataOptions } from '@/lib/site-metadata'
+import { CARD_PREFIX, cardKey, type PageMetadataOptions } from '@/lib/site-metadata'
 import { renderSiteSocialImage } from '@/lib/site-social-image'
 
 export const dynamic = 'force-static'
@@ -10,11 +10,15 @@ const cards: PageMetadataOptions[] = Object.values(pages)
 
 export function generateStaticParams() {
   return [...cards.map(page => page.path), ...blogSlugs().map(slug => '/blog/' + slug)]
-    .map(path => ({ file: cardKey(path) + '.png' }))
+    .flatMap(path => {
+      const file = cardKey(path) + '.png'
+      return [{ file }, { file: CARD_PREFIX + file }]
+    })
 }
 
 export async function GET(_: Request, { params }: { params: Promise<{ file: string }> }) {
-  const { file } = await params
+  const { file: requested } = await params
+  const file = requested.startsWith(CARD_PREFIX) ? requested.slice(CARD_PREFIX.length) : requested
   const page = cards.find(item => cardKey(item.path) + '.png' === file)
   if (page) return renderSiteSocialImage({
     portrait: page.path === '/',

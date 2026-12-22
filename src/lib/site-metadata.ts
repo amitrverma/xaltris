@@ -20,8 +20,11 @@ export function cardKey(path: string) {
   return path === '/' ? 'home' : path.slice(1).replace('/', '-')
 }
 
+// A new image address lets crawlers refresh cards without changing shared page URLs.
+export const CARD_PREFIX = 'v2-'
+
 export function cardUrl(path: string) {
-  return SITE_URL + '/cards/' + cardKey(path) + '.png'
+  return SITE_URL + '/cards/' + CARD_PREFIX + cardKey(path) + '.png'
 }
 
 export function createPageMetadata({

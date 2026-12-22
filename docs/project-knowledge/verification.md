@@ -124,3 +124,9 @@ The figures above describe the earlier review candidate. After retiring How I He
 - Run the layout, homepage challenge and SEO checks on the same candidate. Follow `/profile` to About at 1024 pixels and on a narrow phone. Check all ten FAQ disclosures by keyboard and compare visible answers with FAQPage data.
 
 The local cleanup removed the retired sitemap tooling, old Profile assets and unused presentation components. On port 3000, the layout audit passed 24 pages at five widths. The sitemap, robots, Profile, Fractional CTO and both downloads responded as expected, including the legacy profile download redirect. Before-and-after Fractional CTO renders matched pixel for pixel, with identical text and link annotations. Lint and TypeScript passed.
+
+## Sharing previews · 22 December 2026
+
+Refresh the public previews for people sharing pages and essays. Keep page URLs, existing PNG addresses, the portrait, wordmark, article titles and dates. Use the approved homepage promise and make the AI and OI phrases legible at thumbnail size. Check unique 1200 × 630 images, Open Graph and Twitter agreement, article schema, legacy images and rejected unknown routes. A local build cannot prove that third-party caches have refreshed.
+
+All 24 public images matched the baseline build at `059c3d5`. The refreshed templates use the pale gold paper background, larger branding and the current homepage tagline. The versioned `/cards/v2-*.png` addresses and original image addresses returned identical files for each page in the local production build. Visual review covered all 24 cards. The production and development SEO checks passed, including article schema and missing-card controls. After release, recheck the public metadata before assessing cached third-party previews.

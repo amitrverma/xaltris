@@ -1,4 +1,5 @@
 import type { PageMetadataOptions } from './site-metadata'
+import { home } from '../content/homepage'
 
 export const pages = {
   home: {
@@ -6,8 +7,8 @@ export const pages = {
     description: 'Amit Verma builds new products and internal tools, improves existing software and works alongside developers as a hands-on fractional CTO.',
     path: '/',
     label: 'Software engineering',
-    socialTitle: 'AI-Native, One-Person Software Engineering Team.',
-    socialDescription: 'Work directly with Amit Verma to build software for your business or bring hands-on technical leadership to your team.',
+    socialTitle: home.hero.lines.join(' '),
+    socialDescription: home.hero.tagline,
     absoluteTitle: true,
   },
   about: {
@@ -21,6 +22,7 @@ export const pages = {
     title: 'Powered by AI. Shaped by OI. | Xaltris Technologies',
     absoluteTitle: true,
     socialTitle: 'Powered by AI. Shaped by OI.',
+    socialDescription: 'How I combine Original Intelligence, AI-powered execution and knowledge of your business to build software.',
     description: 'How Xaltris combines cross-functional engineering judgement, AI coding agents and an evolving engineering system to build software.',
     label: 'AI & OI',
     path: '/ai-oi',
@@ -31,6 +33,7 @@ export const pages = {
     path: '/blog',
     label: 'Amit’s Notes',
     socialTitle: 'Essays on technology, work and science.',
+    socialDescription: 'Amit Verma writes about building software, the way people work and the detours into science and history that keep him curious.',
   },
   contact: {
     title: "Contact Amit Verma",
@@ -39,6 +42,7 @@ export const pages = {
     path: "/contact",
     label: "Contact",
     socialTitle: "Let’s talk about your software.",
+    socialDescription: "Tell me what you’re trying to do and what’s getting in the way. I’ll let you know if I can help and where I’d start.",
   },
   for_good: {
     title: "The Good Code Project",
@@ -47,6 +51,7 @@ export const pages = {
     path: "/for-good",
     label: "For Good",
     socialTitle: "The Good Code Project",
+    socialDescription: "Nominate a community or environmental initiative for pro bono software engineering from Xaltris.",
   },
   fractional_cto: {
     title: "Fractional CTO for Growing Engineering Teams",

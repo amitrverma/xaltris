@@ -8,21 +8,23 @@ type Card = { portrait?: boolean; label: string; title: string; description: str
 
 export function renderSiteSocialImage({ label, title, description, portrait }: Card) {
   const size = title.length > 60 ? 62 : title.length > 38 ? 74 : 82
+  const headline = label === 'Essay' ? title : title.replace('. ', '.\n')
   return new ImageResponse(
     <div style={{
       display: 'flex', flexDirection: 'column', width: '100%', height: '100%',
-      background: '#f7f2ea', color: '#3f6759', fontFamily: 'CardSans',
+      background: '#fffcf4', color: '#3f6759', fontFamily: 'CardSans',
       padding: '40px 68px 0', borderTop: '14px solid #3f6759',
     }}>
       {portrait ? (
         <div style={{ display: 'flex', flexGrow: 1, alignItems: 'center', justifyContent: 'space-between', paddingBottom: 28 }}>
           <div style={{ display: 'flex', flexDirection: 'column', width: 625 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img alt="Xaltris" width={150} height={68}
+            <img alt="Xaltris" width={176} height={80}
               src={'data:image/png;base64,' + readFileSync(join(process.cwd(), 'src/lib/card-fonts/brand.png')).toString('base64')} />
-            <div style={{ display: 'flex', fontFamily: 'CardDisplay', fontSize: 65, letterSpacing: -1.8, lineHeight: 1.12, marginTop: 36, whiteSpace: 'pre-wrap' }}>
+            <div style={{ display: 'flex', fontFamily: 'CardDisplay', fontSize: 63, letterSpacing: -1.8, lineHeight: 1.12, marginTop: 24, whiteSpace: 'pre-wrap' }}>
               {title.replace(', ', ',\n')}
             </div>
+            <div style={{ display: 'flex', marginTop: 22, fontSize: 28, lineHeight: 1.3 }}>{description}</div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img alt="Amit Verma" width={336} height={420} style={{ borderRadius: '168px 168px 0 0' }}
@@ -34,12 +36,12 @@ export function renderSiteSocialImage({ label, title, description, portrait }: C
             <div style={{ display: 'flex', fontSize: label.length > 40 ? 21 : 24, letterSpacing: 2, textTransform: 'uppercase', color: '#a53f43' }}>{label}</div>
             {/* Embedded at build time, including in offline builds. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img alt="Xaltris" width={150} height={68}
+            <img alt="Xaltris" width={176} height={80}
               src={'data:image/png;base64,' + readFileSync(join(process.cwd(), 'src/lib/card-fonts/brand.png')).toString('base64')} />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'center', paddingBottom: 15 }}>
-            <div style={{ display: 'flex', fontFamily: 'CardDisplay', fontSize: size, letterSpacing: -1.8, lineHeight: 1.12 }}>{title}</div>
-            <div style={{ display: 'flex', marginTop: 30, fontSize: 27, lineHeight: 1.38 }}>{description}</div>
+            <div style={{ display: 'flex', fontFamily: 'CardDisplay', fontSize: size, letterSpacing: -1.8, lineHeight: 1.12, whiteSpace: 'pre-wrap' }}>{headline}</div>
+            <div style={{ display: 'flex', marginTop: 26, fontSize: 29, lineHeight: 1.32 }}>{description}</div>
           </div>
         </div>
       )}

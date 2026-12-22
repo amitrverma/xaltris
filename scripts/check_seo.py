@@ -93,8 +93,9 @@ for path in sorted(paths | {"/terms", "/privacy"}):
         assert t["og:" + key] == t["twitter:" + key], (path, key)
     assert (t["og:image:width"], t["og:image:height"], t["og:image:type"]) == ("1200", "630", "image/png")
     image = t["og:image"]
-    assert image.startswith(SITE + "/cards/") and image.endswith(".png"), image
+    assert image.startswith(SITE + "/cards/v2-") and image.endswith(".png"), image
     png, mime = fetch(image[len(SITE):])
+    assert fetch(image[len(SITE):].replace('/cards/v2-', '/cards/', 1))[0] == png, path
     assert mime.startswith("image/png") and png.startswith(b"\x89PNG\r\n\x1a\n"), path
     assert struct.unpack(">II", png[16:24]) == (1200, 630), path
     for key, value in [("title", t["title"]), ("description", t["description"]),
@@ -112,5 +113,7 @@ for legacy in ["/how-i-help", "/solutions", "/product-build"]:
 fetch("/cards/how-i-help.png", 404)
 fetch("/cards/case-studies-veltrix.png", 404)
 fetch("/cards/not-a-page.png", 404)
+fetch("/cards/v2-not-a-page.png", 404)
+fetch("/cards/v2-profile.png", 404)
 assert fetch("/social-card?title=untrusted")[0] == fetch("/cards/home.png")[0]
 print(f"Verified {len(paths)} sitemap URLs and {len(paths)+2} unique page previews.")
