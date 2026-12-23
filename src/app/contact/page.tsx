@@ -75,7 +75,6 @@ export default function ContactPage() {
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-3">
               <button type="submit" disabled={status === 'loading'} className="primary-cta inline-flex shrink-0 items-center justify-center gap-2 rounded-md px-6 py-3 font-semibold transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-65 lg:py-2"><Send className="h-4 w-4" />{status === 'loading' ? 'Sending…' : 'Send message'}</button>
               <div aria-live="polite" className="text-sm font-semibold">
-                {status === 'idle' && <p className="font-normal text-[var(--brand-muted)]">Please leave out passwords and private records.</p>}
                 {status === 'invalid' && <p className="text-[var(--primary)]">Enter your name, a valid email address and a message.</p>}
                 {status === 'sent' && <p className="text-[#315348]">Message sent. I will reply by email.</p>}
                 {status === 'error' && <p className="text-[var(--primary)]">That did not send. Email {contactEmail} directly.</p>}
