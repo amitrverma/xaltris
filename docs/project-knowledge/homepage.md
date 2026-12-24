@@ -266,3 +266,5 @@ About · Portfolio · Blog · Contact
 - 22 December 2026 - Amit supplied four paragraphs for What does it mean to you? These supersede the cancellation example and standalone question above. Link First Time Right within the third paragraph to /ai-oi#ftr and follow it with the business outcome. Keep the productivity illustration and benefits.
 
 - 22 December 2026 - Amit clarified that the closing sentence beginning with Ultimately stays. Move it from the left column to the top of the right column above the productivity illustration. On phones it follows the First Time Right paragraph and precedes the illustration.
+
+- 24 December 2026 - Amit replaced the 22 December "Work with me" invitation with "See ways to work together" in the hero and article links. Keep the menu label and `/about#working` destination.

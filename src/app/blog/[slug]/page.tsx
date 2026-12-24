@@ -145,7 +145,7 @@ function ReadingEnd({ url, title, related }: {
           <p className="type-body">I’m Amit Verma. I run Xaltris, an AI-native, one-person software engineering team.</p>
           <div className="mb-2 flex flex-wrap gap-x-6">
             <Link href="/about" className="studio-link">My story</Link>
-            <Link href={workWithMe.href} className="studio-link">Work with me</Link>
+            <Link href={workWithMe.href} className="studio-link">{workWithMe.invitation}</Link>
           </div>
           <ShareLink url={url} title={title} />
         </div>

@@ -164,7 +164,7 @@ export default function HomePage() {
             </p>
             <div data-contact-intro className="mt-5 flex flex-wrap items-center justify-center gap-5 text-sm md:mt-7 xl:gap-6 xl:text-[0.9375rem]">
               <Link className="primary-cta rounded-md px-4 py-3 font-semibold transition-colors xl:px-6" href="/contact">Let’s talk<span className="hidden md:inline"> about your software</span></Link>
-              <Link className="inline-flex min-h-11 items-center text-link" href={workWithMe.href}>Work with me</Link>
+              <Link className="inline-flex min-h-11 items-center text-link" href={workWithMe.href}>{workWithMe.invitation}</Link>
             </div>
           </div>
         </div>

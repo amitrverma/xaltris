@@ -66,9 +66,9 @@ AUDIT = r"""() => {
     .some(link => link.textContent.trim() === name)
   if (!workLink('header.site-header nav', 'Work With Me'))
     issues.push('missing Work With Me navigation link to About')
-  if ((location.pathname === '/' && !workLink('.home-hero', 'Work with me')) ||
-      (location.pathname.startsWith('/blog/') && !workLink('main aside', 'Work with me')))
-    issues.push('missing Work with me invitation to About')
+  if ((location.pathname === '/' && !workLink('.home-hero', 'See ways to work together')) ||
+      (location.pathname.startsWith('/blog/') && !workLink('main aside', 'See ways to work together')))
+    issues.push('missing See ways to work together invitation to About')
   if (location.pathname === '/about' && main.querySelector('#working h2')?.textContent.trim() !== 'Working with me.')
     issues.push('missing Working with me destination')
   if ([...document.querySelectorAll('.primary-cta')].some(a => a.textContent.includes('→') || a.querySelector('.lucide-arrow-right')))
